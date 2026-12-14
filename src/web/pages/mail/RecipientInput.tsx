@@ -119,7 +119,7 @@ export function RecipientInput({
       <div className="flex min-h-[42px] min-w-0 flex-1 flex-wrap items-center gap-1.5 py-[7px]" onClick={() => input.current?.focus()}>
         {value.map((a) =>
           VALID.test(a.address) ? (
-            <span key={a.address} title={a.address} className="inline-flex h-6 max-w-full items-center gap-1.5 rounded-full border border-border bg-surface-2 pr-1.5 pl-[3px] text-[12.5px]">
+            <span key={a.address} title={a.address} className="inline-flex h-6 max-w-full items-center gap-1.5  border border-border bg-surface-2 pr-1.5 pl-[3px] text-[12.5px]">
               <Avatar name={a.name} address={a.address} size={18} />
               <span className="truncate">{a.name || a.address}</span>
               <button type="button" className="text-faint hover:text-fg" onClick={() => onChange(value.filter((v) => v.address !== a.address))} aria-label={`Remove ${a.address}`}>
@@ -130,7 +130,7 @@ export function RecipientInput({
             <span
               key={a.address}
               title="Not a valid address"
-              className="inline-flex h-6 max-w-full items-center gap-[5px] rounded-full border border-dashed border-[color-mix(in_oklch,var(--danger)_55%,transparent)] bg-danger-soft pr-1.5 pl-[7px] text-[12.5px] text-danger"
+              className="inline-flex h-6 max-w-full items-center gap-[5px]  border border-dashed border-[color-mix(in_oklch,var(--danger)_55%,transparent)] bg-danger-soft pr-1.5 pl-[7px] text-[12.5px] text-danger"
             >
               <CircleAlert className="h-3 w-3 shrink-0" />
               <span className="truncate">{a.address}</span>
@@ -162,7 +162,7 @@ export function RecipientInput({
       </div>
       {trailing && <div className="pt-3">{trailing}</div>}
       {open && suggestions.length > 0 && (
-        <div className={cn('absolute top-full z-30 -mt-0.5 w-[300px] max-w-[calc(100vw-2rem)] rounded-[10px] border border-border bg-surface p-[5px] shadow-pop', bare ? 'left-0' : 'left-[66px]')}>
+        <div className={cn('absolute top-full z-30 -mt-0.5 w-[300px] max-w-[calc(100vw-2rem)]  border border-border bg-surface p-[5px] shadow-pop', bare ? 'left-0' : 'left-[66px]')}>
           {suggestions.map((s, i) => (
             <button
               key={s.address}
@@ -172,7 +172,7 @@ export function RecipientInput({
                 commit([s]);
               }}
               onMouseEnter={() => setActive(i)}
-              className={cn('flex h-[42px] w-full items-center gap-2.5 rounded-[7px] px-2 text-left', i === active && 'bg-surface-2')}
+              className={cn('flex h-[42px] w-full items-center gap-2.5  px-2 text-left', i === active && 'bg-surface-2')}
             >
               <Avatar name={s.name} address={s.address} size={26} />
               <span className="flex min-w-0 flex-1 flex-col leading-tight">

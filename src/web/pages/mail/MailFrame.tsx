@@ -58,7 +58,7 @@ export function MailFrame({
   return (
     <div>
       {blocked > 0 && (
-        <div className="mb-3 flex flex-wrap items-center gap-2.5 rounded-lg bg-surface-2 py-2 pr-2 pl-3 text-[12.5px] text-muted">
+        <div className="mb-3 flex flex-wrap items-center gap-2.5  bg-surface-2 py-2 pr-2 pl-3 text-[12.5px] text-muted">
           <ImageOff className="h-3.5 w-3.5 shrink-0" />
           <span className="min-w-0 flex-1">Remote images are hidden to protect your privacy.</span>
           <Button size="xs" className="h-[26px] shadow-none" onClick={onAllowImages}>
@@ -71,7 +71,7 @@ export function MailFrame({
           )}
         </div>
       )}
-      <div className={cn('overflow-hidden rounded-lg', !darkened && 'bg-white dark:px-3 dark:py-2')}>
+      <div className={cn('overflow-hidden ', !darkened && 'bg-white dark:px-3 dark:py-2')}>
         <iframe
           ref={frame}
           title="Message"

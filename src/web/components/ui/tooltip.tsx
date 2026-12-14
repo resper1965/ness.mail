@@ -57,12 +57,12 @@ export function Tooltip({ content, shortcut, rich, children }: { content: ReactN
             role="tooltip"
             className={cn(
               'pointer-events-none fixed z-[70] -translate-x-1/2 bg-fg text-xs text-bg shadow-pop animate-fade-in',
-              rich ? 'rounded-lg px-3 py-2.5' : 'flex h-[26px] items-center gap-2.5 rounded-md px-2 font-medium whitespace-nowrap',
+              rich ? ' px-3 py-2.5' : 'flex h-[26px] items-center gap-2.5  px-2 font-medium whitespace-nowrap',
             )}
             style={{ left: Math.min(Math.max(rect.left + rect.width / 2, 120), window.innerWidth - 120), ...(below ? { top: rect.bottom + 6 } : { bottom: window.innerHeight - rect.top + 6 }) }}
           >
             {content}
-            {shortcut && <span className="inline-flex h-4 min-w-4 items-center justify-center rounded bg-bg/20 px-1 font-mono text-[10.5px] leading-none">{shortcut}</span>}
+            {shortcut && <span className="inline-flex h-4 min-w-4 items-center justify-center  bg-bg/20 px-1 font-mono text-[10.5px] leading-none">{shortcut}</span>}
           </div>,
           document.body,
         )}

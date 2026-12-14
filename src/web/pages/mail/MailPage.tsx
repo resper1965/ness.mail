@@ -448,7 +448,7 @@ function MailApp() {
           />
         ) : (
           <div className="flex h-full flex-col items-center justify-center pb-10 text-center">
-            <div className="mb-[18px] grid h-[52px] w-[52px] place-items-center rounded-[15px] border border-border bg-surface text-faint shadow-card">
+            <div className="mb-[18px] grid h-[52px] w-[52px] place-items-center  border border-border bg-surface text-faint shadow-card">
               <Inbox className="h-[22px] w-[22px]" />
             </div>
             <div className="text-[15px] font-semibold">Select a conversation</div>

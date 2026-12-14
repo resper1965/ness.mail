@@ -61,7 +61,7 @@ export function AppShell() {
       to={to}
       className={({ isActive }) =>
         cn(
-          'flex h-7 items-center gap-[7px] rounded-[7px] px-2.5 text-[13px] font-medium transition-colors [&>svg]:h-[15px] [&>svg]:w-[15px]',
+          'flex h-7 items-center gap-[7px]  px-2.5 text-[13px] font-medium transition-colors [&>svg]:h-[15px] [&>svg]:w-[15px]',
           isActive ? 'bg-surface-2 text-fg [&>svg]:text-muted' : 'text-muted hover:text-fg',
         )
       }
@@ -92,7 +92,7 @@ export function AppShell() {
         <button
           type="button"
           onClick={() => setPalette(true)}
-          className="hidden h-[30px] w-60 items-center gap-2 rounded-lg border border-border bg-surface pr-1.5 pl-2.5 text-[12.5px] text-faint transition-colors hover:border-border-strong hover:text-muted sm:flex"
+          className="hidden h-[30px] w-60 items-center gap-2  border border-border bg-surface pr-1.5 pl-2.5 text-[12.5px] text-faint transition-colors hover:border-border-strong hover:text-muted sm:flex"
         >
           <Command className="h-3.5 w-3.5" />
           <span className="flex-1 text-left">Jump to…</span>
@@ -101,7 +101,7 @@ export function AppShell() {
         <Menu
           className="w-[264px]"
           trigger={({ onClick, open }) => (
-            <button type="button" onClick={onClick} className={cn('rounded-full transition-shadow', open && 'ring-2 ring-[var(--ring)] ring-offset-2 ring-offset-bg')} aria-label="Account menu">
+            <button type="button" onClick={onClick} className={cn(' transition-shadow', open && 'ring-2 ring-[var(--ring)] ring-offset-2 ring-offset-bg')} aria-label="Account menu">
               <Avatar name={user?.name ?? ''} address={user?.email ?? ''} size={30} />
             </button>
           )}

@@ -22,7 +22,7 @@ const FOLDERS = [
 ];
 
 // shrink-0: the nav scrolls, and flex items would otherwise squash to their text height.
-const row = 'flex h-11 shrink-0 items-center gap-2.5 rounded-md px-2 text-[14.5px] transition-colors md:h-7 md:text-[13px]';
+const row = 'flex h-11 shrink-0 items-center gap-2.5  px-2 text-[14.5px] transition-colors md:h-7 md:text-[13px]';
 
 function Count({ n, strong, active }: { n?: number; strong?: boolean; active?: boolean }) {
   if (!n) return null;
@@ -56,13 +56,13 @@ function Group({
         onClick={onToggle}
         aria-expanded={open}
         title={title}
-        className="group flex h-10 w-full shrink-0 items-center gap-2 rounded-md px-1.5 text-left transition-colors hover:bg-surface-2 md:h-8"
+        className="group flex h-10 w-full shrink-0 items-center gap-2  px-1.5 text-left transition-colors hover:bg-surface-2 md:h-8"
       >
-        <span className={cn('grid h-5 w-5 shrink-0 place-items-center rounded-[6px] [&>svg]:h-3 [&>svg]:w-3', tone === 'primary' ? 'bg-primary-soft text-primary-text' : 'bg-surface-3 text-muted')}>{icon}</span>
+        <span className={cn('grid h-5 w-5 shrink-0 place-items-center  [&>svg]:h-3 [&>svg]:w-3', tone === 'primary' ? 'bg-primary-soft text-primary-text' : 'bg-surface-3 text-muted')}>{icon}</span>
         <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold text-fg md:text-[12.5px]">{title}</span>
         {badge}
         {!open && !!unread && (
-          <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-primary-soft px-[5px] text-[11px] font-semibold text-primary-text tabular-nums">{unread > 999 ? '999+' : unread}</span>
+          <span className="grid h-[18px] min-w-[18px] place-items-center  bg-primary-soft px-[5px] text-[11px] font-semibold text-primary-text tabular-nums">{unread > 999 ? '999+' : unread}</span>
         )}
         <ChevronDown className={cn('h-3.5 w-3.5 shrink-0 text-faint transition-transform group-hover:text-muted', !open && '-rotate-90')} />
       </button>
@@ -152,7 +152,7 @@ export function MailSidebar({
         <div className="flex items-center gap-2.5 px-4 pt-3 pb-2 md:hidden">
           <LogoMark size={24} />
           <span className="flex-1 truncate text-[15px] font-semibold">{session?.instanceName ?? 'OpenInbox'}</span>
-          <button type="button" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-surface-2" aria-label="Close menu">
+          <button type="button" onClick={onClose} className="grid h-9 w-9 place-items-center  text-muted hover:bg-surface-2" aria-label="Close menu">
             <X className="h-[18px] w-[18px]" />
           </button>
         </div>
@@ -161,11 +161,11 @@ export function MailSidebar({
         <button
           type="button"
           onClick={onCompose}
-          className="flex h-11 w-full items-center gap-[9px] rounded-[10px] bg-primary pr-2.5 pl-3 text-[15px] font-medium text-primary-fg shadow-[var(--shadow),inset_0_1px_0_rgb(255_255_255/0.12)] transition-colors hover:bg-primary-hover md:h-[38px] md:rounded-[9px] md:text-sm"
+          className="flex h-11 w-full items-center gap-[9px]  bg-primary pr-2.5 pl-3 text-[15px] font-medium text-primary-fg shadow-[var(--shadow),inset_0_1px_0_rgb(255_255_255/0.12)] transition-colors hover:bg-primary-hover md:h-[38px] md: md:text-sm"
         >
           <SquarePen className="h-4 w-4" />
           <span className="flex-1 text-left">Compose</span>
-          <span className="hidden h-[18px] w-[18px] place-items-center rounded bg-white/15 font-mono text-[11px] leading-none font-medium md:grid">C</span>
+          <span className="hidden h-[18px] w-[18px] place-items-center  bg-white/15 font-mono text-[11px] leading-none font-medium md:grid">C</span>
         </button>
       </div>
       <nav className="scroll-thin flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-2 pt-1 pb-2">
@@ -185,7 +185,7 @@ export function MailSidebar({
                   open={!collapsed[key]}
                   onToggle={() => toggle(key)}
                   unread={m.unread.inbox}
-                  badge={m.kind === 'shared' ? <span className="shrink-0 rounded-[5px] bg-surface-2 px-1.5 py-px text-[10.5px] font-medium text-faint">Shared</span> : undefined}
+                  badge={m.kind === 'shared' ? <span className="shrink-0  bg-surface-2 px-1.5 py-px text-[10.5px] font-medium text-faint">Shared</span> : undefined}
                 >
                   {folders(m, key)}
                 </Group>
@@ -206,7 +206,7 @@ export function MailSidebar({
         {mailboxes.length === 0 && <div className="px-3 text-[13px] text-muted">You don't have access to any inbox yet. Ask an admin to add you to one.</div>}
       </nav>
       <div className="hidden border-t border-border p-2 md:block">
-        <NavLink to="/settings" onClick={onNavigate} className="flex h-8 items-center gap-2.5 rounded-md px-2 text-[13px] text-muted hover:bg-surface-2 hover:text-fg">
+        <NavLink to="/settings" onClick={onNavigate} className="flex h-8 items-center gap-2.5  px-2 text-[13px] text-muted hover:bg-surface-2 hover:text-fg">
           <Settings className="h-[15px] w-[15px] text-faint" /> Settings
         </NavLink>
       </div>
@@ -216,7 +216,7 @@ export function MailSidebar({
           <div className="truncate text-[13.5px] font-semibold">{user?.name}</div>
           <div className="truncate text-xs text-muted">{user?.email}</div>
         </div>
-        <NavLink to="/settings" onClick={onNavigate} className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-surface-2" aria-label="Settings">
+        <NavLink to="/settings" onClick={onNavigate} className="grid h-9 w-9 place-items-center  text-muted hover:bg-surface-2" aria-label="Settings">
           <Settings className="h-[18px] w-[18px]" />
         </NavLink>
       </div>

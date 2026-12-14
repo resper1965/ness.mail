@@ -47,7 +47,7 @@ export function BarChart({ data, series, height = 190 }: { data: (Record<string,
             {data.map((d, i) => (
               <div key={d.label} className="relative flex h-full flex-1 cursor-default flex-col justify-end" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
                 <div
-                  className={cn('flex w-full flex-col-reverse gap-px overflow-hidden rounded-t-[3px] transition-opacity', hover !== null && hover !== i && 'opacity-50', hover === i && 'ring-2 ring-[var(--ring)]')}
+                  className={cn('flex w-full flex-col-reverse gap-px overflow-hidden  transition-opacity', hover !== null && hover !== i && 'opacity-50', hover === i && 'ring-2 ring-[var(--ring)]')}
                   style={{ height: `${(totals[i] / top) * 100}%` }}
                 >
                   {series.map((s) => (
@@ -59,7 +59,7 @@ export function BarChart({ data, series, height = 190 }: { data: (Record<string,
           </div>
           {hover !== null && (
             <div
-              className="pointer-events-none absolute -top-2 z-10 -translate-y-full rounded-lg bg-fg px-2.5 py-1.5 text-[11.5px] leading-normal whitespace-nowrap text-bg shadow-pop"
+              className="pointer-events-none absolute -top-2 z-10 -translate-y-full  bg-fg px-2.5 py-1.5 text-[11.5px] leading-normal whitespace-nowrap text-bg shadow-pop"
               style={hover > data.length / 2 ? { right: `${((data.length - hover - 0.5) / data.length) * 100}%` } : { left: `${((hover + 0.5) / data.length) * 100}%` }}
             >
               <b className="font-semibold">{data[hover].label}</b>

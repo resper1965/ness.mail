@@ -22,7 +22,7 @@ export function PasswordStrength({ password }: { password: string }) {
     <div className="flex items-center gap-3">
       <div className="flex flex-1 gap-1">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className={cn('h-1 flex-1 rounded-full', i < Math.max(score, 1) ? colors[score] : 'bg-surface-3')} />
+          <div key={i} className={cn('h-1 flex-1 ', i < Math.max(score, 1) ? colors[score] : 'bg-surface-3')} />
         ))}
       </div>
       <span className="w-16 text-right text-xs text-muted">{labels[score]}</span>

@@ -112,7 +112,7 @@ function Signature({ box }: { box: Mailbox }) {
         {s.signature && (
           <div>
             <div className="mb-1.5 text-[12.5px] font-medium">Preview</div>
-            <div className="rounded-lg border border-border bg-surface-2 p-3 text-[13px]" dangerouslySetInnerHTML={{ __html: cleanSignature(s.signature) }} />
+            <div className=" border border-border bg-surface-2 p-3 text-[13px]" dangerouslySetInnerHTML={{ __html: cleanSignature(s.signature) }} />
           </div>
         )}
         <div className="flex justify-end">
@@ -211,7 +211,7 @@ function Labels({ box }: { box: Mailbox }) {
         <div className="flex flex-wrap gap-2">
           {box.labels.length === 0 && <span className="text-[13px] text-muted">No labels yet.</span>}
           {box.labels.map((l) => (
-            <button key={l.id} type="button" onClick={() => setEditing(l)} className="label-chip rounded-md px-2.5 py-1 text-xs font-medium" style={labelChip(l.color)}>
+            <button key={l.id} type="button" onClick={() => setEditing(l)} className="label-chip  px-2.5 py-1 text-xs font-medium" style={labelChip(l.color)}>
               {l.name}
             </button>
           ))}
@@ -327,7 +327,7 @@ function FilterDialog({ box, filter, onClose, onSaved }: { box: Mailbox; filter:
         <Field label="Name">
           <Input value={f.name ?? ''} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="Receipts" />
         </Field>
-        <div className="space-y-3 rounded-lg border border-border p-4">
+        <div className="space-y-3  border border-border p-4">
           <div className="flex items-center gap-2 text-[13px] font-medium">
             When mail matches
             <Select value={c.match ?? 'all'} onChange={(e) => setC({ match: e.target.value as 'all' | 'any' })} className="h-8 w-auto">
@@ -347,7 +347,7 @@ function FilterDialog({ box, filter, onClose, onSaved }: { box: Mailbox; filter:
             <Checkbox label="Is from a mailing list" checked={!!c.isList} onChange={(v) => setC({ isList: v || undefined })} />
           </div>
         </div>
-        <div className="space-y-3 rounded-lg border border-border p-4">
+        <div className="space-y-3  border border-border p-4">
           <div className="text-[13px] font-medium">Do this:</div>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Move to">
@@ -437,7 +437,7 @@ function ImportExport({ box }: { box: Mailbox }) {
         {error && <Alert tone="danger">{error}</Alert>}
         {progress && <Alert tone="neutral">{progress}</Alert>}
         <div className="flex flex-wrap gap-2">
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface-2 px-3.5 py-2 text-sm font-medium hover:bg-surface-3">
+          <label className="inline-flex cursor-pointer items-center gap-2  border border-border bg-surface-2 px-3.5 py-2 text-sm font-medium hover:bg-surface-3">
             <FileUp className="h-4 w-4" /> Import .eml files
             <input type="file" accept=".eml,message/rfc822" multiple hidden onChange={(e) => e.target.files && importFiles(e.target.files)} />
           </label>

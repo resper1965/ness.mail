@@ -211,7 +211,7 @@ function TwoFactor() {
       >
         {setup && (
           <div className="space-y-4">
-            <div className="mx-auto w-48 rounded-lg bg-white p-2" dangerouslySetInnerHTML={{ __html: renderSVG(setup.uri, { border: 1 }) }} />
+            <div className="mx-auto w-48  bg-white p-2" dangerouslySetInnerHTML={{ __html: renderSVG(setup.uri, { border: 1 }) }} />
             <div className="text-center text-xs text-muted">
               Or enter this key: <span className="font-mono text-fg">{setup.secret.match(/.{1,4}/g)?.join(' ')}</span> <CopyButton text={setup.secret} />
             </div>
@@ -244,7 +244,7 @@ function TwoFactor() {
           </Button>
         }
       >
-        <div className="grid grid-cols-2 gap-2 rounded-lg border border-border bg-surface-2 p-4 font-mono text-sm">
+        <div className="grid grid-cols-2 gap-2  border border-border bg-surface-2 p-4 font-mono text-sm">
           {codes?.map((c) => <span key={c}>{c}</span>)}
         </div>
         <div className="mt-2 flex justify-end">

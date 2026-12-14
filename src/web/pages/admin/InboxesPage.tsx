@@ -31,7 +31,7 @@ function useRefresh() {
 }
 
 function TypeChip({ kind }: { kind: MailboxAdmin['kind'] }) {
-  return <span className={cn('inline-flex h-[22px] items-center rounded-md px-2 text-xs font-medium', kind === 'shared' ? 'bg-primary-soft text-primary-text' : 'bg-surface-2 text-muted')}>{kind === 'shared' ? 'Shared' : 'Personal'}</span>;
+  return <span className={cn('inline-flex h-[22px] items-center  px-2 text-xs font-medium', kind === 'shared' ? 'bg-primary-soft text-primary-text' : 'bg-surface-2 text-muted')}>{kind === 'shared' ? 'Shared' : 'Personal'}</span>;
 }
 
 function AvatarStack({ people, max = 4 }: { people: { name: string; email: string }[]; max?: number }) {
@@ -39,7 +39,7 @@ function AvatarStack({ people, max = 4 }: { people: { name: string; email: strin
   return (
     <div className="flex items-center">
       {people.slice(0, max).map((p) => (
-        <span key={p.email} className="-mr-1.5 rounded-full ring-2 ring-surface" title={p.name || p.email}>
+        <span key={p.email} className="-mr-1.5  ring-2 ring-surface" title={p.name || p.email}>
           <Avatar name={p.name} address={p.email} size={26} />
         </span>
       ))}
@@ -84,7 +84,7 @@ export function InboxesPage() {
       ) : (
         <>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex h-[34px] w-full items-center gap-2 rounded-lg border border-border bg-surface px-2.5 focus-within:border-primary focus-within:ring-3 focus-within:ring-[var(--ring)] sm:w-[280px]">
+            <div className="flex h-[34px] w-full items-center gap-2  border border-border bg-surface px-2.5 focus-within:border-primary focus-within:ring-3 focus-within:ring-[var(--ring)] sm:w-[280px]">
               <Search className="h-[15px] w-[15px] text-faint" />
               <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter inboxes" aria-label="Filter inboxes" className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-faint" />
             </div>
@@ -110,11 +110,11 @@ export function InboxesPage() {
             {shown.map((m) => (
               <button key={m.id} type="button" onClick={() => navigate(`/admin/inboxes/${m.id}`)} className={cn(grid, 'min-h-[58px] w-full border-b border-border py-2 text-left text-[13px] transition-colors last:border-b-0 hover:bg-surface-2')}>
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-surface-2 text-muted">{m.kind === 'shared' ? <UsersRound className="h-[15px] w-[15px]" /> : <AtSign className="h-[15px] w-[15px]" />}</span>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center  bg-surface-2 text-muted">{m.kind === 'shared' ? <UsersRound className="h-[15px] w-[15px]" /> : <AtSign className="h-[15px] w-[15px]" />}</span>
                   <div className="min-w-0 leading-snug">
                     <div className="flex items-center gap-1.5 truncate font-semibold">
                       {m.address}
-                      {m.isCatchAll && <span className="rounded-[5px] bg-surface-3 px-1.5 py-px text-[11px] font-medium text-muted">Catch-all</span>}
+                      {m.isCatchAll && <span className=" bg-surface-3 px-1.5 py-px text-[11px] font-medium text-muted">Catch-all</span>}
                     </div>
                     <div className="truncate text-[12.5px] text-muted">{m.displayName || 'No display name'}</div>
                   </div>
@@ -151,7 +151,7 @@ export function InboxesPage() {
 function MembersEditor({ value, onChange }: { value: { userId: number; canSend: boolean }[]; onChange: (v: { userId: number; canSend: boolean }[]) => void }) {
   const users = useQuery({ queryKey: ['admin', 'users'], queryFn: () => get<UserSummary[]>('/admin/users') });
   return (
-    <div className="scroll-thin max-h-64 overflow-y-auto rounded-lg border border-border">
+    <div className="scroll-thin max-h-64 overflow-y-auto  border border-border">
       {(users.data ?? []).map((u) => {
         const m = value.find((x) => x.userId === u.id);
         const toggle = (v: boolean) => onChange(v ? [...value, { userId: u.id, canSend: true }] : value.filter((x) => x.userId !== u.id));
@@ -340,7 +340,7 @@ function InboxDetail({ mailbox, domains }: { mailbox: MailboxAdmin; domains: Dom
             </form>
           </Card>
 
-          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[color-mix(in_oklch,var(--danger)_30%,var(--border))] bg-surface px-5 py-4">
+          <div className="flex flex-wrap items-center gap-4  border border-[color-mix(in_oklch,var(--danger)_30%,var(--border))] bg-surface px-5 py-4">
             <div className="min-w-0 flex-1">
               <div className="text-sm font-semibold text-danger">Delete this inbox and all its mail</div>
               <div className="text-[12.5px] text-muted text-pretty">

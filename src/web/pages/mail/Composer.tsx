@@ -134,7 +134,7 @@ function Toolbar({ editor, onLink }: { editor: Editor | null; onLink: () => void
           e.preventDefault();
           run();
         }}
-        className={cn('grid h-7 w-7 place-items-center rounded-md transition-colors', active ? 'bg-surface-3 text-fg' : 'text-muted hover:bg-surface-2 hover:text-fg')}
+        className={cn('grid h-7 w-7 place-items-center  transition-colors', active ? 'bg-surface-3 text-fg' : 'text-muted hover:bg-surface-2 hover:text-fg')}
       >
         <Icon className="h-[15px] w-[15px]" />
       </button>
@@ -404,13 +404,13 @@ export function Composer({
       {state.attachments.map((a) => {
         const uploading = a.progress !== undefined && a.progress < 100;
         return (
-          <span key={a.key} className={cn('relative inline-flex h-8 max-w-full items-center gap-2 overflow-hidden rounded-lg border border-border pr-1.5 pl-2.5 text-[12.5px]', uploading ? 'bg-surface-2' : 'bg-surface')}>
+          <span key={a.key} className={cn('relative inline-flex h-8 max-w-full items-center gap-2 overflow-hidden  border border-border pr-1.5 pl-2.5 text-[12.5px]', uploading ? 'bg-surface-2' : 'bg-surface')}>
             {fileIcon(a.filename)}
             <span className="max-w-48 truncate">{a.filename}</span>
             <span className="shrink-0 text-faint">{uploading ? 'Uploading…' : bytes(a.size)}</span>
             <button
               type="button"
-              className="grid h-5 w-5 place-items-center rounded text-faint hover:bg-surface-2 hover:text-fg"
+              className="grid h-5 w-5 place-items-center  text-faint hover:bg-surface-2 hover:text-fg"
               onClick={() => {
                 if (a.uploadId && !a.attachmentId) del(`/uploads/${a.uploadId}`).catch(() => undefined);
                 update({ attachments: state.attachments.filter((x) => x.key !== a.key) });
@@ -426,8 +426,8 @@ export function Composer({
     </div>
   );
   const sendButton = (
-    <div className={cn('flex shrink-0 rounded-lg bg-primary text-[13px] font-medium text-primary-fg shadow-card', inline ? 'h-8' : 'h-[34px]')}>
-      <button type="button" onClick={() => send()} className={cn('flex items-center gap-[7px] rounded-l-lg hover:bg-primary-hover', inline ? 'px-3' : 'px-3.5')}>
+    <div className={cn('flex shrink-0  bg-primary text-[13px] font-medium text-primary-fg shadow-card', inline ? 'h-8' : 'h-[34px]')}>
+      <button type="button" onClick={() => send()} className={cn('flex items-center gap-[7px]  hover:bg-primary-hover', inline ? 'px-3' : 'px-3.5')}>
         <SendHorizontal className="h-3.5 w-3.5" />
         Send
       </button>
@@ -436,7 +436,7 @@ export function Composer({
         align="start"
         className="bottom-full mb-1 w-[280px]"
         trigger={({ onClick, open }) => (
-          <button type="button" onClick={onClick} className={cn('grid h-full place-items-center rounded-r-lg hover:bg-primary-hover', inline ? 'w-7' : 'w-[30px]', open && 'bg-primary-hover')} aria-label="Send later">
+          <button type="button" onClick={onClick} className={cn('grid h-full place-items-center  hover:bg-primary-hover', inline ? 'w-7' : 'w-[30px]', open && 'bg-primary-hover')} aria-label="Send later">
             <ChevronDown className="h-3.5 w-3.5" />
           </button>
         )}
@@ -551,7 +551,7 @@ export function Composer({
           {discardButton}
         </div>
       </>,
-      'rounded-xl border border-border-strong bg-surface shadow-pop',
+      ' border border-border-strong bg-surface shadow-pop',
     );
   }
 
@@ -559,7 +559,7 @@ export function Composer({
   if (minimized)
     return (
       <div
-        className="pointer-events-auto flex h-10 w-[280px] max-w-full cursor-pointer items-center gap-1 rounded-t-[10px] border border-b-0 border-border-strong bg-surface pr-1.5 pl-3.5 text-[13px] shadow-pop"
+        className="pointer-events-auto flex h-10 w-[280px] max-w-full cursor-pointer items-center gap-1  border border-b-0 border-border-strong bg-surface pr-1.5 pl-3.5 text-[13px] shadow-pop"
         onClick={() => setMinimized(false)}
       >
         <span className="min-w-0 flex-1 truncate font-semibold">
@@ -629,7 +629,7 @@ export function Composer({
     </>,
     cn(
       'pointer-events-auto border border-border-strong bg-surface shadow-pop animate-slide-up',
-      expanded ? 'fixed inset-2 z-40 rounded-xl sm:inset-10' : 'max-h-[85vh] w-screen rounded-t-xl border-b-0 sm:w-[560px]',
+      expanded ? 'fixed inset-2 z-40  sm:inset-10' : 'max-h-[85vh] w-screen  border-b-0 sm:w-[560px]',
     ),
   );
 }

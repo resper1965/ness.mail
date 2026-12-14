@@ -27,7 +27,7 @@ function useRefresh() {
 
 function RoleChip({ role }: { role: UserSummary['role'] }) {
   return (
-    <span className={cn('inline-flex h-[22px] items-center rounded-md px-2 text-xs font-medium capitalize', role === 'owner' ? 'bg-primary-soft text-primary-text' : role === 'admin' ? 'bg-surface-3 text-muted' : 'bg-surface-2 text-muted')}>
+    <span className={cn('inline-flex h-[22px] items-center  px-2 text-xs font-medium capitalize', role === 'owner' ? 'bg-primary-soft text-primary-text' : role === 'admin' ? 'bg-surface-3 text-muted' : 'bg-surface-2 text-muted')}>
       {role}
     </span>
   );
@@ -91,7 +91,7 @@ export function UsersPage() {
       ) : (
         <>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex h-[34px] w-full items-center gap-2 rounded-lg border border-border bg-surface px-2.5 focus-within:border-primary focus-within:ring-3 focus-within:ring-[var(--ring)] sm:w-[280px]">
+            <div className="flex h-[34px] w-full items-center gap-2  border border-border bg-surface px-2.5 focus-within:border-primary focus-within:ring-3 focus-within:ring-[var(--ring)] sm:w-[280px]">
               <Search className="h-[15px] w-[15px] text-faint" />
               <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter users" aria-label="Filter users" className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-faint" />
             </div>
@@ -284,7 +284,7 @@ function UserDetail({ user, users }: { user: UserSummary; users: UserSummary[] }
                     onClick={() => !working && setAccess(m, member ? null : { canSend: true })}
                   >
                     <Tick checked={!!member} onChange={(v) => setAccess(m, v ? { canSend: true } : null)} label={m.address} />
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-surface-2 text-muted">{m.kind === 'shared' ? <UsersRound className="h-3.5 w-3.5" /> : <AtSign className="h-3.5 w-3.5" />}</span>
+                    <span className="grid h-7 w-7 shrink-0 place-items-center  bg-surface-2 text-muted">{m.kind === 'shared' ? <UsersRound className="h-3.5 w-3.5" /> : <AtSign className="h-3.5 w-3.5" />}</span>
                     <div className="min-w-0 flex-1 leading-snug">
                       <div className={cn('truncate font-medium', !member && 'text-muted')}>{m.address}</div>
                       <div className="truncate text-xs text-faint">
@@ -304,7 +304,7 @@ function UserDetail({ user, users }: { user: UserSummary; users: UserSummary[] }
           </Card>
 
           {!isOwner && !isMe && (
-            <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[color-mix(in_oklch,var(--danger)_30%,var(--border))] bg-surface px-5 py-4">
+            <div className="flex flex-wrap items-center gap-4  border border-[color-mix(in_oklch,var(--danger)_30%,var(--border))] bg-surface px-5 py-4">
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-semibold text-danger">Delete this user</div>
                 <div className="text-[12.5px] text-muted text-pretty">They lose access immediately. Their inboxes and mail are kept, and you can hand their access to someone else.</div>
@@ -411,7 +411,7 @@ function SecretDialog({ secret, onClose }: { secret: { name: string; email: stri
         </>
       }
     >
-      <div className="overflow-hidden rounded-[10px] border border-border text-[13px]">
+      <div className="overflow-hidden  border border-border text-[13px]">
         {rows.map(([k, v, mono]) => (
           <div key={k} className="flex min-h-11 items-center gap-2.5 border-b border-border py-1.5 pr-2 pl-3.5 last:border-b-0">
             <span className="w-[84px] shrink-0 text-[12.5px] text-faint">{k}</span>

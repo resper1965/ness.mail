@@ -89,7 +89,7 @@ export function SetupPage() {
             <li key={s.id} className="flex items-center gap-2">
               <span
                 className={cn(
-                  'flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold',
+                  'flex h-6 w-6 items-center justify-center  text-xs font-semibold',
                   i < current ? 'bg-success text-white' : i === current ? 'bg-primary text-primary-fg' : 'bg-surface-3 text-muted',
                 )}
               >
@@ -139,10 +139,10 @@ function SetupStep({ n, title, state, summary, last, children }: { n: number; ti
   const done = state === 'done' || state === 'warning';
   return (
     <li className="relative flex gap-4 px-5 py-4 sm:px-6" aria-current={state === 'active' || state === 'working' ? 'step' : undefined}>
-      {!last && <span className={cn('absolute top-[46px] -bottom-3 left-[32px] w-0.5 rounded-full sm:left-[36px]', done ? 'bg-success/40' : 'bg-border')} />}
+      {!last && <span className={cn('absolute top-[46px] -bottom-3 left-[32px] w-0.5  sm:left-[36px]', done ? 'bg-success/40' : 'bg-border')} />}
       <span
         className={cn(
-          'relative flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-colors',
+          'relative flex h-[26px] w-[26px] shrink-0 items-center justify-center  text-xs font-semibold transition-colors',
           state === 'locked' && 'bg-surface-3 text-faint',
           state === 'active' && 'bg-primary text-primary-fg',
           state === 'working' && 'bg-primary-soft text-primary-text',
@@ -199,7 +199,7 @@ function ResultLine({ check, children }: { check: Check; children?: ReactNode })
 // While a check runs, step 4 lists what it is looking up.
 function PendingLines({ items }: { items: string[] }) {
   return (
-    <div className="mt-2 rounded-lg border border-border px-3 py-1">
+    <div className="mt-2  border border-border px-3 py-1">
       {items.map((label) => (
         <div key={label} className="flex items-center gap-2.5 py-1.5 text-[13px] text-muted">
           <LoaderCircle className="h-4 w-4 shrink-0 animate-spin text-primary" />
@@ -432,7 +432,7 @@ function ChecksStage({
             {findState === 'working' && <PendingLines items={['Finding this Worker', 'Listing the domains in your account', 'Checking what the token is allowed to do']} />}
             {findState === 'working' && <SlowNote after={6}>Cloudflare is taking a moment to answer.</SlowNote>}
             {findState !== 'working' && findState !== 'locked' && (
-              <div className="mt-2 rounded-lg border border-border px-3 py-1">
+              <div className="mt-2  border border-border px-3 py-1">
                 <ResultLine check={c!.worker} />
                 <ResultLine check={c!.zones}>
                   {c!.zones.ok && (
@@ -522,7 +522,7 @@ export function PermissionList({ permissions, compact }: { permissions: Permissi
       </div>
     );
   return (
-    <div className="mt-3 overflow-hidden rounded-lg border border-border">
+    <div className="mt-3 overflow-hidden  border border-border">
       {permissions.map((p) => (
         <div key={p.key} className="flex items-center gap-3 border-b border-border px-3 py-2 last:border-0">
           {p.ok ? <Check className="h-4 w-4 text-success" /> : p.untested ? <CircleDashed className="h-4 w-4 text-faint" /> : p.optional ? <TriangleAlert className="h-4 w-4 text-warning" /> : <CircleX className="h-4 w-4 text-danger" />}
@@ -546,7 +546,7 @@ export function PermissionList({ permissions, compact }: { permissions: Permissi
 // generated it.
 function RecoveryKey({ value }: { value: string }) {
   return (
-    <div className="mt-3 space-y-3 rounded-lg border border-warning/40 bg-warning-soft p-4">
+    <div className="mt-3 space-y-3  border border-warning/40 bg-warning-soft p-4">
       <div className="flex items-start gap-2 text-[13px]">
         <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
         <div>
@@ -557,14 +557,14 @@ function RecoveryKey({ value }: { value: string }) {
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <code data-testid="recovery-key" className="min-w-0 flex-1 break-all rounded-md border border-border bg-surface px-3 py-2 font-mono text-[13px] select-all">
+        <code data-testid="recovery-key" className="min-w-0 flex-1 break-all  border border-border bg-surface px-3 py-2 font-mono text-[13px] select-all">
           {value}
         </code>
         <div className="flex gap-1">
           <CopyButton text={value} />
           <button
             type="button"
-            className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-muted hover:bg-surface-2 hover:text-fg"
+            className="inline-flex items-center gap-1  px-1.5 py-0.5 text-xs text-muted hover:bg-surface-2 hover:text-fg"
             onClick={() =>
               downloadBlob(
                 new Blob([`OpenInbox recovery key (ENCRYPTION_KEY) for ${location.host}\n\n${value}\n`], { type: 'text/plain' }),
@@ -636,7 +636,7 @@ function TokenForm({
     </div>
   );
   return (
-    <form onSubmit={submit} className="mt-3 rounded-lg border border-border bg-surface-2 p-3.5 sm:p-4">
+    <form onSubmit={submit} className="mt-3  border border-border bg-surface-2 p-3.5 sm:p-4">
       {newKey ? (
         <div className="space-y-3">
           <p className="text-[13px] text-muted">Paste your Cloudflare API token again to prove this deployment is yours. A new recovery key replaces the old one.</p>
@@ -645,12 +645,12 @@ function TokenForm({
       ) : (
         <ol className="space-y-4">
           <li className="flex gap-3">
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface text-[11px] font-semibold text-muted ring-1 ring-border">1</span>
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center  bg-surface text-[11px] font-semibold text-muted ring-1 ring-border">1</span>
             <div className="min-w-0 flex-1">
               <div className="text-[13px] font-medium">Create a token</div>
               <div className="mt-0.5 text-[12.5px] text-muted">The link opens Cloudflare with the permissions filled in. Choose your account and domains, then create the token and copy it.</div>
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                <a href={tokenTemplateUrl()} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-[13px] font-medium text-primary-fg hover:bg-primary-hover">
+                <a href={tokenTemplateUrl()} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5  bg-primary px-3 text-[13px] font-medium text-primary-fg hover:bg-primary-hover">
                   <Cloud className="h-4 w-4" /> Create token <ExternalLink className="h-3.5 w-3.5" />
                 </a>
                 <button type="button" className="inline-flex items-center gap-1 text-[12.5px] text-muted hover:text-fg" onClick={() => setShowPerms((s) => !s)} aria-expanded={showPerms}>
@@ -673,7 +673,7 @@ function TokenForm({
             </div>
           </li>
           <li className="flex gap-3">
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface text-[11px] font-semibold text-muted ring-1 ring-border">2</span>
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center  bg-surface text-[11px] font-semibold text-muted ring-1 ring-border">2</span>
             <div className="min-w-0 flex-1 space-y-2">
               <div>
                 <div className="text-[13px] font-medium">Paste it here</div>
@@ -777,7 +777,7 @@ function AdminStage({
         )}
         {inspection.error ? <Alert tone="danger">{errorText(inspection.error)}</Alert> : null}
         <Field label="Your email address" id="local">
-          <div className="flex items-center overflow-hidden rounded-lg border border-border bg-surface focus-within:border-primary focus-within:ring-3 focus-within:ring-[var(--ring)]">
+          <div className="flex items-center overflow-hidden  border border-border bg-surface focus-within:border-primary focus-within:ring-3 focus-within:ring-[var(--ring)]">
             <input id="local" className="h-9 min-w-0 flex-1 bg-transparent px-3 text-sm outline-none" value={localPart} onChange={(e) => setLocalPart(e.target.value.trim())} required />
             <span className="border-l border-border bg-surface-2 px-3 py-2 text-sm text-muted">@{zone?.name}</span>
           </div>
@@ -794,7 +794,7 @@ function AdminStage({
           </Field>
         </div>
         <PasswordStrength password={password} />
-        <div className="rounded-lg border border-border bg-surface-2 p-4">
+        <div className=" border border-border bg-surface-2 p-4">
           <Field
             label={
               <span className="inline-flex items-center gap-1.5">
@@ -879,7 +879,7 @@ function DomainStage({ claim, onDone }: { claim: { domainId: number; address: st
               ) : i === firstPending && running ? (
                 <LoaderCircle className="h-5 w-5 animate-spin text-primary" />
               ) : (
-                <div className="h-5 w-5 rounded-full border-2 border-border-strong" />
+                <div className="h-5 w-5  border-2 border-border-strong" />
               )}
             </div>
             <div>
@@ -918,7 +918,7 @@ function DoneStage({ address }: { address: string }) {
   };
   return (
     <Card className="p-8 text-center">
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success-soft">
+      <div className="mx-auto flex h-14 w-14 items-center justify-center  bg-success-soft">
         <Sparkles className="h-7 w-7 text-success" />
       </div>
       <h2 className="mt-4 text-lg font-semibold">You're all set</h2>

@@ -247,7 +247,7 @@ function Maintenance() {
   const settings = useQuery({ queryKey: ['admin', 'settings'], queryFn: () => get<InstanceSettings>('/admin/settings') });
   const [confirm, setConfirm] = useState(false);
   const { run, busy } = useAction();
-  const code = (t: string) => <code className="rounded bg-surface-2 px-1 font-mono text-[12px] text-fg">{t}</code>;
+  const code = (t: string) => <code className=" bg-surface-2 px-1 font-mono text-[12px] text-fg">{t}</code>;
   const steps: ReactNode[] = [
     <>
       In the Worker's settings, add the current key as a new secret {code('ENCRYPTION_KEY_PREVIOUS')}, then set {code('ENCRYPTION_KEY')} to a new random value.
@@ -261,7 +261,7 @@ function Maintenance() {
       <div className="flex flex-col gap-2.5 px-5 py-3.5 text-[13px]">
         {steps.map((t, i) => (
           <div key={i} className="flex gap-2.5">
-            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-surface-2 text-[11px] font-semibold text-muted">{i + 1}</span>
+            <span className="grid h-5 w-5 shrink-0 place-items-center  bg-surface-2 text-[11px] font-semibold text-muted">{i + 1}</span>
             <span className="leading-normal text-muted text-pretty">{t}</span>
           </div>
         ))}

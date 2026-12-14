@@ -57,7 +57,7 @@ export function Dialog({
   return createPortal(
     <div className="fixed inset-0 z-50 overflow-y-auto bg-scrim animate-fade-in">
       <div className="flex min-h-full items-center justify-center p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-        <div ref={panel} tabIndex={-1} role="dialog" aria-modal="true" className={cn('w-full overflow-hidden rounded-[14px] border border-border bg-surface shadow-pop outline-none animate-pop-in', width)}>
+        <div ref={panel} tabIndex={-1} role="dialog" aria-modal="true" className={cn('w-full overflow-hidden  border border-border bg-surface shadow-pop outline-none animate-pop-in', width)}>
           <div className={cn('flex items-start gap-4', icon ? 'px-[22px] pt-[22px]' : 'pt-5 pr-4 pl-[22px]')}>
             <div className="min-w-0 flex-1">
               {icon && (
@@ -69,7 +69,7 @@ export function Dialog({
               {description && <p className="mt-0.5 text-[13px] text-muted text-pretty">{description}</p>}
             </div>
             {!icon && (
-              <button type="button" onClick={onClose} className="grid h-7 w-7 place-items-center rounded-md text-faint hover:bg-surface-2 hover:text-fg" aria-label="Close">
+              <button type="button" onClick={onClose} className="grid h-7 w-7 place-items-center  text-faint hover:bg-surface-2 hover:text-fg" aria-label="Close">
                 <X className="h-4 w-4" />
               </button>
             )}
@@ -154,7 +154,7 @@ export function Menu({ trigger, children, align = 'end', className }: { trigger:
       {open && (
         <div
           className={cn(
-            'absolute z-40 mt-1 min-w-[220px] rounded-[10px] border border-border bg-surface p-[5px] shadow-pop animate-fade-in',
+            'absolute z-40 mt-1 min-w-[220px]  border border-border bg-surface p-[5px] shadow-pop animate-fade-in',
             align === 'end' ? 'right-0' : 'left-0',
             className,
           )}
@@ -192,7 +192,7 @@ export function MenuItem({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'flex h-8 w-full items-center gap-2.5 rounded-md px-2 text-left text-[13px] whitespace-nowrap transition-colors disabled:opacity-50',
+        'flex h-8 w-full items-center gap-2.5  px-2 text-left text-[13px] whitespace-nowrap transition-colors disabled:opacity-50',
         danger ? 'text-danger hover:bg-danger-soft' : 'text-fg hover:bg-surface-2',
       )}
     >
@@ -240,7 +240,7 @@ function ToastItem({ toast: t, dismiss }: { toast: Toast; dismiss: (id: number) 
     <div
       role="status"
       className={cn(
-        'pointer-events-auto relative flex min-h-11 items-center gap-3 overflow-hidden rounded-[10px] border bg-surface py-2 pr-2 pl-3.5 text-[13px] text-fg shadow-pop animate-slide-up',
+        'pointer-events-auto relative flex min-h-11 items-center gap-3 overflow-hidden  border bg-surface py-2 pr-2 pl-3.5 text-[13px] text-fg shadow-pop animate-slide-up',
         t.tone === 'error' ? 'border-danger/35' : 'border-border',
       )}
     >
@@ -249,7 +249,7 @@ function ToastItem({ toast: t, dismiss }: { toast: Toast; dismiss: (id: number) 
       {t.action && (
         <button
           type="button"
-          className={cn('flex h-7 items-center gap-2 rounded-md px-2.5 font-medium', t.tone === 'pending' ? 'bg-surface-2 font-semibold hover:bg-surface-3' : 'text-primary-text hover:bg-surface-2')}
+          className={cn('flex h-7 items-center gap-2  px-2.5 font-medium', t.tone === 'pending' ? 'bg-surface-2 font-semibold hover:bg-surface-3' : 'text-primary-text hover:bg-surface-2')}
           onClick={() => {
             t.action!.onClick();
             dismiss(t.id);
@@ -260,7 +260,7 @@ function ToastItem({ toast: t, dismiss }: { toast: Toast; dismiss: (id: number) 
         </button>
       )}
       {t.tone !== 'pending' && (
-        <button type="button" onClick={() => dismiss(t.id)} className="grid h-7 w-7 place-items-center rounded-md text-faint hover:bg-surface-2 hover:text-fg" aria-label="Dismiss">
+        <button type="button" onClick={() => dismiss(t.id)} className="grid h-7 w-7 place-items-center  text-faint hover:bg-surface-2 hover:text-fg" aria-label="Dismiss">
           <X className="h-3.5 w-3.5" />
         </button>
       )}

@@ -16,7 +16,7 @@ export function PageSpinner() {
 }
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('rounded-xl border border-border bg-surface shadow-card', className)}>{children}</div>;
+  return <div className={cn(' border border-border bg-surface shadow-card', className)}>{children}</div>;
 }
 
 export function CardHeader({ title, description, action, icon }: { title: ReactNode; description?: ReactNode; action?: ReactNode; icon?: ReactNode }) {
@@ -47,7 +47,7 @@ const dots: Record<Tone, string> = { neutral: 'bg-faint', primary: 'bg-primary',
 // Tag-shaped badge; `pill` makes it round, for statuses.
 export function Badge({ tone = 'neutral', pill, children, className }: { tone?: Tone; pill?: boolean; children: ReactNode; className?: string }) {
   return (
-    <span className={cn('inline-flex h-[22px] items-center gap-1.5 px-2 text-xs font-medium whitespace-nowrap [&>svg]:h-3 [&>svg]:w-3', pill ? 'rounded-full' : 'rounded-md', tones[tone], className)}>
+    <span className={cn('inline-flex h-[22px] items-center gap-1.5 px-2 text-xs font-medium whitespace-nowrap [&>svg]:h-3 [&>svg]:w-3', pill ? '' : '', tones[tone], className)}>
       {children}
     </span>
   );
@@ -56,7 +56,7 @@ export function Badge({ tone = 'neutral', pill, children, className }: { tone?: 
 // Status pill with a dot: Connected, Verified, Pending.
 export function StatusPill({ tone, children }: { tone: Tone; children: ReactNode }) {
   return (
-    <span className={cn('inline-flex h-[22px] items-center gap-1.5 rounded-full px-2 text-[11.5px] font-medium whitespace-nowrap', tones[tone])}>
+    <span className={cn('inline-flex h-[22px] items-center gap-1.5  px-2 text-[11.5px] font-medium whitespace-nowrap', tones[tone])}>
       <span className={cn('h-1.5 w-1.5 rounded-full', tone === 'neutral' ? 'bg-border-strong' : dots[tone])} />
       {children}
     </span>
@@ -73,7 +73,7 @@ export function Alert({ tone = 'neutral', title, children, action }: { tone?: To
   const Icon = tone === 'success' ? CircleCheck : tone === 'danger' ? CircleX : tone === 'warning' ? TriangleAlert : Info;
   const border = { neutral: 'border-border', primary: 'border-primary/20', success: 'border-success/20', warning: 'border-warning/25', danger: 'border-danger/25' }[tone];
   return (
-    <div className={cn('flex gap-2.5 rounded-[10px] border px-3.5 py-2.5 text-[13px]', tones[tone], border)}>
+    <div className={cn('flex gap-2.5  border px-3.5 py-2.5 text-[13px]', tones[tone], border)}>
       <Icon className="mt-0.5 h-[15px] w-[15px] shrink-0" />
       <div className="min-w-0 flex-1 text-pretty">
         {title && <div className="font-semibold">{title}</div>}
@@ -100,7 +100,7 @@ export function EmptyState({ icon, title, children, action, tone = 'neutral' }: 
   return (
     <div className="flex flex-col items-center justify-center px-8 py-12 text-center">
       {icon && (
-        <div className={cn('mb-3.5 grid h-12 w-12 place-items-center rounded-[14px] [&>svg]:h-[22px] [&>svg]:w-[22px]', tones[tone])}>
+        <div className={cn('mb-3.5 grid h-12 w-12 place-items-center  [&>svg]:h-[22px] [&>svg]:w-[22px]', tones[tone])}>
           {icon}
         </div>
       )}
@@ -115,7 +115,7 @@ export function Kbd({ children, className }: { children: ReactNode; className?: 
   return (
     <kbd
       className={cn(
-        'inline-flex h-[18px] min-w-[18px] items-center justify-center rounded border border-b-2 border-border-strong bg-surface px-[5px] font-mono text-[11px] leading-none font-medium text-muted',
+        'inline-flex h-[18px] min-w-[18px] items-center justify-center  border border-b-2 border-border-strong bg-surface px-[5px] font-mono text-[11px] leading-none font-medium text-muted',
         className,
       )}
     >
@@ -137,14 +137,14 @@ export function Avatar({ name, address, size = 32, logo }: { name: string; addre
         alt=""
         title={`Logo published by ${domain}`}
         onError={() => setBroken(true)}
-        className="shrink-0 rounded-full border border-border bg-white object-contain"
+        className="shrink-0  border border-border bg-white object-contain"
         style={{ width: size, height: size }}
       />
     );
   }
   return (
     <div
-      className="flex shrink-0 items-center justify-center rounded-full font-semibold"
+      className="flex shrink-0 items-center justify-center  font-semibold"
       style={{
         width: size,
         height: size,
@@ -165,7 +165,7 @@ export function CopyButton({ text, label = 'Copy', className }: { text: string; 
     <button
       type="button"
       className={cn(
-        'inline-flex h-7 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium transition-colors',
+        'inline-flex h-7 items-center gap-1.5  px-2.5 text-[12.5px] font-medium transition-colors',
         done ? 'bg-success-soft text-success' : 'text-muted hover:bg-surface-2 hover:text-fg',
         className,
       )}
@@ -185,14 +185,14 @@ export function Meter({ value, max, tone, className }: { value: number; max: num
   const p = max > 0 ? Math.min(100, (value / max) * 100) : 0;
   const t = tone ?? (p >= 90 ? 'danger' : p >= 80 ? 'warning' : 'primary');
   return (
-    <div className={cn('h-1.5 w-full overflow-hidden rounded-full bg-surface-3', className)}>
-      <div className={cn('h-full rounded-full transition-[width] duration-500', dots[t])} style={{ width: `${Math.max(p, value > 0 ? 1.5 : 0)}%` }} />
+    <div className={cn('h-1.5 w-full overflow-hidden  bg-surface-3', className)}>
+      <div className={cn('h-full  transition-[width] duration-500', dots[t])} style={{ width: `${Math.max(p, value > 0 ? 1.5 : 0)}%` }} />
     </div>
   );
 }
 
 export function Skeleton({ className, style }: { className?: string; style?: React.CSSProperties }) {
-  return <div className={cn('animate-pulse rounded bg-surface-3', className)} style={style} />;
+  return <div className={cn('animate-pulse  bg-surface-3', className)} style={style} />;
 }
 
 export function Tabs<T extends string>({ value, onChange, tabs, children }: { value: T; onChange: (v: T) => void; tabs: { value: T; label: ReactNode; count?: number; tone?: Tone }[]; children?: ReactNode }) {
@@ -209,7 +209,7 @@ export function Tabs<T extends string>({ value, onChange, tabs, children }: { va
           )}
         >
           {t.label}
-          {!!t.count && <span className={cn('grid h-[18px] min-w-[18px] place-items-center rounded-full px-1.5 text-[11px] font-semibold', tones[t.tone ?? 'neutral'])}>{t.count}</span>}
+          {!!t.count && <span className={cn('grid h-[18px] min-w-[18px] place-items-center  px-1.5 text-[11px] font-semibold', tones[t.tone ?? 'neutral'])}>{t.count}</span>}
         </button>
       ))}
       {children && <div className="ml-auto flex items-center gap-2 pb-1.5">{children}</div>}

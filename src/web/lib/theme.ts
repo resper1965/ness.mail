@@ -8,11 +8,11 @@ const media = () => window.matchMedia('(prefers-color-scheme: dark)');
 export function applyTheme(theme: Theme): void {
   const dark = theme === 'dark' || (theme === 'system' && media().matches);
   document.documentElement.classList.toggle('dark', dark);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0d0d11' : '#4f46e5');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0e1116' : '#ffffff');
 }
 
 export function useTheme(): [Theme, (t: Theme) => void] {
-  const [theme, setTheme] = useState<Theme>(() => storageGet<Theme>('oi.theme', 'system'));
+  const [theme, setTheme] = useState<Theme>(() => storageGet<Theme>('oi.theme', 'light'));
   useEffect(() => {
     applyTheme(theme);
     storageSet('oi.theme', theme);

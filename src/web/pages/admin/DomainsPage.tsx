@@ -73,7 +73,7 @@ function StepList({ steps, running }: { steps: DomainSetupStep[]; running?: bool
         return (
           <div key={s.id} className="relative flex gap-3 pb-3.5 last:pb-0">
             {i < steps.length - 1 && <span className="absolute top-[24px] bottom-0.5 left-[10.5px] w-px bg-border" />}
-            <span className={cn('relative grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full [&>svg]:h-[13px] [&>svg]:w-[13px]', tile)}>
+            <span className={cn('relative grid h-[22px] w-[22px] shrink-0 place-items-center  [&>svg]:h-[13px] [&>svg]:w-[13px]', tile)}>
               {state === 'done' ? <Check /> : state === 'err' ? <X /> : state === 'run' ? <LoaderCircle className="animate-spin" /> : <CircleDashed />}
             </span>
             <div className="min-w-0 flex-1 pt-px leading-snug">
@@ -171,7 +171,7 @@ function DomainCard({ domain: d, mailboxes, providers, onChanged }: { domain: Do
       </div>
 
       {!d.setup.done && (
-        <div className="mx-5 mb-[18px] flex flex-col gap-3 rounded-lg bg-warning-soft px-3.5 py-3">
+        <div className="mx-5 mb-[18px] flex flex-col gap-3  bg-warning-soft px-3.5 py-3">
           <div className="flex items-start gap-2.5 text-[12.5px]">
             <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" />
             <span className="flex-1">
@@ -181,14 +181,14 @@ function DomainCard({ domain: d, mailboxes, providers, onChanged }: { domain: Do
               Re-run setup
             </Button>
           </div>
-          <div className="rounded-lg bg-surface px-3.5 py-3">
+          <div className=" bg-surface px-3.5 py-3">
             <StepList steps={shownSteps} running={running} />
           </div>
         </div>
       )}
 
       {showHealth && (
-        <div className="mx-5 mb-[18px] overflow-hidden rounded-lg border border-border">
+        <div className="mx-5 mb-[18px] overflow-hidden  border border-border">
           {health?.items?.length ? (
             health.items.map((h) => (
               <div key={h.key} className="flex gap-2.5 border-b border-border px-3.5 py-2.5 last:border-b-0">
@@ -236,7 +236,7 @@ function DomainCard({ domain: d, mailboxes, providers, onChanged }: { domain: Do
         </Field>
         <Field label="Use your own address for the web app" hint="Cloudflare creates the DNS record and certificate. The workers.dev address keeps working.">
           {d.appHostname ? (
-            <div className="flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-[13px]">
+            <div className="flex h-9 items-center gap-2  border border-border px-3 text-[13px]">
               <a href={`https://${d.appHostname}`} target="_blank" rel="noreferrer" className="flex min-w-0 flex-1 items-center gap-1.5 truncate hover:underline">
                 {d.appHostname}
                 <ExternalLink className="h-3 w-3 shrink-0 text-faint" />
@@ -256,7 +256,7 @@ function DomainCard({ domain: d, mailboxes, providers, onChanged }: { domain: Do
         </Field>
         <Field label="Sender logo" hint="Shown next to your mail in mail apps that support BIMI.">
           <div className="flex items-center gap-2.5">
-            {d.logoUpdatedAt && <img src={`/api/bimi/${d.name}/logo-${d.logoUpdatedAt}.svg`} alt="" className="h-9 w-9 rounded-md border border-border bg-white object-contain" />}
+            {d.logoUpdatedAt && <img src={`/api/bimi/${d.name}/logo-${d.logoUpdatedAt}.svg`} alt="" className="h-9 w-9  border border-border bg-white object-contain" />}
             <Button size="sm" icon={d.logoUpdatedAt ? undefined : <ImageUp />} onClick={() => setLogoOpen(true)}>
               {d.logoUpdatedAt ? 'Change' : 'Add a logo'}
             </Button>
@@ -264,15 +264,15 @@ function DomainCard({ domain: d, mailboxes, providers, onChanged }: { domain: Do
         </Field>
         <Field label="Addresses that bypass OpenInbox" hint="Mail to these keeps going to its existing Email Routing rule.">
           {health?.conflicts?.length ? (
-            <div className="flex min-h-9 flex-wrap items-center gap-1.5 rounded-lg border border-border px-2 py-[5px]">
+            <div className="flex min-h-9 flex-wrap items-center gap-1.5  border border-border px-2 py-[5px]">
               {health.conflicts.map((c) => (
-                <span key={c.address} title={`${c.address} → ${c.action}`} className="inline-flex h-6 items-center gap-[5px] rounded-md bg-surface-2 pr-1 pl-2 text-[12.5px]">
+                <span key={c.address} title={`${c.address} → ${c.action}`} className="inline-flex h-6 items-center gap-[5px]  bg-surface-2 pr-1 pl-2 text-[12.5px]">
                   {c.address}
                   <button
                     type="button"
                     aria-label={`Send ${c.address} to OpenInbox`}
                     title="Disable this rule so mail comes to OpenInbox"
-                    className="grid h-4 w-4 place-items-center rounded text-faint hover:text-fg"
+                    className="grid h-4 w-4 place-items-center  text-faint hover:text-fg"
                     onClick={() => run('rule', () => post(`/admin/domains/${d.id}/disable-rule`, { address: c.address }).then(() => post(`/admin/domains/${d.id}/check`)).then(onChanged), 'Rule disabled')}
                   >
                     <X className="h-3 w-3" />
@@ -281,7 +281,7 @@ function DomainCard({ domain: d, mailboxes, providers, onChanged }: { domain: Do
               ))}
             </div>
           ) : (
-            <div className="flex h-9 items-center rounded-lg border border-dashed border-border px-3 text-[13px] text-faint">None</div>
+            <div className="flex h-9 items-center  border border-dashed border-border px-3 text-[13px] text-faint">None</div>
           )}
         </Field>
       </div>
@@ -433,7 +433,7 @@ function SenderLogoDialog({ domain, onClose }: { domain: DomainInfo; onClose: ()
           {status.error ? <Alert tone="danger">{errorText(status.error)}</Alert> : null}
           {error && <Alert tone="danger">{error}</Alert>}
           <div className="flex items-center gap-3.5">
-            <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl border border-border bg-white">
+            <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden  border border-border bg-white">
               {preview ? <img src={preview} alt="Logo preview" className="h-full w-full object-contain" /> : <ImageUp className="h-5 w-5 text-faint" />}
             </div>
             <div className="min-w-0 flex-1 text-[12.5px] text-muted">
@@ -457,7 +457,7 @@ function SenderLogoDialog({ domain, onClose }: { domain: DomainInfo; onClose: ()
               Load
             </Button>
           </form>
-          <div className="flex items-center gap-3 rounded-lg border border-border px-3.5 py-2.5 text-[12.5px]">
+          <div className="flex items-center gap-3  border border-border px-3.5 py-2.5 text-[12.5px]">
             <span className="min-w-0 flex-1 text-muted">
               <b className="font-medium text-fg">Mark certificate</b> (optional): the .pem file of your VMC or CMC.
               {hasCert && <span className="ml-1 text-fg">{cert ? cert.name : 'On file.'}</span>}
@@ -482,7 +482,7 @@ function SenderLogoDialog({ domain, onClose }: { domain: DomainInfo; onClose: ()
             />
           </div>
           {s && (
-            <div className="overflow-hidden rounded-lg border border-border">
+            <div className="overflow-hidden  border border-border">
               <LogoCheck
                 ok={s.dmarc.enforced}
                 label={s.dmarc.enforced ? 'DMARC is enforced' : "DMARC isn't enforced"}
@@ -499,7 +499,7 @@ function SenderLogoDialog({ domain, onClose }: { domain: DomainInfo; onClose: ()
                   ? s.dmarc.record
                   : `Mail apps show the logo only under p=quarantine or p=reject. ${s.dmarc.record ? `It is ${s.dmarc.record}.` : 'There is no DMARC record.'}`}
                 {enforcing && s.dmarc.fix && (
-                  <div className="mt-2 flex flex-col gap-2 rounded-md border border-border bg-surface-2 p-2.5">
+                  <div className="mt-2 flex flex-col gap-2  border border-border bg-surface-2 p-2.5">
                     <div>
                       _dmarc.{domain.name} becomes <span className="font-mono text-fg">{s.dmarc.fix}</span>
                     </div>
@@ -607,7 +607,7 @@ function AppDomainDialog({ domain, onClose, onDone }: { domain: DomainInfo; onCl
         </Alert>
       ) : (
         <Field label="Address">
-          <div className="flex h-9 overflow-hidden rounded-lg border border-border text-[13px] focus-within:border-primary focus-within:ring-3 focus-within:ring-[var(--ring)]">
+          <div className="flex h-9 overflow-hidden  border border-border text-[13px] focus-within:border-primary focus-within:ring-3 focus-within:ring-[var(--ring)]">
             <input className="min-w-0 flex-1 bg-surface px-3 outline-none" value={sub} onChange={(e) => setSub(e.target.value.trim())} aria-label="Subdomain" />
             <span className="flex items-center border-l border-border bg-surface-2 px-3 text-muted">.{domain.name}</span>
           </div>
@@ -677,7 +677,7 @@ function AddDomainDialog({ onClose, onAdded }: { onClose: () => void; onAdded: (
       >
         <StepList steps={steps} running={busy} />
         {error && (
-          <div className="mt-4 flex items-center gap-2.5 rounded-lg bg-danger-soft px-3 py-2.5 text-[12.5px]">
+          <div className="mt-4 flex items-center gap-2.5  bg-danger-soft px-3 py-2.5 text-[12.5px]">
             <CircleX className="h-[15px] w-[15px] shrink-0 text-danger" />
             <span className="min-w-0 flex-1">
               <b className="font-semibold">Setup stopped</b>
@@ -735,23 +735,23 @@ function AddDomainDialog({ onClose, onAdded }: { onClose: () => void; onAdded: (
                   setZoneId(z.id);
                   setReplaceMx(false);
                 }}
-                className={cn('flex items-center gap-3 rounded-[10px] border px-3.5 py-3 text-left transition-colors disabled:opacity-50', on ? 'border-primary bg-primary-soft' : 'border-border enabled:hover:bg-surface-2')}
+                className={cn('flex items-center gap-3  border px-3.5 py-3 text-left transition-colors disabled:opacity-50', on ? 'border-primary bg-primary-soft' : 'border-border enabled:hover:bg-surface-2')}
               >
                 <span className={cn('h-4 w-4 shrink-0 rounded-full', on ? 'border-[5px] border-primary' : 'border-[1.5px] border-border-strong')} />
                 <span className="min-w-0 flex-1 leading-snug">
                   <span className="block text-[13.5px] font-medium">{z.name}</span>
                   {desc && <span className="block truncate text-xs text-muted">{desc}</span>}
                 </span>
-                {on && mx?.mxState === 'other' && <span className="rounded-full bg-warning-soft px-2 py-0.5 text-[11.5px] font-medium text-warning">MX elsewhere</span>}
+                {on && mx?.mxState === 'other' && <span className=" bg-warning-soft px-2 py-0.5 text-[11.5px] font-medium text-warning">MX elsewhere</span>}
               </button>
             );
           })}
           {mx?.mxState === 'other' && (
-            <div className="mt-2 flex flex-col gap-3 rounded-[10px] border border-[color-mix(in_oklch,var(--warning)_35%,var(--border))] p-3.5">
+            <div className="mt-2 flex flex-col gap-3  border border-[color-mix(in_oklch,var(--warning)_35%,var(--border))] p-3.5">
               <div className="text-[13px]">
                 <b className="font-semibold text-warning">This domain receives mail elsewhere.</b> <span className="text-muted">Mail keeps going there until you replace these MX records.</span>
               </div>
-              <div className="overflow-hidden rounded-lg border border-border font-mono text-[12.5px]">
+              <div className="overflow-hidden  border border-border font-mono text-[12.5px]">
                 <div className="grid grid-cols-[60px_70px_1fr] bg-surface-2 px-3 py-2 font-sans text-xs font-medium text-faint">
                   <span>Type</span>
                   <span>Priority</span>

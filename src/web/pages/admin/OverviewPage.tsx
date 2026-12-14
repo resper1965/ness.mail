@@ -92,14 +92,14 @@ export function OverviewPage() {
             <div className="text-[15px] font-semibold">Welcome aboard!</div>
             <p className="mt-0.5 text-[13px] text-muted text-pretty">Your domain receives mail now. Follow the checklist below to start sending, and invite your team when you're ready.</p>
           </div>
-          <button type="button" onClick={() => setParams({}, { replace: true })} className="grid h-7 w-7 place-items-center rounded-md text-faint hover:bg-surface-2 hover:text-fg" aria-label="Dismiss">
+          <button type="button" onClick={() => setParams({}, { replace: true })} className="grid h-7 w-7 place-items-center  text-faint hover:bg-surface-2 hover:text-fg" aria-label="Dismiss">
             <X className="h-4 w-4" />
           </button>
         </Card>
       )}
 
       {o.update.available && (
-        <div className="flex flex-wrap items-center gap-3 rounded-[10px] border border-primary/20 bg-primary-soft py-2.5 pr-3 pl-3.5 text-[13px] text-primary-text">
+        <div className="flex flex-wrap items-center gap-3  border border-primary/20 bg-primary-soft py-2.5 pr-3 pl-3.5 text-[13px] text-primary-text">
           <ArrowUpRight className="h-[15px] w-[15px] shrink-0" />
           <span className="min-w-0 flex-1 text-pretty">
             <b className="font-semibold">OpenInbox {o.update.latest} is available.</b> You're on {o.update.current}. Run the "Sync upstream" GitHub Action in your repository to update; Cloudflare redeploys automatically.
@@ -176,7 +176,7 @@ export function OverviewPage() {
                 ] as const
               ).map(([l, c]) => (
                 <span key={l} className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-[2px]" style={{ background: c }} />
+                  <span className="h-2 w-2 " style={{ background: c }} />
                   {l}
                 </span>
               ))}
@@ -256,7 +256,7 @@ function Checklist({ items, onHide }: { items: Overview['checklist']; onHide?: (
         </div>
         <Meter value={done} max={items.length} tone="primary" className="w-[180px] max-sm:hidden" />
         {onHide && (
-          <button type="button" onClick={onHide} className="grid h-7 w-7 place-items-center rounded-md text-faint hover:bg-surface-2 hover:text-fg" aria-label="Hide the checklist" title="Hide the checklist">
+          <button type="button" onClick={onHide} className="grid h-7 w-7 place-items-center  text-faint hover:bg-surface-2 hover:text-fg" aria-label="Hide the checklist" title="Hide the checklist">
             <X className="h-4 w-4" />
           </button>
         )}
@@ -268,7 +268,7 @@ function Checklist({ items, onHide }: { items: Overview['checklist']; onHide?: (
             {i.done ? (
               <CircleCheck className="mt-px h-[18px] w-[18px] shrink-0 text-success" />
             ) : (
-              <span className="mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border-[1.5px] border-border-strong text-[10px] font-semibold text-faint">{n + 1}</span>
+              <span className="mt-px grid h-[18px] w-[18px] shrink-0 place-items-center  border-[1.5px] border-border-strong text-[10px] font-semibold text-faint">{n + 1}</span>
             )}
             <div className="min-w-0 flex-1">
               <div className={cn('text-[13px] font-medium', i.done ? 'text-muted line-through decoration-faint' : 'text-fg')}>{i.label}</div>
@@ -302,7 +302,7 @@ function Tile({ icon, label, value, sub, spark, color, bad, to }: { icon: ReactN
       </div>
     </>
   );
-  const cls = cn('flex flex-col gap-0.5 rounded-xl border bg-surface px-4 pt-3.5 pb-3 shadow-card', bad ? 'border-[color-mix(in_oklch,var(--danger)_35%,var(--border))]' : 'border-border');
+  const cls = cn('flex flex-col gap-0.5  border bg-surface px-4 pt-3.5 pb-3 shadow-card', bad ? 'border-[color-mix(in_oklch,var(--danger)_35%,var(--border))]' : 'border-border');
   return to ? (
     <Link to={to} className={cn(cls, 'transition-colors hover:border-border-strong')}>
       {body}

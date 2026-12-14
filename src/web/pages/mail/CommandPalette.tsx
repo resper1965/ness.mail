@@ -129,7 +129,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
   let lastGroup = '';
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-scrim p-4 pt-[12vh] animate-fade-in" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="w-full max-w-[620px] overflow-hidden rounded-[14px] border border-border bg-surface shadow-pop animate-pop-in">
+      <div className="w-full max-w-[620px] overflow-hidden  border border-border bg-surface shadow-pop animate-pop-in">
         <div className="flex h-[54px] items-center gap-3 border-b border-border px-[18px]">
           <Search className="h-[17px] w-[17px] text-faint" />
           <input
@@ -167,7 +167,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
                   data-index={idx}
                   onMouseMove={() => setActive(idx)}
                   onClick={() => choose(i)}
-                  className={cn('flex h-9 w-full items-center gap-3 rounded-lg px-2.5 text-left text-[13.5px]', on ? 'bg-primary-soft text-primary-text' : 'text-fg')}
+                  className={cn('flex h-9 w-full items-center gap-3  px-2.5 text-left text-[13.5px]', on ? 'bg-primary-soft text-primary-text' : 'text-fg')}
                 >
                   <span className={cn('flex [&>svg]:h-4 [&>svg]:w-4', on ? 'text-primary-text' : 'text-faint')}>{i.icon}</span>
                   <span className="min-w-0 flex-1 truncate">{i.label}</span>
@@ -231,7 +231,7 @@ export function KeyCombo({ keys }: { keys: string[] }) {
             {k}
           </span>
         ) : (
-          <Kbd key={i} className="h-5 min-w-5 rounded-[5px] px-1.5 text-[11.5px] text-fg">
+          <Kbd key={i} className="h-5 min-w-5  px-1.5 text-[11.5px] text-fg">
             {k}
           </Kbd>
         ),

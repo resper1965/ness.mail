@@ -34,7 +34,7 @@ const PROVIDER_ACCENT: Record<ProviderType, string> = { resend: '#111111', brevo
 function ProviderMark({ type, size = 38 }: { type: ProviderType; size?: number }) {
   const letter = { resend: 'R', brevo: 'B', mailjet: 'M', cloudflare: 'C', smtp: '@' }[type];
   return (
-    <div className="flex shrink-0 items-center justify-center rounded-[9px] font-bold text-white" style={{ width: size, height: size, background: PROVIDER_ACCENT[type], fontSize: size * 0.42 }}>
+    <div className="flex shrink-0 items-center justify-center  font-bold text-white" style={{ width: size, height: size, background: PROVIDER_ACCENT[type], fontSize: size * 0.42 }}>
       {letter}
     </div>
   );
@@ -56,7 +56,7 @@ function ProvidersSection() {
         {(Object.keys(PROVIDER_INFO) as ProviderType[]).map((t) => {
           const connected = providers.data?.some((p) => p.type === t);
           return (
-            <button key={t} type="button" onClick={() => setConnect(t)} className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 text-left shadow-card transition-colors hover:border-border-strong">
+            <button key={t} type="button" onClick={() => setConnect(t)} className="flex flex-col gap-3  border border-border bg-surface p-4 text-left shadow-card transition-colors hover:border-border-strong">
               <div className="flex w-full items-center gap-3">
                 <ProviderMark type={t} />
                 <div className="min-w-0 flex-1 leading-snug">
@@ -66,7 +66,7 @@ function ProvidersSection() {
               </div>
               <div className="mt-auto flex w-full items-center justify-between gap-2">
                 <StatusPill tone={connected ? 'success' : 'neutral'}>{connected ? 'Connected' : 'Not connected'}</StatusPill>
-                <span className="flex h-7 items-center gap-1.5 rounded-[7px] border border-border px-2.5 text-[12.5px] font-medium whitespace-nowrap shadow-card">
+                <span className="flex h-7 items-center gap-1.5  border border-border px-2.5 text-[12.5px] font-medium whitespace-nowrap shadow-card">
                   <Plug className="h-3.5 w-3.5" />
                   {connected ? 'Add another' : 'Connect'}
                 </span>
@@ -214,7 +214,7 @@ function ProviderCard({ provider: p, onChanged }: { provider: ProviderInfo; onCh
                 </Button>
               </div>
               {expanded === d.domainId && (
-                <div className="mx-5 mb-3 overflow-x-auto rounded-lg border border-border">
+                <div className="mx-5 mb-3 overflow-x-auto  border border-border">
                   <table className="w-full text-xs">
                     <thead className="bg-surface-2 text-left text-faint">
                       <tr className="[&>th]:px-3 [&>th]:py-2 [&>th]:font-medium">
@@ -507,7 +507,7 @@ function EditProviderDialog({ provider: p, onClose, onSaved }: { provider: Provi
             <Input type="number" value={priority} onChange={(e) => setPriority(e.target.value)} />
           </Field>
         </div>
-        {credentialFields(p.type).length > 0 && <div className="space-y-3 rounded-[10px] border border-border p-3.5">
+        {credentialFields(p.type).length > 0 && <div className="space-y-3  border border-border p-3.5">
           <div className="text-xs font-medium text-muted">Credentials (leave masked values to keep them)</div>
           {credentialFields(p.type).map((f) => (
             <Field key={f.key} label={f.label}>
@@ -569,7 +569,7 @@ function CloudflareSection() {
         <div className="flex flex-col gap-4 px-5 pt-3.5 pb-4">
           {replacing && (
             <form
-              className="space-y-2 rounded-[10px] bg-surface-2 p-3"
+              className="space-y-2  bg-surface-2 p-3"
               onSubmit={(e) => {
                 e.preventDefault();
                 run(
@@ -761,7 +761,7 @@ function StorageSection() {
 function SetupStep({ n, title, done, children }: { n: number; title: string; done?: boolean; children: ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span className={cn('flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold', done ? 'bg-success-soft text-success' : 'bg-primary text-primary-fg')}>{done ? <Check className="h-3.5 w-3.5" /> : n}</span>
+      <span className={cn('flex h-6 w-6 shrink-0 items-center justify-center  text-xs font-semibold', done ? 'bg-success-soft text-success' : 'bg-primary text-primary-fg')}>{done ? <Check className="h-3.5 w-3.5" /> : n}</span>
       <div className="min-w-0 flex-1 pt-0.5">
         <div className={cn('text-[13px]', done ? 'text-muted' : 'font-semibold')}>{title}</div>
         <div className="mt-0.5 text-[12.5px] text-muted text-pretty">{children}</div>

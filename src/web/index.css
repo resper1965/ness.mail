@@ -1,68 +1,69 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/montserrat';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Design tokens. Components use these through the Tailwind theme below, so light and dark
    themes are just two sets of variables. */
 :root {
-  --bg: #f6f6f8;
-  --surface: #ffffff;
-  --surface-2: #f1f1f4;
-  --surface-3: #e8e8ed;
-  --border: #e5e5ea;
-  --border-strong: #d2d2da;
-  --text: #16161d;
-  --text-muted: #5b5b68;
-  --text-faint: #8a8a97;
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-soft: #eef0ff;
-  --primary-fg: #ffffff;
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #eef2f7;
+  --surface-3: #e2e8f0;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-faint: #52627a;
+  --primary: #00ade8;
+  --primary-hover: #0097cc;
+  --primary-soft: #eef2f7;
+  --primary-fg: #04121c;
   /* Primary as text on soft backgrounds (active nav, links). */
-  --primary-text: #4338ca;
-  --danger: #d92d20;
+  --primary-text: #006a8f;
+  --danger: #b91c1c;
   --danger-soft: #fdeceb;
-  --success: #137a3f;
+  --success: #065f46;
   --success-soft: #e6f5ec;
-  --warning: #b25a06;
+  --warning: #92400e;
   --warning-soft: #fdf3e2;
-  --ring: rgb(79 70 229 / 0.42);
-  --scrim: rgb(22 22 29 / 0.28);
+  --ring: #00ade8;
+  --scrim: rgb(15 23 42 / 0.28);
   /* Background behind mail bodies, which are written for white. */
   --reading: #ffffff;
-  --shadow: 0 1px 2px rgb(16 16 24 / 0.05), 0 1px 3px rgb(16 16 24 / 0.06);
-  --shadow-lg: 0 16px 40px -12px rgb(16 16 24 / 0.22), 0 4px 12px -4px rgb(16 16 24 / 0.1), 0 0 0 1px rgb(16 16 24 / 0.04);
+  --shadow: none;
+  --shadow-lg: 0 0 0 1px #cbd5e1;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0d0d11;
-  --surface: #15151b;
-  --surface-2: #1c1c24;
-  --surface-3: #25252e;
-  --border: #25252e;
-  --border-strong: #363641;
-  --text: #ededf2;
-  --text-muted: #a1a1ae;
-  --text-faint: #6e6e7c;
-  --primary: #7c74ff;
-  --primary-hover: #918aff;
-  --primary-soft: #221f47;
-  --primary-fg: #ffffff;
-  --primary-text: #b3aeff;
+  --bg: #0e1116;
+  --surface: #16191f;
+  --surface-2: #1e232b;
+  --surface-3: #2a303a;
+  --border: rgb(255 255 255 / 0.14);
+  --border-strong: rgb(255 255 255 / 0.24);
+  --text: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --text-faint: #8fa0b6;
+  --primary: #00ade8;
+  --primary-hover: #33bdee;
+  --primary-soft: #1e232b;
+  --primary-fg: #04121c;
+  --primary-text: #00ade8;
   --danger: #f87171;
   --danger-soft: #351719;
-  --success: #4ade80;
+  --success: #10b981;
   --success-soft: #10301c;
-  --warning: #fbbf24;
+  --warning: #f59e0b;
   --warning-soft: #32260e;
-  --ring: rgb(124 116 255 / 0.5);
+  --ring: #00ade8;
   --scrim: rgb(0 0 0 / 0.55);
-  --reading: #18181f;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-lg: 0 20px 48px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --reading: #16191f;
+  --shadow: none;
+  --shadow-lg: 0 0 0 1px rgb(255 255 255 / 0.24);
   color-scheme: dark;
 }
 
@@ -111,8 +112,16 @@
   --color-warning-soft: var(--warning-soft);
   --shadow-card: var(--shadow);
   --shadow-pop: var(--shadow-lg);
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-head: 'Montserrat Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
 }
 
 html,
@@ -125,15 +134,21 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.5;
-  letter-spacing: -0.003em;
   -webkit-font-smoothing: antialiased;
 }
 
 /* In the base layer so utilities like outline-none win. Text fields draw their own focus ring
    (or their wrapper does), so they get no outline. */
 @layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-head);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
   *:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 1px;
@@ -191,7 +206,7 @@ body {
   font-family: var(--font-mono);
   background: var(--surface-2);
   padding: 0.1em 0.3em;
-  border-radius: 4px;
+  border-radius: 0;
 }
 .editor .ProseMirror p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);

@@ -58,7 +58,7 @@ const PILL: Record<Tone, string> = {
 
 function Outcome({ status }: { status: string }) {
   return (
-    <span className={cn('inline-flex h-5 items-center gap-[5px] rounded-full px-[7px] text-[11.5px] font-medium capitalize', PILL[STATUS_TONE[status] ?? 'danger'])}>
+    <span className={cn('inline-flex h-5 items-center gap-[5px]  px-[7px] text-[11.5px] font-medium capitalize', PILL[STATUS_TONE[status] ?? 'danger'])}>
       <span className="h-[5px] w-[5px] rounded-full bg-current" />
       {status}
     </span>
@@ -89,13 +89,13 @@ export function MailFlowPage() {
         ]}
       >
         {tab !== 'failures' && (
-          <div className="flex h-[30px] w-full items-center gap-2 rounded-[7px] border border-border bg-surface px-2.5 focus-within:border-primary sm:w-60">
+          <div className="flex h-[30px] w-full items-center gap-2  border border-border bg-surface px-2.5 focus-within:border-primary sm:w-60">
             <Search className="h-3.5 w-3.5 text-faint" />
             <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter by address or subject" aria-label="Filter by address or subject" className="min-w-0 flex-1 bg-transparent text-[12.5px] outline-none placeholder:text-faint" />
           </div>
         )}
         {tab === 'inbound' && (
-          <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Outcome" className="select-chevron h-[30px] rounded-[7px] border border-border bg-surface pr-8 pl-2.5 text-[12.5px] text-muted outline-none">
+          <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Outcome" className="select-chevron h-[30px]  border border-border bg-surface pr-8 pl-2.5 text-[12.5px] text-muted outline-none">
             <option value="">All outcomes</option>
             {['delivered', 'spam', 'rejected', 'duplicate', 'unparsed'].map((s) => (
               <option key={s} value={s}>
@@ -235,7 +235,7 @@ function Failures({ data, loading }: { data?: Failure[]; loading: boolean }) {
     <Card className="overflow-hidden">
       {data.map((f) => (
         <div key={f.id} className="flex flex-wrap items-start gap-3 border-b border-border px-5 py-3.5 last:border-b-0">
-          <span className={cn('grid h-7 w-7 shrink-0 place-items-center rounded-[7px]', f.kind === 'failed' ? 'bg-danger-soft text-danger' : 'bg-warning-soft text-warning')}>
+          <span className={cn('grid h-7 w-7 shrink-0 place-items-center ', f.kind === 'failed' ? 'bg-danger-soft text-danger' : 'bg-warning-soft text-warning')}>
             {f.kind === 'failed' ? <CircleX className="h-3.5 w-3.5" /> : <OctagonAlert className="h-3.5 w-3.5" />}
           </span>
           <div className="min-w-60 flex-1">

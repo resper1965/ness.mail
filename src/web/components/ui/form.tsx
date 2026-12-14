@@ -3,7 +3,7 @@ import { Check, Eye, EyeOff, Minus } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 const control =
-  'w-full rounded-lg border border-border bg-surface px-3 text-[13px] text-fg placeholder:text-faint transition-colors focus:border-primary focus:outline-none focus:ring-3 focus:ring-[var(--ring)] disabled:opacity-60 disabled:bg-surface-2';
+  'w-full  border border-border bg-surface px-3 text-[13px] text-fg placeholder:text-faint transition-colors focus:border-primary focus:outline-none focus:ring-3 focus:ring-[var(--ring)] disabled:opacity-60 disabled:bg-surface-2';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...rest }, ref) {
   return <input ref={ref} className={cn(control, 'h-9', className)} {...rest} />;
@@ -88,7 +88,7 @@ export function AddressInput({
   autoFocus?: boolean;
 }) {
   return (
-    <div className="flex h-9 overflow-hidden rounded-lg border border-border bg-surface text-[13px] transition-colors focus-within:border-primary focus-within:ring-3 focus-within:ring-[var(--ring)]">
+    <div className="flex h-9 overflow-hidden  border border-border bg-surface text-[13px] transition-colors focus-within:border-primary focus-within:ring-3 focus-within:ring-[var(--ring)]">
       <input id={id} value={local} onChange={(e) => onLocal(e.target.value.trim())} placeholder={placeholder} autoFocus={autoFocus} className="min-w-0 flex-1 bg-transparent px-3 outline-none placeholder:text-faint" />
       <select
         value={domainId ?? ''}
@@ -119,7 +119,7 @@ export function ChoiceCards<T extends string>({ value, onChange, options }: { va
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.value)}
-            className={cn('flex gap-2.5 rounded-[10px] border px-3.5 py-3 text-left transition-colors', on ? 'border-primary bg-primary-soft' : 'border-border hover:bg-surface-2')}
+            className={cn('flex gap-2.5  border px-3.5 py-3 text-left transition-colors', on ? 'border-primary bg-primary-soft' : 'border-border hover:bg-surface-2')}
           >
             <span className={cn('mt-0.5 h-4 w-4 shrink-0 rounded-full', on ? 'border-[5px] border-primary' : 'border-[1.5px] border-border-strong')} />
             <span className="min-w-0">
@@ -159,7 +159,7 @@ export function Tick({
         onChange(!checked);
       }}
       className={cn(
-        'grid h-[15px] w-[15px] shrink-0 place-items-center rounded-[4px] border-[1.5px] text-primary-fg transition-colors',
+        'grid h-[15px] w-[15px] shrink-0 place-items-center  border-[1.5px] text-primary-fg transition-colors',
         on ? 'border-primary bg-primary' : 'border-border-strong bg-surface hover:border-faint',
         className,
       )}
@@ -179,7 +179,7 @@ export function Checkbox({ label, hint, checked, onChange, disabled }: { label: 
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-4 w-4 rounded border-border-strong accent-[var(--primary)]"
+        className="mt-0.5 h-4 w-4  border-border-strong accent-[var(--primary)]"
       />
       <span className="text-sm">
         <span className="text-fg">{label}</span>
@@ -211,7 +211,7 @@ export function Switch({ checked, onChange, label, disabled }: { checked: boolea
 // `count` shows as a small number after the label, as in filter tabs.
 export function SegmentedControl<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: ReactNode; count?: number }[]; onChange: (v: T) => void }) {
   return (
-    <div className="inline-flex shrink-0 items-center rounded-lg bg-surface-2 p-0.5">
+    <div className="inline-flex shrink-0 items-center  bg-surface-2 p-0.5">
       {options.map((o) => {
         const on = value === o.value;
         return (
@@ -221,7 +221,7 @@ export function SegmentedControl<T extends string>({ value, options, onChange }:
             aria-pressed={on}
             onClick={() => onChange(o.value)}
             className={cn(
-              'inline-flex h-[30px] flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-[13px] font-medium whitespace-nowrap transition-colors',
+              'inline-flex h-[30px] flex-1 items-center justify-center gap-1.5  px-3 text-[13px] font-medium whitespace-nowrap transition-colors',
               on ? 'bg-surface text-fg shadow-card' : 'text-muted hover:text-fg',
             )}
           >

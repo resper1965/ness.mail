@@ -195,7 +195,7 @@ export function ThreadView({
           <IconButton label="Snooze" onClick={onClick} icon={<AlarmClock />} className={mobileIcon} />
         ) : (
           <Tooltip content="Snooze">
-            <button type="button" onClick={onClick} aria-label="Snooze" className={cn('flex h-[30px] items-center gap-[3px] rounded-[7px] px-1.5 text-muted hover:bg-surface-2 hover:text-fg', open && 'bg-surface-2 text-fg')}>
+            <button type="button" onClick={onClick} aria-label="Snooze" className={cn('flex h-[30px] items-center gap-[3px]  px-1.5 text-muted hover:bg-surface-2 hover:text-fg', open && 'bg-surface-2 text-fg')}>
               <AlarmClock className="h-4 w-4" />
               <ChevronDown className="h-3 w-3 text-faint" />
             </button>
@@ -246,7 +246,7 @@ export function ThreadView({
             align="start"
             trigger={({ onClick, open }) => (
               <Tooltip content="Labels">
-                <button type="button" onClick={onClick} aria-label="Labels" className={cn('flex h-[30px] items-center gap-[3px] rounded-[7px] px-1.5 text-muted hover:bg-surface-2 hover:text-fg', open && 'bg-surface-2 text-fg')}>
+                <button type="button" onClick={onClick} aria-label="Labels" className={cn('flex h-[30px] items-center gap-[3px]  px-1.5 text-muted hover:bg-surface-2 hover:text-fg', open && 'bg-surface-2 text-fg')}>
                   <Tag className="h-4 w-4" />
                   <ChevronDown className="h-3 w-3 text-faint" />
                 </button>
@@ -315,7 +315,7 @@ export function ThreadView({
                 {t.labels.map((id) => {
                   const l = labels.find((x) => x.id === id);
                   return l ? (
-                    <span key={id} className="label-chip inline-flex h-[22px] items-center gap-1.5 rounded-md px-2 text-xs font-medium" style={labelChip(l.color)}>
+                    <span key={id} className="label-chip inline-flex h-[22px] items-center gap-1.5  px-2 text-xs font-medium" style={labelChip(l.color)}>
                       <span className="h-[7px] w-[7px] rounded-full" style={labelDot(l.color)} />
                       {l.name}
                     </span>
@@ -341,7 +341,7 @@ export function ThreadView({
           </div>
 
           {messages.length > 0 && (
-            <div className="rounded-xl border border-border bg-surface shadow-card">
+            <div className=" border border-border bg-surface shadow-card">
               {messages.map((m) => (
                 <MessageItem
                   key={m.id}
@@ -385,7 +385,7 @@ export function ThreadView({
                   title: 'Draft',
                 })
               }
-              className="flex h-[42px] w-full items-center gap-2.5 rounded-[10px] border border-dashed border-[color-mix(in_oklch,var(--danger)_45%,transparent)] bg-[color-mix(in_oklch,var(--danger-soft)_60%,transparent)] px-4 text-left text-[13px] transition-colors hover:bg-danger-soft"
+              className="flex h-[42px] w-full items-center gap-2.5  border border-dashed border-[color-mix(in_oklch,var(--danger)_45%,transparent)] bg-[color-mix(in_oklch,var(--danger-soft)_60%,transparent)] px-4 text-left text-[13px] transition-colors hover:bg-danger-soft"
             >
               <Pencil className="h-3.5 w-3.5 text-danger" />
               <span className="font-semibold text-danger">Draft</span>
@@ -472,7 +472,7 @@ function AssignMenu({ assignedTo, mailboxId, onAssign, mobile }: { assignedTo: n
         if (mobile) return <IconButton label="Assign" onClick={click} icon={<UserCheck className={cn(assignedTo && 'text-primary-text')} />} className={mobileIcon} />;
         return assignedTo ? (
           <Tooltip content="Assign">
-            <button type="button" onClick={click} className="ml-0.5 flex h-[30px] items-center gap-1.5 rounded-[7px] bg-primary-soft pr-2 pl-1.5 text-[12.5px] font-medium text-primary-text">
+            <button type="button" onClick={click} className="ml-0.5 flex h-[30px] items-center gap-1.5  bg-primary-soft pr-2 pl-1.5 text-[12.5px] font-medium text-primary-text">
               <UserCheck className="h-[15px] w-[15px]" />
               {assignee ?? 'Assigned'}
               <ChevronDown className="h-3 w-3 opacity-70" />
@@ -480,7 +480,7 @@ function AssignMenu({ assignedTo, mailboxId, onAssign, mobile }: { assignedTo: n
           </Tooltip>
         ) : (
           <Tooltip content="Assign">
-            <button type="button" onClick={click} aria-label="Assign" className={cn('flex h-[30px] items-center gap-[3px] rounded-[7px] px-1.5 text-muted hover:bg-surface-2 hover:text-fg', open && 'bg-surface-2 text-fg')}>
+            <button type="button" onClick={click} aria-label="Assign" className={cn('flex h-[30px] items-center gap-[3px]  px-1.5 text-muted hover:bg-surface-2 hover:text-fg', open && 'bg-surface-2 text-fg')}>
               <UserRound className="h-4 w-4" />
               <ChevronDown className="h-3 w-3 text-faint" />
             </button>
@@ -530,7 +530,7 @@ function Notes({ threadId, notes, currentUserId }: { threadId: number; notes: Th
     }
   };
   return (
-    <div className="rounded-xl border border-[color-mix(in_oklch,var(--warning)_28%,transparent)] bg-warning-soft px-4 py-3.5">
+    <div className=" border border-[color-mix(in_oklch,var(--warning)_28%,transparent)] bg-warning-soft px-4 py-3.5">
       <div className="flex items-center gap-2 text-[13px]">
         <StickyNote className="h-[15px] w-[15px] text-warning" />
         <span className="font-semibold">Internal notes</span>
@@ -606,7 +606,7 @@ function AuthBadge({ m }: { m: Message }) {
         </div>
       }
     >
-      <span tabIndex={0} className={cn('inline-flex h-5 items-center gap-1 rounded-full pr-[7px] pl-[5px] text-[11.5px] font-medium', ok ? 'bg-success-soft text-success' : 'bg-warning-soft text-warning')}>
+      <span tabIndex={0} className={cn('inline-flex h-5 items-center gap-1  pr-[7px] pl-[5px] text-[11.5px] font-medium', ok ? 'bg-success-soft text-success' : 'bg-warning-soft text-warning')}>
         {ok ? <ShieldCheck className="h-3 w-3" /> : <TriangleAlert className="h-3 w-3" />}
         {ok ? 'Verified sender' : 'Unverified sender'}
       </span>
@@ -632,8 +632,8 @@ function AttachmentChip({ a }: { a: Attachment }) {
   const name = a.filename || 'attachment';
   if (!a.stored)
     return (
-      <span className="flex h-[46px] max-w-full items-center gap-2.5 rounded-[10px] border border-dashed border-border-strong pr-3.5 pl-1.5 text-muted max-md:w-full" title="Not stored: attachments are off (text-only mode)">
-        <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[7px] bg-surface-2 text-faint">
+      <span className="flex h-[46px] max-w-full items-center gap-2.5  border border-dashed border-border-strong pr-3.5 pl-1.5 text-muted max-md:w-full" title="Not stored: attachments are off (text-only mode)">
+        <span className="grid h-[34px] w-[34px] shrink-0 place-items-center  bg-surface-2 text-faint">
           <Icon className="h-4 w-4" />
         </span>
         <span className="flex min-w-0 flex-col leading-tight">
@@ -645,10 +645,10 @@ function AttachmentChip({ a }: { a: Attachment }) {
   return (
     <a
       href={`/api/attachments/${a.id}`}
-      className="group flex h-[46px] max-w-full items-center gap-2.5 rounded-[10px] border border-border bg-surface pr-3.5 pl-1.5 transition-shadow hover:border-primary hover:ring-3 hover:ring-primary-soft max-md:w-full md:max-w-72"
+      className="group flex h-[46px] max-w-full items-center gap-2.5  border border-border bg-surface pr-3.5 pl-1.5 transition-shadow hover:border-primary hover:ring-3 hover:ring-primary-soft max-md:w-full md:max-w-72"
       title={`Download ${name}`}
     >
-      <span className={cn('grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[7px]', cls)}>
+      <span className={cn('grid h-[34px] w-[34px] shrink-0 place-items-center ', cls)}>
         <Icon className="h-4 w-4" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col leading-tight">
@@ -702,7 +702,7 @@ function MessageItem({
 
   if (!expanded) {
     return (
-      <button type="button" onClick={onToggle} className={cn(section, 'flex h-[52px] w-full items-center gap-3 px-4 text-left transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-surface-2 md:px-5')}>
+      <button type="button" onClick={onToggle} className={cn(section, 'flex h-[52px] w-full items-center gap-3 px-4 text-left transition-colors first: last: hover:bg-surface-2 md:px-5')}>
         <Avatar name={m.from.name} address={m.from.address} logo={m.fromLogo} size={28} />
         <span className={cn('w-[110px] shrink-0 truncate text-[13px] md:w-[130px]', !m.isRead ? 'font-semibold' : 'font-medium')}>{isMe ? 'me' : displayName(m.from)}</span>
         <span className="min-w-0 flex-1 truncate text-[13px] text-faint">{m.snippet}</span>
@@ -728,7 +728,7 @@ function MessageItem({
 
   const text = splitQuoted(m.text);
   const recent = Date.now() - m.sentAt < 86_400_000;
-  const banner = 'flex flex-wrap items-center gap-2.5 border-b py-2.5 pr-3 pl-4 text-[13px] group-first/msg:rounded-t-xl';
+  const banner = 'flex flex-wrap items-center gap-2.5 border-b py-2.5 pr-3 pl-4 text-[13px] group-first/msg:';
 
   return (
     <article className={section}>
@@ -852,7 +852,7 @@ function MessageItem({
         </div>
       </header>
       {details && (
-        <dl className="mx-4 mb-[18px] grid max-w-[460px] grid-cols-[84px_1fr] gap-x-2 gap-y-1.5 rounded-lg bg-surface-2 px-3.5 py-3 text-[12.5px] md:mr-5 md:ml-[68px]">
+        <dl className="mx-4 mb-[18px] grid max-w-[460px] grid-cols-[84px_1fr] gap-x-2 gap-y-1.5  bg-surface-2 px-3.5 py-3 text-[12.5px] md:mr-5 md:ml-[68px]">
           <dt className="text-faint">From</dt>
           <dd className="break-all">{formatAddress(m.from)}</dd>
           {m.replyTo && (
@@ -901,7 +901,7 @@ function MessageItem({
       )}
       <div className="px-4 pt-1.5 pb-5 md:pr-7 md:pl-[68px]">
         {m.truncated && (
-          <div className="mb-3 flex items-start gap-2.5 rounded-lg bg-surface-2 px-3 py-2.5 text-[12.5px] text-muted">
+          <div className="mb-3 flex items-start gap-2.5  bg-surface-2 px-3 py-2.5 text-[12.5px] text-muted">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             This message was too large to store in full. {m.rawAvailable ? 'Download the .eml from the menu to see all of it.' : ''}
           </div>
@@ -929,7 +929,7 @@ function MessageItem({
                 <button
                   type="button"
                   onClick={() => setShowQuoted((s) => !s)}
-                  className="mt-3 h-4 rounded-full border border-border bg-surface-2 px-2 text-[11px] leading-3 tracking-[1px] text-muted hover:text-fg"
+                  className="mt-3 h-4  border border-border bg-surface-2 px-2 text-[11px] leading-3 tracking-[1px] text-muted hover:text-fg"
                   aria-label={showQuoted ? 'Hide quoted text' : 'Show quoted text'}
                 >
                   •••

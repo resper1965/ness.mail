@@ -29,7 +29,7 @@ export default function SettingsPage() {
       to={`/settings/${to}${keep}`}
       className={({ isActive }) =>
         cn(
-          'flex h-8 shrink-0 items-center gap-2.5 rounded-[7px] px-2.5 text-[13px] whitespace-nowrap transition-colors',
+          'flex h-8 shrink-0 items-center gap-2.5  px-2.5 text-[13px] whitespace-nowrap transition-colors',
           isActive ? 'bg-primary-soft font-semibold text-primary-text [&>svg]:text-primary-text' : 'text-muted hover:bg-surface-2 hover:text-fg [&>svg]:text-faint',
         )
       }

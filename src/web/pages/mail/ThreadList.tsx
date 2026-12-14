@@ -144,12 +144,12 @@ export function ThreadList({
           }}
           className="flex items-center gap-2"
         >
-          <button type="button" onClick={onMenu} className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] text-muted md:hidden" aria-label="Menu">
+          <button type="button" onClick={onMenu} className="grid h-11 w-11 shrink-0 place-items-center  text-muted md:hidden" aria-label="Menu">
             <MenuIcon className="h-5 w-5" />
           </button>
           <div
             className={cn(
-              'flex h-10 flex-1 items-center gap-2 rounded-[10px] border bg-surface pr-1.5 pl-2.5 transition-shadow md:h-[34px] md:rounded-lg',
+              'flex h-10 flex-1 items-center gap-2  border bg-surface pr-1.5 pl-2.5 transition-shadow md:h-[34px] md:',
               searchOpen ? 'border-primary ring-3 ring-[var(--ring)]' : 'border-border',
             )}
           >
@@ -174,7 +174,7 @@ export function ThreadList({
             {search ? (
               <button
                 type="button"
-                className="grid h-[22px] w-[22px] place-items-center rounded-[5px] bg-surface-2 text-faint hover:text-fg"
+                className="grid h-[22px] w-[22px] place-items-center  bg-surface-2 text-faint hover:text-fg"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
                   setSearch('');
@@ -190,12 +190,12 @@ export function ThreadList({
               </span>
             )}
           </div>
-          <button type="button" onClick={onCompose} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary text-primary-fg md:hidden" aria-label="Compose">
+          <button type="button" onClick={onCompose} className="grid h-11 w-11 shrink-0 place-items-center  bg-primary text-primary-fg md:hidden" aria-label="Compose">
             <SquarePen className="h-[18px] w-[18px]" />
           </button>
         </form>
         {searchOpen && (
-          <div className="absolute top-full right-3 left-3 z-20 -mt-1 rounded-[10px] border border-border bg-surface p-1.5 text-[13px] shadow-pop animate-fade-in" onMouseDown={(e) => e.preventDefault()}>
+          <div className="absolute top-full right-3 left-3 z-20 -mt-1  border border-border bg-surface p-1.5 text-[13px] shadow-pop animate-fade-in" onMouseDown={(e) => e.preventDefault()}>
             <div className="px-2 pt-1.5 pb-1 text-[11.5px] font-medium text-faint">Search operators</div>
             {OPERATORS.map(([op, d]) => (
               <button
@@ -206,7 +206,7 @@ export function ThreadList({
                   setSearch(`${base ? `${base} ` : ''}${op.endsWith(':') ? op : `${op} `}`);
                   searchRef.current?.focus();
                 }}
-                className="flex h-[30px] w-full items-center gap-2.5 rounded-md px-2 text-left hover:bg-surface-2"
+                className="flex h-[30px] w-full items-center gap-2.5  px-2 text-left hover:bg-surface-2"
               >
                 <span className="min-w-[132px] font-mono text-xs font-medium text-primary-text">{op}</span>
                 <span className="truncate text-[12.5px] text-muted">{d}</span>
@@ -263,7 +263,7 @@ export function ThreadList({
                 type="button"
                 onClick={onClick}
                 aria-label="Snooze"
-                className={cn('flex h-7 items-center gap-[3px] rounded-[7px] px-1.5 text-muted hover:text-fg', open && 'bg-surface text-fg shadow-card')}
+                className={cn('flex h-7 items-center gap-[3px]  px-1.5 text-muted hover:text-fg', open && 'bg-surface text-fg shadow-card')}
               >
                 <AlarmClock className="h-[15px] w-[15px]" />
                 <ChevronDown className="h-3 w-3 text-faint" />
@@ -336,7 +336,7 @@ export function ThreadList({
               const [a, b, c] = w.split(',');
               return (
                 <div key={w} className="flex gap-[11px] border-b border-border px-3.5 py-3">
-                  <Skeleton className="mt-0.5 h-[15px] w-[15px] rounded-[4px]" />
+                  <Skeleton className="mt-0.5 h-[15px] w-[15px] " />
                   <div className="flex flex-1 flex-col gap-2 pt-[3px]">
                     <div className="flex gap-3">
                       <Skeleton className="h-2.5" style={{ width: a }} />
@@ -357,12 +357,12 @@ export function ThreadList({
         ) : list.length === 0 ? (
           view === 'search' ? (
             <div className="flex flex-col items-center px-9 pt-[72px] text-center">
-              <div className="mb-4 grid h-12 w-12 place-items-center rounded-[14px] bg-surface-2 text-muted">
+              <div className="mb-4 grid h-12 w-12 place-items-center  bg-surface-2 text-muted">
                 <SearchX className="h-[22px] w-[22px]" />
               </div>
               <div className="text-[15px] font-semibold">No results</div>
               <div className="mt-1 text-[13px] text-muted text-pretty">Nothing matches. Try fewer words, or widen the search.</div>
-              <div className="mt-5 flex w-full max-w-[300px] flex-col gap-2 rounded-[10px] border border-border bg-surface px-3.5 py-3 text-left text-[12.5px] text-muted">
+              <div className="mt-5 flex w-full max-w-[300px] flex-col gap-2  border border-border bg-surface px-3.5 py-3 text-left text-[12.5px] text-muted">
                 {[
                   ['in:anywhere', 'Include Archive, Spam, Trash'],
                   ['from:ann', 'Matches name or address'],
@@ -377,7 +377,7 @@ export function ThreadList({
             </div>
           ) : (
             <div className="flex flex-col items-center px-8 pt-24 text-center">
-              <div className={cn('mb-4 grid h-12 w-12 place-items-center rounded-[14px]', view === 'inbox' ? 'bg-success-soft text-success' : 'bg-surface-2 text-muted')}>
+              <div className={cn('mb-4 grid h-12 w-12 place-items-center ', view === 'inbox' ? 'bg-success-soft text-success' : 'bg-surface-2 text-muted')}>
                 {view === 'inbox' ? <CircleCheck className="h-[22px] w-[22px]" /> : <Inbox className="h-[22px] w-[22px]" />}
               </div>
               <div className="text-[15px] font-semibold">{view === 'inbox' ? 'Inbox zero' : 'Nothing here'}</div>
@@ -419,7 +419,7 @@ export function ThreadList({
                     }}
                   >
                     {isSelected ? (
-                      <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-fg">
+                      <span className="grid h-9 w-9 place-items-center  bg-primary text-primary-fg">
                         <Check className="h-4 w-4" />
                       </span>
                     ) : (
@@ -462,7 +462,7 @@ export function ThreadList({
                       {t.labels.slice(0, 3).map((id) => {
                         const l = labelsById.get(id);
                         return l ? (
-                          <span key={id} className="label-chip inline-flex h-[18px] shrink-0 items-center rounded-[5px] px-1.5 text-[11.5px] font-medium" style={labelChip(l.color)}>
+                          <span key={id} className="label-chip inline-flex h-[18px] shrink-0 items-center  px-1.5 text-[11.5px] font-medium" style={labelChip(l.color)}>
                             {l.name}
                           </span>
                         ) : null;
