@@ -276,7 +276,7 @@ function InboxDetail({ mailbox, domains }: { mailbox: MailboxAdmin; domains: Dom
       </Link>
       <PageHeader
         title={mailbox.address}
-        description={`${mailbox.kind === 'shared' ? 'Shared inbox' : 'Personal inbox'} · created ${new Date(mailbox.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })} · ${num(mailbox.threads)} ${mailbox.threads === 1 ? 'conversation' : 'conversations'}${mailbox.isCatchAll ? ' · catch-all for its domain' : ''}`}
+        description={`${mailbox.kind === 'shared' ? 'Shared inbox' : 'Personal inbox'} · created ${new Date(mailbox.createdAt).toLocaleDateString('pt-BR', { month: 'short', day: 'numeric', year: 'numeric' })} · ${num(mailbox.threads)} ${mailbox.threads === 1 ? 'conversation' : 'conversations'}${mailbox.isCatchAll ? ' · catch-all for its domain' : ''}`}
       />
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="flex flex-col gap-4">

@@ -227,7 +227,7 @@ function UserDetail({ user, users }: { user: UserSummary; users: UserSummary[] }
             )}
           </h1>
           <p className="mt-1 text-[13px] text-muted">
-            {user.email} · added {new Date(user.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })} · {user.lastLoginAt ? `last signed in ${timeAgo(user.lastLoginAt)}` : 'never signed in'}
+            {user.email} · added {new Date(user.createdAt).toLocaleDateString('pt-BR', { month: 'short', day: 'numeric', year: 'numeric' })} · {user.lastLoginAt ? `last signed in ${timeAgo(user.lastLoginAt)}` : 'never signed in'}
           </p>
         </div>
       </div>
