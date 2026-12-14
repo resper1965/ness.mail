@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/logo/ness-positivo.png" alt="ness." height="36"><br>
+
 # ness.mail
 
 ### E-mail empresarial gratuito e ilimitado, nos seus próprios domínios
@@ -259,7 +261,6 @@ O que segue está planejado ou em andamento e **ainda não existe**:
 - [ ] **API de caixa de entrada:** uma API REST com chaves por usuário para listar, ler, buscar e enviar e-mail, para que aplicativos, scripts e automações usem as suas caixas. Hoje o ness.mail não tem API de envio para outros sistemas.
 - [ ] **Escrita de e-mail com IA** pelo [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/): rascunhos de resposta, reescrita, mudança de tom e resumo de conversas longas.
 - [ ] **Webhooks** para e-mail recebido.
-- [ ] **Logotipo oficial do ness.mail.** O ícone atual é provisório.
 
 ## Estado do projeto
 

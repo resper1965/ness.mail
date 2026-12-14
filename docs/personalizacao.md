@@ -58,19 +58,19 @@ O administrador também pode mudar o nome da instância em **Administração →
 
 ## Logotipo e ícones
 
-> [!NOTE]
-> O ícone atual (envelope em um quadrado azul) é provisório. Substitua-o pelo logotipo oficial do ness.mail.
-
-Arquivos a substituir:
+O produto usa **apenas o logotipo oficial da NESS** (`ness.`, com o ponto em BlueDot), sem marca própria para o ness.mail. Os arquivos são os do design system, copiados como estão, e não devem ser redesenhados, recoloridos nem esticados.
 
 | Arquivo | Uso |
 | --- | --- |
-| `src/web/public/favicon.svg` | Favicon |
+| `src/web/public/ness-positivo.png` | Logotipo para fundo claro (tema claro) |
+| `src/web/public/ness-negativo.png` | Logotipo para fundo escuro (tema escuro) |
+| `src/web/components/Logo.tsx` | Mostra um dos dois conforme o tema (`dark:`) no cabeçalho e nas telas de entrada |
+| `src/web/public/favicon.svg` | Favicon (o logotipo positivo centralizado sobre branco) |
 | `src/web/public/icon-192.png`, `icon-512.png` | Ícones do PWA (o de 512 também é o ícone mascarável) |
 | `src/web/public/apple-touch-icon.png` | Ícone do iOS (180 x 180) |
-| `src/web/components/Logo.tsx` | Marca no cabeçalho e nas telas de entrada |
+| `assets/logo/` | Cópia dos dois logotipos para documentação |
 
-Use o arquivo oficial do logotipo, sem redesenhá-lo. Os ícones do PWA são PNG quadrados, sem cantos arredondados.
+Os ícones são quadrados, com o logotipo positivo centralizado em fundo branco e sem cantos arredondados. Ao receber uma versão nova do logotipo, substitua os dois PNG de `src/web/public/` e gere de novo os ícones a partir do positivo.
 
 O logotipo que aparece ao lado do e-mail nos aplicativos dos destinatários é outro assunto: é o logotipo **do remetente** (BIMI), configurado por domínio em **Administração → Domínios**.
 

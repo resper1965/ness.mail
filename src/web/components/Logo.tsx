@@ -1,21 +1,19 @@
-// Placeholder mark until the official ness.mail logo (design system assets/logo/) is dropped in.
-export function LogoMark({ size = 28 }: { size?: number }) {
+// Logotipo oficial da NESS (design system). Arquivos copiados como estão, sem redesenhar:
+// positivo (texto escuro) para o tema claro e negativo (texto claro) para o escuro.
+// A altura é proporcional ao `size`; os dois arquivos têm proporções ligeiramente diferentes.
+export function LogoMark({ size = 22 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
-      <rect width="64" height="64" fill="#00ade8" />
-      <path fill="none" stroke="#04121c" strokeWidth="5" strokeLinejoin="miter" d="M14 20h36v26H14zM14 20l18 14 18-14" />
-    </svg>
+    <>
+      <img src="/ness-positivo.png" alt="ness." height={size} style={{ height: size, width: 'auto' }} className="block shrink-0 dark:hidden" />
+      <img src="/ness-negativo.png" alt="ness." height={size} style={{ height: size, width: 'auto' }} className="hidden shrink-0 dark:block" />
+    </>
   );
 }
 
-export function Logo({ name = 'ness.mail' }: { name?: string }) {
-  const [base, ...rest] = name.split('.');
+export function Logo({ size = 22 }: { size?: number }) {
   return (
     <div className="flex items-center gap-2">
-      <LogoMark />
-      <span className="font-[family-name:var(--font-head)] text-[15px] font-medium tracking-tight text-fg">
-        {rest.length ? <>{base}<span className="text-[#00ade8]">.</span>{rest.join('.')}</> : name}
-      </span>
+      <LogoMark size={size} />
     </div>
   );
 }

@@ -80,7 +80,7 @@ export function SetupPage() {
     <div className="min-h-full bg-bg">
       <div className="mx-auto max-w-2xl px-4 py-10 sm:py-14">
         <div className="mb-8 flex flex-col items-center text-center">
-          <LogoMark size={48} />
+          <LogoMark size={34} />
           <h1 className="mt-4 text-2xl font-semibold tracking-tight">Bem-vindo ao ness.mail</h1>
           <p className="mt-1.5 max-w-md text-sm text-muted">Seu e-mail nos seus próprios domínios, rodando na sua conta da Cloudflare. A configuração leva cerca de dois minutos.</p>
         </div>

@@ -151,7 +151,7 @@ export function MailSidebar({
       {onClose && (
         <div className="flex items-center gap-2.5 px-4 pt-3 pb-2 md:hidden">
           <LogoMark size={24} />
-          <span className="flex-1 truncate text-[15px] font-semibold">{session?.instanceName ?? 'ness.mail'}</span>
+          <span className="flex-1 truncate text-[15px] font-semibold">{session?.instanceName && session.instanceName !== 'ness.mail' ? session.instanceName : ''}</span>
           <button type="button" onClick={onClose} className="grid h-9 w-9 place-items-center  text-muted hover:bg-surface-2" aria-label="Fechar menu">
             <X className="h-[18px] w-[18px]" />
           </button>
