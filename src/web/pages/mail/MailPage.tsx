@@ -96,8 +96,8 @@ function MailApp() {
         setSelected(new Set());
         setProgress({ verb: BULK_VERBS[action] ?? 'Atualizando', done: 0, total: matchCount && !matchCount.capped ? matchCount.count : null });
         viewAction(mailboxParam, view, action, opts, (done) => setProgress((p) => p && { ...p, done }))
-          .then((n) => toast.success(`${label ?? 'Atualizado'} · ${n.toLocaleString()} ${n === 1 ? 'conversa' : 'conversas'}`))
-          .catch((e: Error & { done?: number }) => toast.error(`Interrompido após ${(e.done ?? 0).toLocaleString()} ${e.done === 1 ? 'conversa' : 'conversas'}: ${errorText(e)}`))
+          .then((n) => toast.success(`${label ?? 'Atualizado'} · ${n.toLocaleString('pt-BR')} ${n === 1 ? 'conversa' : 'conversas'}`))
+          .catch((e: Error & { done?: number }) => toast.error(`Interrompido após ${(e.done ?? 0).toLocaleString('pt-BR')} ${e.done === 1 ? 'conversa' : 'conversas'}: ${errorText(e)}`))
           .finally(() => setProgress(null));
         return;
       }

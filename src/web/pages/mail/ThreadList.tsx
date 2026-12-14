@@ -131,8 +131,8 @@ export function ThreadList({
   const heading = view === 'search' ? `Resultados para “${query}”` : title;
   // The whole view can be selected once everything loaded is ticked and more remains on the server.
   const offerAll = allSelected && !!q.hasNextPage && view !== 'search' && view !== 'scheduled';
-  const total = matchCount ? `${matchCount.count.toLocaleString()}${matchCount.capped ? '+' : ''}` : null;
-  const emptyCount = q.hasNextPage ? total : list.length.toLocaleString();
+  const total = matchCount ? `${matchCount.count.toLocaleString('pt-BR')}${matchCount.capped ? '+' : ''}` : null;
+  const emptyCount = q.hasNextPage ? total : list.length.toLocaleString('pt-BR');
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -286,8 +286,8 @@ export function ThreadList({
         <div role="status" className="flex h-10 shrink-0 items-center gap-2 border-b border-border px-3.5 text-[13px] text-muted">
           <LoaderCircle className="h-3.5 w-3.5 shrink-0 animate-spin text-primary-text" />
           <span className="truncate">
-            {progress.verb} {progress.done.toLocaleString()}
-            {progress.total !== null && ` de ${progress.total.toLocaleString()}`}…
+            {progress.verb} {progress.done.toLocaleString('pt-BR')}
+            {progress.total !== null && ` de ${progress.total.toLocaleString('pt-BR')}`}…
           </span>
         </div>
       ) : (
@@ -320,7 +320,7 @@ export function ThreadList({
             </>
           ) : (
             <>
-              <span>Todas as {list.length.toLocaleString()} conversas carregadas estão selecionadas.</span>
+              <span>Todas as {list.length.toLocaleString('pt-BR')} conversas carregadas estão selecionadas.</span>
               <button type="button" className="font-medium text-primary-text hover:underline" onClick={() => setAllMatching(true)}>
                 Selecionar todas as {total ? `${total} ` : ''}conversas em {title}
               </button>
