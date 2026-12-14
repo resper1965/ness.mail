@@ -39,8 +39,8 @@ async function login(page: Page) {
   await page.goto('/login');
   await page.locator('#email').fill('admin@example.com');
   await page.locator('#password').fill('correct horse battery staple');
-  await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.getByText('Mail traffic')).toBeVisible();
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await expect(page.getByText('Tráfego de e-mail')).toBeVisible();
 }
 
 test('README screenshots', async ({ page }) => {
