@@ -53,7 +53,7 @@ auth.post('/login', async (c) => {
   if (!user || !ok || user.status !== 'active') {
     await recordFailure(c.env.DB, clientIpKey('login', ip), LOGIN_PER_IP);
     await recordFailure(c.env.DB, accountKey('login', email), LOGIN_PER_ACCOUNT);
-    if (user && ok && user.status !== 'active') throw new HttpError(403, 'disabled', 'This account is disabled. Ask an admin.');
+    if (user && ok && user.status !== 'active') throw new HttpError(403, 'disabled', 'Esta conta está desativada. Fale com um administrador.');
     throw invalidLogin();
   }
   await clearFailures(c.env.DB, accountKey('login', email));
@@ -99,7 +99,7 @@ auth.post('/2fa', async (c) => {
   }
   if (!ok) {
     await recordFailure(c.env.DB, accountKey('2fa', user.email), LOGIN_PER_ACCOUNT);
-    throw new HttpError(401, 'invalid_code', 'That code is not valid. Try the current one from your app.');
+    throw new HttpError(401, 'invalid_code', 'Este código não é válido. Use o código atual do seu aplicativo.');
   }
   await clearFailures(c.env.DB, accountKey('2fa', user.email));
   await c.env.DB.prepare('UPDATE sessions SET mfa_pending = 0 WHERE id = ?').bind(session.id).run();
@@ -124,7 +124,7 @@ auth.post('/recover', async (c) => {
   const keyOk = !!c.env.ENCRYPTION_KEY && (await safeEqual(setupKey.trim(), c.env.ENCRYPTION_KEY));
   if (!owner || !keyOk || owner.email !== email.trim().toLowerCase()) {
     await recordFailure(c.env.DB, clientIpKey('recover', ip), KEY_CHECK_PER_IP);
-    throw new HttpError(403, 'recover_failed', 'The owner email or recovery key is wrong.');
+    throw new HttpError(403, 'recover_failed', 'O e-mail do proprietário ou a chave de recuperação está incorreto.');
   }
   await changePassword(c.env.DB, owner.id, newPassword);
   // So the owner can sign in at once, from wherever they are.

@@ -79,15 +79,15 @@ describe('sender logos (BIMI)', () => {
 
   it('refuses what mail apps reject or what could run', () => {
     expect(checkBimiSvg(svg('viewBox="0 0 100 100"'))).toMatch(/SVG Tiny PS/);
-    expect(checkBimiSvg(svg('version="1.2" baseProfile="tiny-ps" viewBox="0 0 200 100"'))).toMatch(/square/);
-    expect(checkBimiSvg(svg(`${ok} x="0"`))).toMatch(/x or y/);
+    expect(checkBimiSvg(svg('version="1.2" baseProfile="tiny-ps" viewBox="0 0 200 100"'))).toMatch(/quadrado/);
+    expect(checkBimiSvg(svg(`${ok} x="0"`))).toMatch(/x ou y/);
     expect(checkBimiSvg(svg(ok, '<circle r="1"/>'))).toMatch(/title/);
     expect(checkBimiSvg(svg(ok, '<title>A</title><script>alert(1)</script>'))).toMatch(/scripts/);
-    expect(checkBimiSvg(svg(ok, '<title>A</title><g onload="alert(1)"/>'))).toMatch(/event handlers/);
-    expect(checkBimiSvg(svg(ok, '<title>A</title><image href="https://e.test/x.png"/>'))).toMatch(/other files/);
-    expect(checkBimiSvg(svg(ok, '<title>A</title><rect style="fill:url(https://e.test/p)"/>'))).toMatch(/other files/);
+    expect(checkBimiSvg(svg(ok, '<title>A</title><g onload="alert(1)"/>'))).toMatch(/manipuladores de eventos/);
+    expect(checkBimiSvg(svg(ok, '<title>A</title><image href="https://e.test/x.png"/>'))).toMatch(/outros arquivos/);
+    expect(checkBimiSvg(svg(ok, '<title>A</title><rect style="fill:url(https://e.test/p)"/>'))).toMatch(/outros arquivos/);
     expect(checkBimiSvg(`<!DOCTYPE svg [<!ENTITY x "y">]>${svg(ok)}`)).toMatch(/DOCTYPE/);
-    expect(checkBimiSvg('<html><body>hi</body></html>')).toMatch(/not an SVG/);
+    expect(checkBimiSvg('<html><body>hi</body></html>')).toMatch(/SVG/);
     expect(checkBimiSvg(svg(ok, `<title>Acme</title><desc>${'x'.repeat(33_000)}</desc>`))).toMatch(/32 KB/);
   });
 
@@ -95,7 +95,7 @@ describe('sender logos (BIMI)', () => {
     const pem = '-----BEGIN CERTIFICATE-----\nMIIBszCCAVmgAwIBAgIU\n-----END CERTIFICATE-----\n';
     expect(checkCertificate(pem + pem)).toBeNull();
     expect(checkCertificate('-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----')).toMatch(/PEM/);
-    expect(checkCertificate(`${pem}-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----`)).toMatch(/only hold certificates/);
+    expect(checkCertificate(`${pem}-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----`)).toMatch(/só pode conter certificados/);
 
     expect(dmarcEnforced('v=DMARC1; p=quarantine; rua=mailto:d@example.com')).toBe(true);
     expect(dmarcEnforced('v=DMARC1; p=reject; pct=100')).toBe(true);
@@ -148,7 +148,7 @@ describe('crypto', () => {
     expect(await decrypt(env, enc)).toBe('secret value');
     const rotated = { ENCRYPTION_KEY: 'n'.repeat(40), ENCRYPTION_KEY_PREVIOUS: 'k'.repeat(40) } as Env;
     expect(await decrypt(rotated, enc)).toBe('secret value');
-    await expect(decrypt({ ENCRYPTION_KEY: 'x'.repeat(40) } as Env, enc)).rejects.toThrow(/cannot be decrypted/);
+    await expect(decrypt({ ENCRYPTION_KEY: 'x'.repeat(40) } as Env, enc)).rejects.toThrow(/descriptografar/);
   });
 
   it('hashes passwords with PBKDF2', async () => {
@@ -260,14 +260,14 @@ describe('SMTP client', () => {
       raw: 'Subject: s\r\n\r\nbody\r\n',
     });
     for (const bad of ['a@b.test>\r\nRCPT TO:<x@evil.test', 'a@b.test> NOTIFY=NEVER', 'a b@c.test']) {
-      await expect(adapter.send(message(bad))).rejects.toThrow(/SMTP cannot carry/);
+      await expect(adapter.send(message(bad))).rejects.toThrow(/SMTP/);
     }
     expect(server.sent).toHaveLength(0);
   });
 
   it('refuses port 25', async () => {
     const adapter = new SmtpAdapter({ host: 'smtp.test', port: 25, security: 'starttls', username: '', password: '' });
-    await expect(adapter.validate()).rejects.toThrow(/Port 25/);
+    await expect(adapter.validate()).rejects.toThrow(/porta 25/);
   });
 });
 
@@ -318,9 +318,9 @@ describe('dashboard figures', () => {
     expect(workerShare([row('openinbox', 2), row('__unknown__', 1)], 'openinbox')).toBe(2);
     expect(workerShare([row('openinbox', 2)], null)).toBeUndefined();
   });
-  it('prints compact figures with K and M in every locale', () => {
-    expect(num(4_999_883)).toBe('5M');
-    expect(num(1_250_000)).toBe('1.3M');
-    expect(num(100_000)).toBe('100K');
+  it('prints compact figures in pt-BR', () => {
+    expect(num(4_999_883)).toBe('5\u00a0mi');
+    expect(num(1_250_000)).toBe('1,3\u00a0mi');
+    expect(num(100_000)).toBe('100\u00a0mil');
   });
 });

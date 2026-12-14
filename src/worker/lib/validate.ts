@@ -8,19 +8,19 @@ export async function body<S extends z.ZodType>(c: Context, schema: S): Promise<
   try {
     raw = await c.req.json();
   } catch {
-    throw badRequest('Expected a JSON body.');
+    throw badRequest('Esperava-se um corpo JSON.');
   }
   const r = schema.safeParse(raw);
   if (!r.success) {
     const issue = r.error.issues[0];
     const field = issue?.path.join('.');
-    throw badRequest(field ? `${field}: ${issue.message}` : (issue?.message ?? 'Invalid request.'), 'validation', r.error.issues);
+    throw badRequest(field ? `${field}: ${issue.message}` : (issue?.message ?? 'Requisição inválida.'), 'validation', r.error.issues);
   }
   return r.data;
 }
 
 export function intParam(c: Context, name: string): number {
   const v = Number(c.req.param(name));
-  if (!Number.isSafeInteger(v) || v <= 0) throw badRequest(`Invalid ${name}.`);
+  if (!Number.isSafeInteger(v) || v <= 0) throw badRequest(`${name} inválido.`);
   return v;
 }

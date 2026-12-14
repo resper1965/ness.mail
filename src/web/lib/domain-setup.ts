@@ -14,11 +14,11 @@ export async function runDomainSetup(domainId: number, onSteps: (s: DomainSetupS
     onSteps(r.steps);
     if (r.done) return { done: true };
     const failed = r.steps.find((s) => s.status === 'error');
-    if (failed) return { done: false, error: failed.message ?? 'A step failed.', step: failed.label };
+    if (failed) return { done: false, error: failed.message ?? 'Uma etapa falhou.', step: failed.label };
     waiting = r.steps.find((s) => s.status === 'running');
     if (waiting) await new Promise((res) => setTimeout(res, POLL_MS));
   }
   return waiting
-    ? { done: false, error: 'Cloudflare still has not finished turning on Email Routing. It can take a few minutes: retry shortly.', step: waiting.label }
+    ? { done: false, error: 'A Cloudflare ainda não terminou de ativar o Email Routing. Isso pode levar alguns minutos: tente novamente em instantes.', step: waiting.label }
     : { done: false };
 }

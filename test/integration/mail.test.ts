@@ -378,7 +378,7 @@ describe('sending', () => {
     const again = await admin.post('/api/drafts', { mailboxId: boxes[0].id, from: 'admin@example.com', to: [{ name: '', address: 'gone@dest.test' }], subject: 'Again', html: '<p>Hi</p>' });
     const r = await admin.post(`/api/drafts/${again.id}/send`, {});
     expect(r.status).toBe('failed');
-    expect(r.error).toMatch(/bounced before/);
+    expect(r.error).toMatch(/já devolveu e-mails antes/);
   });
 
   it('replaces the webhook on re-register and deletes it with the provider', async () => {

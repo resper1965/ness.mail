@@ -18,7 +18,7 @@ import { PasswordStrength } from '../../components/PasswordStrength';
 export function ProfileSettings() {
   return (
     <div className="space-y-6">
-      <PageHeader title="Profile" description="Your name and sign-in email." />
+      <PageHeader title="Perfil" description="Seu nome e o e-mail de login." />
       <Profile />
     </div>
   );
@@ -27,7 +27,7 @@ export function ProfileSettings() {
 export function AppearanceSettings() {
   return (
     <div className="space-y-6">
-      <PageHeader title="Appearance" description="Theme and desktop notifications for this browser." />
+      <PageHeader title="Aparência" description="Tema e notificações da área de trabalho neste navegador." />
       <Appearance />
     </div>
   );
@@ -36,7 +36,7 @@ export function AppearanceSettings() {
 export function SecuritySettings() {
   return (
     <div className="space-y-6">
-      <PageHeader title="Security" description="Your password and two-factor authentication." />
+      <PageHeader title="Segurança" description="Sua senha e a autenticação em dois fatores." />
       <Password />
       <TwoFactor />
     </div>
@@ -46,7 +46,7 @@ export function SecuritySettings() {
 export function DevicesSettings() {
   return (
     <div className="space-y-6">
-      <PageHeader title="Devices" description="Browsers signed in to your account. Sign out any you don't recognize." />
+      <PageHeader title="Dispositivos" description="Navegadores conectados à sua conta. Encerre as sessões que você não reconhece." />
       <Sessions />
     </div>
   );
@@ -59,17 +59,17 @@ function Profile() {
   const { run, busy } = useAction();
   return (
     <Card>
-      <CardHeader title="Profile" />
+      <CardHeader title="Perfil" />
       <div className="space-y-4 p-5">
-        <Field label="Name">
+        <Field label="Nome">
           <Input value={name} onChange={(e) => setName(e.target.value)} />
         </Field>
-        <Field label="Sign-in email" hint="Ask an admin to change it.">
+        <Field label="E-mail de login" hint="Peça a um administrador para alterá-lo.">
           <Input value={user?.email ?? ''} disabled />
         </Field>
         <div className="flex justify-end">
-          <Button variant="primary" loading={!!busy} onClick={() => run('save', () => patch('/account', { name }).then(refresh), 'Saved')}>
-            Save
+          <Button variant="primary" loading={!!busy} onClick={() => run('save', () => patch('/account', { name }).then(refresh), 'Salvo')}>
+            Salvar
           </Button>
         </div>
       </div>
@@ -90,27 +90,27 @@ function Appearance() {
   };
   return (
     <Card>
-      <CardHeader title="Theme and notifications" />
+      <CardHeader title="Tema e notificações" />
       <div className="space-y-5 p-5">
-        <Field label="Theme">
+        <Field label="Tema">
           <SegmentedControl
             value={theme}
             onChange={setTheme}
             options={[
-              { value: 'light', label: <span className="flex items-center gap-1.5"><Sun className="h-3.5 w-3.5" />Light</span> },
-              { value: 'dark', label: <span className="flex items-center gap-1.5"><Moon className="h-3.5 w-3.5" />Dark</span> },
-              { value: 'system', label: <span className="flex items-center gap-1.5"><Monitor className="h-3.5 w-3.5" />System</span> },
+              { value: 'light', label: <span className="flex items-center gap-1.5"><Sun className="h-3.5 w-3.5" />Claro</span> },
+              { value: 'dark', label: <span className="flex items-center gap-1.5"><Moon className="h-3.5 w-3.5" />Escuro</span> },
+              { value: 'system', label: <span className="flex items-center gap-1.5"><Monitor className="h-3.5 w-3.5" />Sistema</span> },
             ]}
           />
         </Field>
         <div className="flex items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-sm font-medium">
-              <Bell className="h-4 w-4" /> Desktop notifications
+              <Bell className="h-4 w-4" /> Notificações da área de trabalho
             </div>
-            <div className="text-xs text-muted">Notify about new inbox mail while OpenInbox is open in a background tab (this browser only).</div>
+            <div className="text-xs text-muted">Avisa sobre novos e-mails na caixa de entrada enquanto o ness.mail estiver aberto em uma aba em segundo plano (somente neste navegador).</div>
           </div>
-          <Switch checked={notify} onChange={toggleNotify} label="Desktop notifications" />
+          <Switch checked={notify} onChange={toggleNotify} label="Notificações da área de trabalho" />
         </div>
       </div>
     </Card>
@@ -125,30 +125,30 @@ function Password() {
   const { run, busy } = useAction();
   return (
     <Card>
-      <CardHeader icon={<KeyRound className="h-5 w-5" />} title="Password" description="Changing it signs out your other devices." />
+      <CardHeader icon={<KeyRound className="h-5 w-5" />} title="Senha" description="Ao alterá-la, seus outros dispositivos são desconectados." />
       <form
         className="space-y-4 p-5"
         onSubmit={(e) => {
           e.preventDefault();
           if (next !== confirm) return;
-          run('pw', () => post('/account/password', { current, next }).then(() => { setCurrent(''); setNext(''); setConfirm(''); }), 'Password changed');
+          run('pw', () => post('/account/password', { current, next }).then(() => { setCurrent(''); setNext(''); setConfirm(''); }), 'Senha alterada');
         }}
       >
-        <Field label="Current password">
+        <Field label="Senha atual">
           <PasswordInput value={current} onChange={(e) => setCurrent(e.target.value)} autoComplete="current-password" required={!user?.mustChangePassword} />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="New password">
+          <Field label="Nova senha">
             <PasswordInput value={next} onChange={(e) => setNext(e.target.value)} autoComplete="new-password" required minLength={10} />
           </Field>
-          <Field label="Confirm" error={confirm && next !== confirm ? 'Does not match' : undefined}>
+          <Field label="Confirmar" error={confirm && next !== confirm ? 'Não coincide' : undefined}>
             <PasswordInput value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" required />
           </Field>
         </div>
         <PasswordStrength password={next} />
         <div className="flex justify-end">
           <Button type="submit" variant="primary" loading={!!busy}>
-            Change password
+            Alterar senha
           </Button>
         </div>
       </form>
@@ -170,25 +170,25 @@ function TwoFactor() {
     <Card>
       <CardHeader
         icon={<Shield className="h-5 w-5" />}
-        title="Two-factor authentication"
-        description="Ask for a code from an authenticator app when signing in."
-        action={user?.totpEnabled ? <Badge tone="success">On</Badge> : <Badge>Off</Badge>}
+        title="Autenticação em dois fatores"
+        description="Pede um código de um aplicativo autenticador ao entrar."
+        action={user?.totpEnabled ? <Badge tone="success">Ativada</Badge> : <Badge>Desativada</Badge>}
       />
       <div className="p-5">
         {user?.totpEnabled ? (
           <Button variant="outline" onClick={() => setDisable(true)}>
-            Turn off
+            Desativar
           </Button>
         ) : (
           <Button variant="primary" loading={busy === 'start'} onClick={() => run('start', async () => setSetup(await post<{ secret: string; uri: string }>('/account/2fa/setup')))}>
-            Set up two-factor
+            Configurar dois fatores
           </Button>
         )}
       </div>
       <Dialog
         open={!!setup && !codes}
         onClose={() => setSetup(null)}
-        title="Scan with your authenticator app"
+        title="Escaneie com seu aplicativo autenticador"
         footer={
           <Button
             variant="primary"
@@ -205,7 +205,7 @@ function TwoFactor() {
               })
             }
           >
-            Verify and turn on
+            Verificar e ativar
           </Button>
         }
       >
@@ -213,10 +213,10 @@ function TwoFactor() {
           <div className="space-y-4">
             <div className="mx-auto w-48  bg-white p-2" dangerouslySetInnerHTML={{ __html: renderSVG(setup.uri, { border: 1 }) }} />
             <div className="text-center text-xs text-muted">
-              Or enter this key: <span className="font-mono text-fg">{setup.secret.match(/.{1,4}/g)?.join(' ')}</span> <CopyButton text={setup.secret} />
+              Ou informe esta chave: <span className="font-mono text-fg">{setup.secret.match(/.{1,4}/g)?.join(' ')}</span> <CopyButton text={setup.secret} />
             </div>
             {error && <Alert tone="danger">{error}</Alert>}
-            <Field label="6-digit code from the app">
+            <Field label="Código de 6 dígitos do aplicativo">
               <Input value={code} onChange={(e) => setCode(e.target.value)} inputMode="numeric" className="text-center font-mono text-lg tracking-widest" autoFocus />
             </Field>
           </div>
@@ -229,8 +229,8 @@ function TwoFactor() {
           setSetup(null);
           refresh();
         }}
-        title="Save your recovery codes"
-        description="Each code signs you in once if you lose your phone. They won't be shown again."
+        title="Guarde seus códigos de recuperação"
+        description="Cada código permite um login caso você perca o celular. Eles não serão exibidos novamente."
         footer={
           <Button
             variant="primary"
@@ -240,7 +240,7 @@ function TwoFactor() {
               refresh();
             }}
           >
-            I saved them
+            Já guardei
           </Button>
         }
       >
@@ -248,21 +248,21 @@ function TwoFactor() {
           {codes?.map((c) => <span key={c}>{c}</span>)}
         </div>
         <div className="mt-2 flex justify-end">
-          <CopyButton text={(codes ?? []).join('\n')} label="Copy all" />
+          <CopyButton text={(codes ?? []).join('\n')} label="Copiar todos" />
         </div>
       </Dialog>
       <Dialog
         open={disable}
         onClose={() => setDisable(false)}
-        title="Turn off two-factor?"
+        title="Desativar a autenticação em dois fatores?"
         size="sm"
         footer={
-          <Button variant="danger" loading={busy === 'disable'} onClick={() => run('disable', () => post('/account/2fa/disable', { current: password }).then(() => { setDisable(false); setPassword(''); refresh(); }), 'Two-factor turned off')}>
-            Turn off
+          <Button variant="danger" loading={busy === 'disable'} onClick={() => run('disable', () => post('/account/2fa/disable', { current: password }).then(() => { setDisable(false); setPassword(''); refresh(); }), 'Autenticação em dois fatores desativada')}>
+            Desativar
           </Button>
         }
       >
-        <Field label="Your password">
+        <Field label="Sua senha">
           <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} autoFocus />
         </Field>
       </Dialog>
@@ -274,21 +274,21 @@ function Sessions() {
   const q = useQuery({ queryKey: ['sessions'], queryFn: () => get<{ id: string; ip: string | null; userAgent: string | null; createdAt: number; lastSeenAt: number; current: boolean }[]>('/account/sessions') });
   const { run } = useAction();
   const describe = (ua: string | null) => {
-    if (!ua) return 'Unknown device';
-    const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
+    if (!ua) return 'Dispositivo desconhecido';
+    const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Navegador';
     const os = /Windows/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) ? 'macOS' : /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : /Linux/.test(ua) ? 'Linux' : '';
-    return `${browser}${os ? ` on ${os}` : ''}`;
+    return `${browser}${os ? ` no ${os}` : ''}`;
   };
   useEffect(() => undefined, []);
   return (
     <Card>
       <CardHeader
         icon={<Laptop className="h-5 w-5" />}
-        title="Signed-in devices"
+        title="Dispositivos conectados"
         action={
           (q.data?.length ?? 0) > 1 && (
-            <Button size="sm" onClick={() => run('all', () => post('/account/sessions/revoke-others').then(() => q.refetch()), 'Signed out everywhere else')}>
-              Sign out others
+            <Button size="sm" onClick={() => run('all', () => post('/account/sessions/revoke-others').then(() => q.refetch()), 'Sessões nos outros dispositivos encerradas')}>
+              Encerrar as outras sessões
             </Button>
           )
         }
@@ -298,15 +298,15 @@ function Sessions() {
           <div key={s.id} className="flex items-center gap-3 px-5 py-3">
             <div className="min-w-0 flex-1">
               <div className="text-sm font-medium">
-                {describe(s.userAgent)} {s.current && <Badge tone="success">This device</Badge>}
+                {describe(s.userAgent)} {s.current && <Badge tone="success">Este dispositivo</Badge>}
               </div>
               <div className="text-xs text-muted">
-                {s.ip ?? 'unknown IP'} · active {timeAgo(s.lastSeenAt)} · signed in {timeAgo(s.createdAt)}
+                {s.ip ?? 'IP desconhecido'} · ativo {timeAgo(s.lastSeenAt)} · conectado {timeAgo(s.createdAt)}
               </div>
             </div>
             {!s.current && (
               <Button size="xs" variant="ghost" icon={<Trash className="h-3.5 w-3.5" />} onClick={() => run('rm', () => del(`/account/sessions/${s.id}`).then(() => q.refetch()))}>
-                Sign out
+                Encerrar sessão
               </Button>
             )}
           </div>

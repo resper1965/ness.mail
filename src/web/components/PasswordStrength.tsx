@@ -15,7 +15,7 @@ export function passwordScore(p: string): number {
 
 export function PasswordStrength({ password }: { password: string }) {
   const score = passwordScore(password);
-  const labels = ['Too short', 'Weak', 'Okay', 'Good', 'Strong'];
+  const labels = ['Muito curta', 'Fraca', 'Razoável', 'Boa', 'Forte'];
   const colors = ['bg-danger', 'bg-danger', 'bg-warning', 'bg-success', 'bg-success'];
   if (!password) return null;
   return (
@@ -25,7 +25,7 @@ export function PasswordStrength({ password }: { password: string }) {
           <div key={i} className={cn('h-1 flex-1 ', i < Math.max(score, 1) ? colors[score] : 'bg-surface-3')} />
         ))}
       </div>
-      <span className="w-16 text-right text-xs text-muted">{labels[score]}</span>
+      <span className="w-20 text-right text-xs text-muted">{labels[score]}</span>
     </div>
   );
 }

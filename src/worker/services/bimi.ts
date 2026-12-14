@@ -59,16 +59,16 @@ export async function getSenderLogo(env: Env, settings: AppSettings, base: strin
 // uploaded file. The server fetches it because most sites don't let a browser read them from
 // another origin. It is stored, not linked, so a change at that address can't break the logo.
 export async function fetchLogo(url: string): Promise<string> {
-  if (!url.startsWith('https://')) throw badRequest('Use an https:// address.', 'invalid_logo');
+  if (!url.startsWith('https://')) throw badRequest('Use um endereço https://.', 'invalid_logo');
   let res: Response;
   try {
     res = await fetch(url, { headers: { accept: 'image/svg+xml' }, signal: AbortSignal.timeout(8000) });
   } catch (e) {
-    throw badRequest(`The logo could not be loaded: ${errorMessage(e)}`, 'logo_unreachable');
+    throw badRequest(`Não foi possível carregar o logotipo: ${errorMessage(e)}`, 'logo_unreachable');
   }
-  if (!res.ok) throw badRequest(`The logo could not be loaded (HTTP ${res.status}).`, 'logo_unreachable');
+  if (!res.ok) throw badRequest(`Não foi possível carregar o logotipo (HTTP ${res.status}).`, 'logo_unreachable');
   const svg = await readLimited(res, BIMI_MAX_SVG);
-  if (svg === null) throw badRequest('The logo is larger than 32 KB, the size mail apps accept.', 'invalid_logo');
+  if (svg === null) throw badRequest('O logotipo tem mais de 32 KB, o tamanho máximo aceito pelos apps de e-mail.', 'invalid_logo');
   const problem = checkBimiSvg(svg);
   if (problem) throw badRequest(problem, 'invalid_logo');
   return svg;
@@ -79,7 +79,7 @@ export async function setSenderLogo(env: Env, settings: AppSettings, base: strin
   const d = await getDomain(env.DB, domainId);
   const stored = await first<LogoRow>(env.DB, 'SELECT svg, certificate, updated_at FROM sender_logos WHERE domain_id = ?', d.id);
   const svg = input.svg ?? stored?.svg;
-  if (!svg) throw badRequest('Choose an SVG logo.', 'invalid_logo');
+  if (!svg) throw badRequest('Escolha um logotipo em SVG.', 'invalid_logo');
   const certificate = input.certificate === undefined ? (stored?.certificate ?? null) : input.certificate?.trim() || null;
   const problem = checkBimiSvg(svg) ?? (certificate ? checkCertificate(certificate) : null);
   if (problem) throw badRequest(problem, 'invalid_logo');
@@ -95,7 +95,7 @@ export async function setSenderLogo(env: Env, settings: AppSettings, base: strin
   );
   const { url, certificateUrl } = urls(base, d.name, row);
   const [result] = await applyRecords(cf, d.zone_id, d.name, [{ type: 'TXT', name: 'default._bimi', content: bimiRecord(url, certificateUrl), purpose: 'bimi' }]);
-  if (!result?.ok) throw new HttpError(502, 'dns_failed', `The logo is saved, but the default._bimi record could not be written: ${result?.message ?? 'unknown error'}`);
+  if (!result?.ok) throw new HttpError(502, 'dns_failed', `O logotipo foi salvo, mas não foi possível gravar o registro default._bimi: ${result?.message ?? 'erro desconhecido'}`);
   return getSenderLogo(env, settings, base, d.id);
 }
 
@@ -112,7 +112,7 @@ export async function enforceDmarc(env: Env, settings: AppSettings, domainId: nu
   const spec = { type: 'TXT' as const, name: '_dmarc', content, purpose: 'dmarc' as const };
   const action: DnsAction = dmarc[0] ? { op: 'update', spec, name, type: 'TXT', content, recordId: dmarc[0].id } : { op: 'create', spec, name, type: 'TXT', content };
   const [result] = await applyActions(cf, d.zone_id, [action]);
-  if (!result?.ok) throw new HttpError(502, 'dns_failed', `The DMARC record could not be written: ${result?.message ?? 'unknown error'}`);
+  if (!result?.ok) throw new HttpError(502, 'dns_failed', `Não foi possível gravar o registro DMARC: ${result?.message ?? 'erro desconhecido'}`);
   return { record: content, enforced: true, fix: null };
 }
 

@@ -87,7 +87,7 @@ export class ResendAdapter implements ProviderAdapter {
     } catch (e) {
       // Sending-only keys can't list domains but can send.
       if (e instanceof ProviderError && e.status === 401 && /restricted/i.test(e.message)) {
-        return { note: 'This is a sending-only key. Domains must be verified in the Resend dashboard.' };
+        return { note: 'Esta chave só permite envio. Verifique os domínios no painel da Resend.' };
       }
       throw e;
     }

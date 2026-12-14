@@ -101,7 +101,7 @@ export class BrevoAdapter implements ProviderAdapter {
   }
 
   private toSetup(domain: string, d: BrevoDomain | null): DomainSetup {
-    if (!d) return { externalId: null, status: 'pending', records: [], message: 'Brevo did not return the domain.' };
+    if (!d) return { externalId: null, status: 'pending', records: [], message: 'A Brevo não retornou o domínio.' };
     return {
       externalId: d.id ? String(d.id) : domain,
       status: d.authenticated ? 'verified' : 'pending',
@@ -135,7 +135,7 @@ export class BrevoAdapter implements ProviderAdapter {
     try {
       const r = await this.call<{ id: number }>('POST', '/webhooks', {
         url,
-        description: 'OpenInbox delivery events',
+        description: 'Eventos de entrega do ness.mail',
         events: ['delivered', 'hardBounce', 'softBounce', 'spam', 'blocked', 'invalid', 'unsubscribed'],
         type: 'transactional',
       });

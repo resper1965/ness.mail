@@ -173,12 +173,12 @@ export async function handleEmail(message: ForwardableEmailMessage, env: Env, ct
     log('inbound.rejected', { to: rcpt, size, reason });
   };
 
-  if (!settings.setupCompletedAt) return reject('This mail server is not set up yet.');
+  if (!settings.setupCompletedAt) return reject('Este servidor de e-mail ainda não foi configurado.');
   const limit = settings.maxInboundMb * 1024 * 1024;
-  if (size > limit) return reject(`Message too large (limit ${settings.maxInboundMb} MB).`);
+  if (size > limit) return reject(`Mensagem grande demais (limite de ${settings.maxInboundMb} MB).`);
   const recipient = await resolveRecipient(env.DB, rcpt);
   if (!recipient) return reject('550 5.1.1 Unknown recipient.');
-  if (envelopeFrom && (await isBlocked(env.DB, recipient.mailboxId, envelopeFrom))) return reject('Message rejected by the recipient.');
+  if (envelopeFrom && (await isBlocked(env.DB, recipient.mailboxId, envelopeFrom))) return reject('Mensagem rejeitada pelo destinatário.');
 
   const bytes = new Uint8Array(await new Response(message.raw).arrayBuffer());
   await ingest({ env, settings }, bytes, { rcpt, envelopeFrom, recipient, message, ctx });
@@ -255,7 +255,7 @@ export async function ingest(c: Context, bytes: Uint8Array, o: IngestOptions): P
   });
   if (actions.neverSpam) spamReason = null;
   if (spamReason && settings.spamPolicy === 'reject' && o.message) {
-    o.message.setReject(`Message rejected: ${spamReason}.`);
+    o.message.setReject(`Mensagem rejeitada: ${spamReason}.`);
     await deleteRaw(c, rawKey, rawStore);
     await logInbound(env.DB, { from: o.envelopeFrom, to: o.rcpt, subject: p.subject, size: bytes.byteLength, status: 'rejected', reason: spamReason }, true);
     return { status: 'rejected' };
@@ -475,7 +475,7 @@ async function storeUnparsed(c: Context, o: IngestOptions, size: number, rawKey:
   const threadId = newId();
   const messageId = newId();
   const subject = '(Message could not be read yet)';
-  const snippet = rawStore ? 'OpenInbox will retry reading this message automatically.' : 'This message could not be read and was too large to keep.';
+  const snippet = rawStore ? 'O ness.mail tentará ler esta mensagem novamente de forma automática.' : 'Não foi possível ler esta mensagem e ela era grande demais para ser mantida.';
   await db.batch([
     db
       .prepare(

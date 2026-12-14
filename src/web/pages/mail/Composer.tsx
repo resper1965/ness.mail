@@ -78,10 +78,10 @@ const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigat
 // forwarded-message marker.
 const startsQuote = (el: Element) =>
   el.tagName === 'P' &&
-  ((/^On .{4,200} wrote:$/.test(el.textContent ?? '') && el.nextElementSibling?.tagName === 'BLOCKQUOTE') || (el.textContent ?? '').startsWith('---------- Forwarded message'));
+  ((/^(On|Em) .{4,200} (wrote|escreveu):$/.test(el.textContent ?? '') && el.nextElementSibling?.tagName === 'BLOCKQUOTE') || /^---------- (Forwarded message|Mensagem encaminhada)/.test(el.textContent ?? ''));
 
 // Puts the mailbox's signature in a message, replacing the one already there. Only a top-level
-// signature above the quoted history is ours: a quoted message sent from OpenInbox has its own.
+// signature above the quoted history is ours: a quoted message sent from ness.mail has its own.
 export function withSignature(html: string, signature: string): string {
   const t = document.createElement('template');
   t.innerHTML = html;
@@ -142,12 +142,12 @@ function Toolbar({ editor, onLink }: { editor: Editor | null; onLink: () => void
   );
   return (
     <>
-      {btn('Bold (Ctrl+B)', Bold, editor.isActive('bold'), () => editor.chain().focus().toggleBold().run())}
-      {btn('Italic (Ctrl+I)', Italic, editor.isActive('italic'), () => editor.chain().focus().toggleItalic().run())}
-      {btn('Underline (Ctrl+U)', Underline, editor.isActive('underline'), () => editor.chain().focus().toggleUnderline().run())}
-      {btn('Bulleted list', List, editor.isActive('bulletList'), () => editor.chain().focus().toggleBulletList().run())}
-      {btn('Numbered list', ListOrdered, editor.isActive('orderedList'), () => editor.chain().focus().toggleOrderedList().run())}
-      {btn('Quote', Quote, editor.isActive('blockquote'), () => editor.chain().focus().toggleBlockquote().run())}
+      {btn('Negrito (Ctrl+B)', Bold, editor.isActive('bold'), () => editor.chain().focus().toggleBold().run())}
+      {btn('Itálico (Ctrl+I)', Italic, editor.isActive('italic'), () => editor.chain().focus().toggleItalic().run())}
+      {btn('Sublinhado (Ctrl+U)', Underline, editor.isActive('underline'), () => editor.chain().focus().toggleUnderline().run())}
+      {btn('Lista com marcadores', List, editor.isActive('bulletList'), () => editor.chain().focus().toggleBulletList().run())}
+      {btn('Lista numerada', ListOrdered, editor.isActive('orderedList'), () => editor.chain().focus().toggleOrderedList().run())}
+      {btn('Citação', Quote, editor.isActive('blockquote'), () => editor.chain().focus().toggleBlockquote().run())}
       {btn('Link', LinkIcon, editor.isActive('link'), onLink)}
     </>
   );
@@ -203,7 +203,7 @@ export function Composer({
   const attachmentsOn = session?.storageMode === 'r2';
 
   const editor = useEditor({
-    extensions: [StarterKit.configure({ link: { openOnClick: false, autolink: true, HTMLAttributes: { rel: 'noopener noreferrer' } } }), SignatureBlock, Placeholder.configure({ placeholder: 'Write your message…' })],
+    extensions: [StarterKit.configure({ link: { openOnClick: false, autolink: true, HTMLAttributes: { rel: 'noopener noreferrer' } } }), SignatureBlock, Placeholder.configure({ placeholder: 'Escreva a sua mensagem…' })],
     content: initial.html,
     autofocus: variant === 'inline' ? 'start' : false,
     onUpdate: ({ editor: e }) => {
@@ -282,9 +282,9 @@ export function Composer({
   }, [state, save, editor]);
 
   const send = async (sendAt?: number | null) => {
-    if (!state.to.length && !state.cc.length && !state.bcc.length) return toast.error('Add at least one recipient.');
-    if (state.attachments.some((a) => a.progress !== undefined && a.progress < 100)) return toast.error('Wait for attachments to finish uploading.');
-    if (!state.subject.trim() && !window.confirm('Send without a subject?')) return;
+    if (!state.to.length && !state.cc.length && !state.bcc.length) return toast.error('Adicione pelo menos um destinatário.');
+    if (state.attachments.some((a) => a.progress !== undefined && a.progress < 100)) return toast.error('Aguarde o envio dos anexos terminar.');
+    if (!state.subject.trim() && !window.confirm('Enviar sem assunto?')) return;
     try {
       const id = (dirty.current || !draftId.current ? await save(state) : draftId.current)!;
       onSend({ state: { ...state, draftId: id }, draftId: id, sendAt });
@@ -303,16 +303,16 @@ export function Composer({
   const close = async () => {
     if (dirty.current && (state.to.length || state.subject || (editor && !editor.isEmpty))) {
       await save(state).catch(() => undefined);
-      toast.info('Draft saved');
+      toast.info('Rascunho salvo');
     }
     onClose();
   };
 
   const upload = async (files: FileList | File[]) => {
-    if (!attachmentsOn) return toast.error('Attachments are off. An admin can enable them in Admin > Integrations.');
+    if (!attachmentsOn) return toast.error('Os anexos estão desativados. Um administrador pode ativá-los em Administração > Integrações.');
     for (const file of Array.from(files)) {
       if (file.size > 20 * 1024 * 1024) {
-        toast.error(`${file.name} is larger than 20 MB.`);
+        toast.error(`${file.name} é maior que 20 MB.`);
         continue;
       }
       const key = `${Date.now()}-${file.name}`;
@@ -357,9 +357,9 @@ export function Composer({
     const tomorrow13 = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 13, 0);
     const monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (((8 - d.getDay()) % 7) || 7), 8, 0);
     return [
-      { label: 'Tomorrow morning', at: tomorrow8 },
-      { label: 'Tomorrow afternoon', at: tomorrow13 },
-      { label: 'Monday morning', at: monday },
+      { label: 'Amanhã de manhã', at: tomorrow8 },
+      { label: 'Amanhã à tarde', at: tomorrow13 },
+      { label: 'Segunda-feira de manhã', at: monday },
     ];
   })();
 
@@ -384,13 +384,13 @@ export function Composer({
 
   const ccToggle = !showCc && (
     <button type="button" className="shrink-0 text-[12.5px] text-faint hover:text-fg" onClick={() => setShowCc(true)}>
-      Cc Bcc
+      Cc Cco
     </button>
   );
   const fromRow = (!inline || fromOptions.length > 1) && (
     <div className="flex h-10 shrink-0 items-center gap-2.5 border-b border-border px-4 text-[13px]">
-      <span className="w-11 shrink-0 text-faint">From</span>
-      <select value={state.from} onChange={(e) => changeFrom(e.target.value)} aria-label="From" className="select-chevron h-full min-w-0 flex-1 bg-transparent pr-6 outline-none [background-position:right_0_center]">
+      <span className="w-11 shrink-0 text-faint">De</span>
+      <select value={state.from} onChange={(e) => changeFrom(e.target.value)} aria-label="De" className="select-chevron h-full min-w-0 flex-1 bg-transparent pr-6 outline-none [background-position:right_0_center]">
         {fromOptions.map((o) => (
           <option key={o.address} value={o.address}>
             {o.label}
@@ -407,7 +407,7 @@ export function Composer({
           <span key={a.key} className={cn('relative inline-flex h-8 max-w-full items-center gap-2 overflow-hidden  border border-border pr-1.5 pl-2.5 text-[12.5px]', uploading ? 'bg-surface-2' : 'bg-surface')}>
             {fileIcon(a.filename)}
             <span className="max-w-48 truncate">{a.filename}</span>
-            <span className="shrink-0 text-faint">{uploading ? 'Uploading…' : bytes(a.size)}</span>
+            <span className="shrink-0 text-faint">{uploading ? 'Enviando…' : bytes(a.size)}</span>
             <button
               type="button"
               className="grid h-5 w-5 place-items-center  text-faint hover:bg-surface-2 hover:text-fg"
@@ -415,7 +415,7 @@ export function Composer({
                 if (a.uploadId && !a.attachmentId) del(`/uploads/${a.uploadId}`).catch(() => undefined);
                 update({ attachments: state.attachments.filter((x) => x.key !== a.key) });
               }}
-              aria-label="Remove attachment"
+              aria-label="Remover anexo"
             >
               <X className="h-[13px] w-[13px]" />
             </button>
@@ -429,34 +429,34 @@ export function Composer({
     <div className={cn('flex shrink-0  bg-primary text-[13px] font-medium text-primary-fg shadow-card', inline ? 'h-8' : 'h-[34px]')}>
       <button type="button" onClick={() => send()} className={cn('flex items-center gap-[7px]  hover:bg-primary-hover', inline ? 'px-3' : 'px-3.5')}>
         <SendHorizontal className="h-3.5 w-3.5" />
-        Send
+        Enviar
       </button>
       <span className="w-px bg-white/20" />
       <Menu
         align="start"
         className="bottom-full mb-1 w-[280px]"
         trigger={({ onClick, open }) => (
-          <button type="button" onClick={onClick} className={cn('grid h-full place-items-center  hover:bg-primary-hover', inline ? 'w-7' : 'w-[30px]', open && 'bg-primary-hover')} aria-label="Send later">
+          <button type="button" onClick={onClick} className={cn('grid h-full place-items-center  hover:bg-primary-hover', inline ? 'w-7' : 'w-[30px]', open && 'bg-primary-hover')} aria-label="Enviar depois">
             <ChevronDown className="h-3.5 w-3.5" />
           </button>
         )}
       >
-        <MenuLabel>Send later</MenuLabel>
+        <MenuLabel>Enviar depois</MenuLabel>
         {presets.map((p) => (
-          <MenuItem key={p.label} onClick={() => send(p.at.getTime())} hint={p.at.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}>
+          <MenuItem key={p.label} onClick={() => send(p.at.getTime())} hint={p.at.toLocaleString('pt-BR', { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false })}>
             {p.label}
           </MenuItem>
         ))}
         <MenuSeparator />
         <MenuItem icon={<CalendarClock />} onClick={() => setScheduleOpen(true)}>
-          Pick date and time…
+          Escolher data e hora…
         </MenuItem>
       </Menu>
     </div>
   );
   const attachButton = (
     <IconButton
-      label={attachmentsOn ? 'Attach files' : 'Attachments are off (enable R2 in Admin)'}
+      label={attachmentsOn ? 'Anexar arquivos' : 'Os anexos estão desativados (ative o R2 em Administração)'}
       disabled={!attachmentsOn}
       onClick={() => fileInput.current?.click()}
       icon={<Paperclip />}
@@ -466,10 +466,10 @@ export function Composer({
   const status = (
     <span className="mr-1.5 flex items-center gap-[5px] text-xs text-faint">
       {saved === 'saved' && <Check className="h-3 w-3" />}
-      {saved === 'saving' ? 'Saving…' : saved === 'saved' ? 'Saved' : saved === 'error' ? <span className="text-danger">Not saved</span> : null}
+      {saved === 'saving' ? 'Salvando…' : saved === 'saved' ? 'Salvo' : saved === 'error' ? <span className="text-danger">Não salvo</span> : null}
     </span>
   );
-  const discardButton = <IconButton label="Discard draft" onClick={discard} icon={<Trash2 />} className={tight} />;
+  const discardButton = <IconButton label="Descartar rascunho" onClick={discard} icon={<Trash2 />} className={tight} />;
 
   const frame = (children: ReactNode, className: string) => (
     <div
@@ -492,46 +492,46 @@ export function Composer({
       <Dialog
         open={linkOpen}
         onClose={() => setLinkOpen(false)}
-        title="Insert link"
+        title="Inserir link"
         size="sm"
         footer={
           <>
-            <Button onClick={() => setLinkOpen(false)}>Cancel</Button>
+            <Button onClick={() => setLinkOpen(false)}>Cancelar</Button>
             <Button variant="primary" onClick={applyLink}>
-              Apply
+              Aplicar
             </Button>
           </>
         }
       >
         <div className="relative">
           <LinkIcon className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-faint" />
-          <Input value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} placeholder="https://example.com" className="pl-8" onKeyDown={(e) => e.key === 'Enter' && applyLink()} />
+          <Input value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} placeholder="https://exemplo.com.br" className="pl-8" onKeyDown={(e) => e.key === 'Enter' && applyLink()} />
         </div>
       </Dialog>
       <PickTimeDialog
         open={scheduleOpen}
         onClose={() => setScheduleOpen(false)}
-        title="Send later"
-        description="Sent within a minute of the chosen time, even with OpenInbox closed."
-        confirmLabel="Schedule send"
+        title="Enviar depois"
+        description="A mensagem é enviada até um minuto após o horário escolhido, mesmo com o ness.mail fechado."
+        confirmLabel="Agendar envio"
         onPick={(at) => send(at)}
       />
     </div>
   );
 
   if (inline) {
-    const KindIcon = state.title === 'Forward' ? Forward : Reply;
+    const KindIcon = state.title === 'Encaminhar' ? Forward : Reply;
     return frame(
       <>
         <div className="flex min-h-11 items-start gap-2 border-b border-border pr-3 pl-4">
           <KindIcon className="mt-[14px] h-[15px] w-[15px] shrink-0 text-faint" />
-          <RecipientInput label="To" value={state.to} onChange={(to) => update({ to })} autoFocus={!state.to.length} bare trailing={ccToggle} />
-          {onPopOut && <IconButton label="Open in a window" onClick={popOut} icon={<Maximize2 />} className={cn('mt-[9px]', small)} />}
+          <RecipientInput label="Para" value={state.to} onChange={(to) => update({ to })} autoFocus={!state.to.length} bare trailing={ccToggle} />
+          {onPopOut && <IconButton label="Abrir em uma janela" onClick={popOut} icon={<Maximize2 />} className={cn('mt-[9px]', small)} />}
         </div>
         {showCc && (
           <>
             <RecipientInput label="Cc" value={state.cc} onChange={(cc) => update({ cc })} />
-            <RecipientInput label="Bcc" value={state.bcc} onChange={(bcc) => update({ bcc })} />
+            <RecipientInput label="Cco" value={state.bcc} onChange={(bcc) => update({ bcc })} />
           </>
         )}
         {fromRow}
@@ -555,7 +555,7 @@ export function Composer({
     );
   }
 
-  const heading = state.title ?? 'New message';
+  const heading = state.title ?? 'Nova mensagem';
   if (minimized)
     return (
       <div
@@ -563,11 +563,11 @@ export function Composer({
         onClick={() => setMinimized(false)}
       >
         <span className="min-w-0 flex-1 truncate font-semibold">
-          {draftId.current ? 'Draft' : heading}
+          {draftId.current ? 'Rascunho' : heading}
           {state.subject && <span className="font-normal text-muted"> · {state.subject}</span>}
         </span>
         <IconButton
-          label="Expand"
+          label="Expandir"
           onClick={(e) => {
             e.stopPropagation();
             setMinimized(false);
@@ -577,7 +577,7 @@ export function Composer({
           className={small}
         />
         <IconButton
-          label="Close"
+          label="Fechar"
           onClick={(e) => {
             e.stopPropagation();
             close();
@@ -592,23 +592,23 @@ export function Composer({
     <>
       <div className="flex h-[42px] shrink-0 items-center gap-1 border-b border-border pr-2 pl-4 text-[13px]">
         <span className="min-w-0 flex-1 truncate font-semibold">{heading}</span>
-        <IconButton label="Minimize" onClick={() => setMinimized(true)} icon={<Minus />} className={small} />
-        <IconButton label={expanded ? 'Shrink' : 'Expand'} onClick={() => setExpanded((x) => !x)} icon={expanded ? <Minimize2 /> : <Maximize2 />} className={small} />
-        <IconButton label="Close" onClick={close} icon={<X />} className={small} />
+        <IconButton label="Minimizar" onClick={() => setMinimized(true)} icon={<Minus />} className={small} />
+        <IconButton label={expanded ? 'Reduzir' : 'Expandir'} onClick={() => setExpanded((x) => !x)} icon={expanded ? <Minimize2 /> : <Maximize2 />} className={small} />
+        <IconButton label="Fechar" onClick={close} icon={<X />} className={small} />
       </div>
       {fromRow}
-      <RecipientInput label="To" value={state.to} onChange={(to) => update({ to })} autoFocus={!state.to.length} trailing={ccToggle} />
+      <RecipientInput label="Para" value={state.to} onChange={(to) => update({ to })} autoFocus={!state.to.length} trailing={ccToggle} />
       {showCc && (
         <>
           <RecipientInput label="Cc" value={state.cc} onChange={(cc) => update({ cc })} />
-          <RecipientInput label="Bcc" value={state.bcc} onChange={(bcc) => update({ bcc })} />
+          <RecipientInput label="Cco" value={state.bcc} onChange={(bcc) => update({ bcc })} />
         </>
       )}
       <input
         value={state.subject}
         onChange={(e) => update({ subject: e.target.value })}
-        placeholder="Subject"
-        aria-label="Subject"
+        placeholder="Assunto"
+        aria-label="Assunto"
         className="h-10 shrink-0 border-b border-border bg-transparent px-4 text-[13px] font-medium outline-none placeholder:font-normal placeholder:text-faint"
       />
       <div className="flex h-[38px] shrink-0 items-center gap-px border-b border-border px-2.5">

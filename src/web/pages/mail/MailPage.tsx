@@ -15,16 +15,16 @@ import { Kbd, PageSpinner } from '../../components/ui/misc';
 import type { ThreadSummary } from '../../lib/types';
 
 const BULK_VERBS: Partial<Record<Action, string>> = {
-  archive: 'Archiving',
-  inbox: 'Moving to Inbox',
-  trash: 'Moving to Trash',
-  delete: 'Deleting',
-  spam: 'Marking as spam',
-  read: 'Marking as read',
-  unread: 'Marking as unread',
-  star: 'Starring',
-  unstar: 'Unstarring',
-  snooze: 'Snoozing',
+  archive: 'Arquivando',
+  inbox: 'Movendo para a caixa de entrada',
+  trash: 'Movendo para a lixeira',
+  delete: 'Excluindo',
+  spam: 'Marcando como spam',
+  read: 'Marcando como lida',
+  unread: 'Marcando como não lida',
+  star: 'Adicionando estrela',
+  unstar: 'Removendo estrela',
+  snooze: 'Adiando',
 };
 
 export default function MailPage() {
@@ -90,21 +90,21 @@ function MailApp() {
     (action: Action, opts: ActionOpts = {}, label?: string, whole = allMatching) => {
       if (whole) {
         if (progress) {
-          toast.info('Wait for the current action to finish.');
+          toast.info('Aguarde a ação atual terminar.');
           return;
         }
         setSelected(new Set());
-        setProgress({ verb: BULK_VERBS[action] ?? 'Updating', done: 0, total: matchCount && !matchCount.capped ? matchCount.count : null });
+        setProgress({ verb: BULK_VERBS[action] ?? 'Atualizando', done: 0, total: matchCount && !matchCount.capped ? matchCount.count : null });
         viewAction(mailboxParam, view, action, opts, (done) => setProgress((p) => p && { ...p, done }))
-          .then((n) => toast.success(`${label ?? 'Updated'} · ${n.toLocaleString()} conversation${n === 1 ? '' : 's'}`))
-          .catch((e: Error & { done?: number }) => toast.error(`Stopped after ${(e.done ?? 0).toLocaleString()} conversations: ${errorText(e)}`))
+          .then((n) => toast.success(`${label ?? 'Atualizado'} · ${n.toLocaleString()} ${n === 1 ? 'conversa' : 'conversas'}`))
+          .catch((e: Error & { done?: number }) => toast.error(`Interrompido após ${(e.done ?? 0).toLocaleString()} ${e.done === 1 ? 'conversa' : 'conversas'}: ${errorText(e)}`))
           .finally(() => setProgress(null));
         return;
       }
       if (!selected.size) return;
       act([...selected], action, opts)
         .then(() => label && toast.success(label))
-        .catch(() => toast.error('Something went wrong.'));
+        .catch(() => toast.error('Ocorreu um erro. Tente novamente.'));
       setSelected(new Set());
     },
     [allMatching, progress, matchCount, mailboxParam, view, selected, act, viewAction, setSelected, toast],
@@ -145,7 +145,7 @@ function MailApp() {
       const boxes = (mailboxes ?? []).filter((m) => m.canSend);
       const preferred = boxes.find((m) => String(m.id) === mailboxParam) ?? boxes[0];
       if (!preferred && !state?.mailboxId) {
-        toast.error('You cannot send from any inbox. Ask an admin for access.');
+        toast.error('Você não pode enviar por nenhuma caixa. Peça acesso a um administrador.');
         return;
       }
       const box = (mailboxes ?? []).find((m) => m.id === state?.mailboxId) ?? preferred!;
@@ -197,24 +197,24 @@ function MailApp() {
     async (id: number, sendAt?: number | null) => {
       // A failed send stays in the thread as a failed message; Retry sends it again.
       const retry = {
-        label: 'Retry',
+        label: 'Tentar de novo',
         onClick: () =>
           post<{ status: string; error?: string }>(`/messages/${id}/retry`)
-            .then((r) => (r.status === 'sent' ? toast.success('Message sent') : toast.error(r.error ? `Not sent: ${r.error}` : 'Still not sent.')))
+            .then((r) => (r.status === 'sent' ? toast.success('E-mail enviado') : toast.error(r.error ? `Não enviado: ${r.error}` : 'Ainda não foi enviado.')))
             .catch((e) => toast.error(errorText(e)))
             .finally(refresh),
       };
       try {
         const r = await post<{ status: string; error?: string }>(`/drafts/${id}/send`, { sendAt: sendAt ?? null });
-        if (r.status === 'sent') toast.success('Message sent');
+        if (r.status === 'sent') toast.success('E-mail enviado');
         else if (r.status === 'scheduled')
-          toast.success(`Scheduled for ${fullDate(sendAt!)}`, {
-            label: 'Undo',
-            onClick: () => post(`/messages/${id}/cancel-schedule`).then(() => toast.success('Moved back to drafts')).catch((e) => toast.error(errorText(e))).finally(refresh),
+          toast.success(`Envio agendado para ${fullDate(sendAt!)}`, {
+            label: 'Desfazer',
+            onClick: () => post(`/messages/${id}/cancel-schedule`).then(() => toast.success('E-mail devolvido aos rascunhos')).catch((e) => toast.error(errorText(e))).finally(refresh),
           });
-        else toast.error(r.error ? `Not sent: ${r.error}` : 'Not sent.', retry);
+        else toast.error(r.error ? `Não enviado: ${r.error}` : 'Não enviado.', retry);
       } catch (e) {
-        toast.error(`Not sent: ${errorText(e)}`);
+        toast.error(`Não enviado: ${errorText(e)}`);
       } finally {
         refresh();
       }
@@ -235,9 +235,9 @@ function MailApp() {
       }, UNDO_MS);
       pending.current.set(r.draftId, timer);
       toast.pending(
-        'Sending…',
+        'Enviando…',
         {
-          label: 'Undo',
+          label: 'Desfazer',
           onClick: () => {
             clearTimeout(timer);
             pending.current.delete(r.draftId);
@@ -335,18 +335,18 @@ function MailApp() {
           }
           break;
         case 'e':
-          if (onSelection) bulkAction(view === 'archive' ? 'inbox' : 'archive', {}, view === 'archive' ? 'Moved to Inbox' : 'Archived');
-          else if (target.length) act(target, view === 'archive' ? 'inbox' : 'archive').then(() => toast.success(view === 'archive' ? 'Moved to Inbox' : 'Archived'));
+          if (onSelection) bulkAction(view === 'archive' ? 'inbox' : 'archive', {}, view === 'archive' ? 'Movido para a caixa de entrada' : 'Arquivado');
+          else if (target.length) act(target, view === 'archive' ? 'inbox' : 'archive').then(() => toast.success(view === 'archive' ? 'Movido para a caixa de entrada' : 'Arquivado'));
           leave();
           break;
         case '#':
-          if (onSelection) bulkAction('trash', {}, 'Moved to Trash');
-          else if (target.length) act(target, 'trash').then(() => toast.success('Moved to Trash'));
+          if (onSelection) bulkAction('trash', {}, 'Movido para a lixeira');
+          else if (target.length) act(target, 'trash').then(() => toast.success('Movido para a lixeira'));
           leave();
           break;
         case '!':
-          if (onSelection) bulkAction('spam', {}, 'Marked as spam');
-          else if (target.length) act(target, 'spam').then(() => toast.success('Marked as spam'));
+          if (onSelection) bulkAction('spam', {}, 'Marcado como spam');
+          else if (target.length) act(target, 'spam').then(() => toast.success('Marcado como spam'));
           leave();
           break;
         case 's': {
@@ -380,9 +380,9 @@ function MailApp() {
   // The browser tab shows the unread count.
   useEffect(() => {
     const unread = (mailboxes ?? []).reduce((n, m) => n + (m.unread.inbox ?? 0), 0);
-    document.title = unread ? `(${unread}) Inbox · OpenInbox` : 'OpenInbox';
+    document.title = unread ? `(${unread}) Caixa de entrada · ness.mail` : 'ness.mail';
     return () => {
-      document.title = 'OpenInbox';
+      document.title = 'ness.mail';
     };
   }, [mailboxes]);
 
@@ -451,9 +451,9 @@ function MailApp() {
             <div className="mb-[18px] grid h-[52px] w-[52px] place-items-center  border border-border bg-surface text-faint shadow-card">
               <Inbox className="h-[22px] w-[22px]" />
             </div>
-            <div className="text-[15px] font-semibold">Select a conversation</div>
+            <div className="text-[15px] font-semibold">Selecione uma conversa</div>
             <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5 text-[13px] text-muted">
-              Press <Kbd>c</Kbd> to compose, <Kbd>/</Kbd> to search, <Kbd>?</Kbd> for shortcuts
+              Pressione <Kbd>c</Kbd> para escrever, <Kbd>/</Kbd> para buscar, <Kbd>?</Kbd> para ver os atalhos
             </div>
           </div>
         )}

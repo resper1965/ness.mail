@@ -27,8 +27,8 @@ export async function verifyPassword(password: string, stored: string): Promise<
 export const DUMMY_HASH = 'pbkdf2-sha256$100000$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 
 export function passwordProblem(password: string): string | null {
-  if (password.length < 10) return 'Use at least 10 characters.';
-  if (password.length > 256) return 'Use at most 256 characters.';
-  if (/^(.)\1+$/.test(password)) return 'Use more than one repeated character.';
+  if (password.length < 10) return 'Use ao menos 10 caracteres.';
+  if (password.length > 256) return 'Use no máximo 256 caracteres.';
+  if (/^(.)\1+$/.test(password)) return 'Use mais de um caractere repetido.';
   return null;
 }

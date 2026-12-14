@@ -133,7 +133,7 @@ export class MailjetAdapter implements ProviderAdapter {
       if (!(e instanceof ProviderError) || e.status !== 400) throw e; // 400: already exists
     });
     const d = await this.dns(domain);
-    if (!d) return { externalId: null, status: 'pending', records: [], message: 'Mailjet has not created the DNS settings yet. Check again in a minute.' };
+    if (!d) return { externalId: null, status: 'pending', records: [], message: 'A Mailjet ainda não criou as configurações de DNS. Verifique novamente em um minuto.' };
     return { externalId: String(d.ID), status: d.DKIMStatus === 'OK' && d.SPFStatus === 'OK' ? 'verified' : 'pending', records: toSpecs(d) };
   }
 
@@ -182,7 +182,7 @@ export class MailjetAdapter implements ProviderAdapter {
       },
     );
     const msg = r.Messages?.[0];
-    if (!msg || msg.Status !== 'success') throw new ProviderError(`Mailjet: ${describeError(msg?.Errors?.[0]) ?? 'send failed'}`);
+    if (!msg || msg.Status !== 'success') throw new ProviderError(`Mailjet: ${describeError(msg?.Errors?.[0]) ?? 'falha no envio'}`);
     return { providerMessageId: msg.To?.[0] ? String(msg.To[0].MessageID) : null };
   }
 

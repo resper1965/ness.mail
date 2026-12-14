@@ -27,7 +27,7 @@ export async function limitedFor(db: D1Database, key: string, limit: Limit): Pro
 }
 
 export function limitedError(retryAfter: number) {
-  return tooMany(`Too many attempts. Try again in ${Math.ceil(retryAfter / 60)} minutes.`, retryAfter);
+  return tooMany(`Muitas tentativas. Tente novamente em ${Math.ceil(retryAfter / 60)} ${Math.ceil(retryAfter / 60) === 1 ? 'minuto' : 'minutos'}.`, retryAfter);
 }
 
 export async function assertNotLimited(db: D1Database, key: string, limit: Limit): Promise<void> {

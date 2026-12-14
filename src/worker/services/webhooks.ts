@@ -44,7 +44,7 @@ async function applyOutcome(env: Env, providerId: number, providerMessageId: str
 
 async function providerById(db: D1Database, id: number, type: string): Promise<ProviderRow> {
   const p = await first<ProviderRow>(db, 'SELECT * FROM providers WHERE id = ? AND type = ?', id, type);
-  if (!p) throw new HttpError(404, 'not_found', 'Unknown webhook.');
+  if (!p) throw new HttpError(404, 'not_found', 'Webhook desconhecido.');
   return p;
 }
 
@@ -67,8 +67,8 @@ export async function verifySvix(secret: string, headers: Headers, body: string,
 export async function handleResendWebhook(env: Env, providerId: number, req: Request): Promise<void> {
   const p = await providerById(env.DB, providerId, 'resend');
   const body = await req.text();
-  if (!p.webhook_secret) throw new HttpError(403, 'forbidden', 'Webhook signing secret not configured.');
-  if (!(await verifySvix(await decrypt(env, p.webhook_secret), req.headers, body))) throw new HttpError(401, 'bad_signature', 'Invalid signature.');
+  if (!p.webhook_secret) throw new HttpError(403, 'forbidden', 'O segredo de assinatura do webhook não está configurado.');
+  if (!(await verifySvix(await decrypt(env, p.webhook_secret), req.headers, body))) throw new HttpError(401, 'bad_signature', 'Assinatura inválida.');
   const event = JSON.parse(body) as { type: string; data: { email_id: string; to?: string[]; bounce?: { type?: string; message?: string } } };
   const map: Record<string, Outcome> = { 'email.delivered': 'delivered', 'email.bounced': 'bounced', 'email.complained': 'complained' };
   const outcome = map[event.type];
@@ -78,7 +78,7 @@ export async function handleResendWebhook(env: Env, providerId: number, req: Req
 }
 
 async function checkToken(env: Env, p: ProviderRow, token: string): Promise<void> {
-  if (!p.webhook_secret || !(await safeEqual(await decrypt(env, p.webhook_secret), token))) throw new HttpError(401, 'bad_token', 'Invalid webhook token.');
+  if (!p.webhook_secret || !(await safeEqual(await decrypt(env, p.webhook_secret), token))) throw new HttpError(401, 'bad_token', 'Token de webhook inválido.');
 }
 
 export async function handleBrevoWebhook(env: Env, providerId: number, token: string, req: Request): Promise<void> {

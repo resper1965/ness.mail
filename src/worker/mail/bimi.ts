@@ -14,33 +14,33 @@ export const BIMI_MAX_CERTIFICATE = 64 * 1024;
 const attrs = (tag: string) => new Map([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map((m) => [m[1].toLowerCase(), m[2] ?? m[3]]));
 
 export function checkBimiSvg(svg: string): string | null {
-  if (new TextEncoder().encode(svg).length > BIMI_MAX_SVG) return 'The logo is larger than 32 KB, the size mail apps accept.';
+  if (new TextEncoder().encode(svg).length > BIMI_MAX_SVG) return 'O logotipo tem mais de 32 KB, o tamanho máximo aceito pelos apps de e-mail.';
   const s = svg.replace(/<!--[\s\S]*?-->/g, '');
   const root = /<svg\b[^>]*>/i.exec(s);
-  if (!root) return 'This is not an SVG file.';
-  if (s.slice(0, root.index).replace(/<\?xml[^>]*\?>/i, '').trim()) return 'Nothing but the XML declaration may come before the <svg> element (no DOCTYPE).';
+  if (!root) return 'Este arquivo não é um SVG.';
+  if (s.slice(0, root.index).replace(/<\?xml[^>]*\?>/i, '').trim()) return 'Nada além da declaração XML pode vir antes do elemento <svg> (sem DOCTYPE).';
   const a = attrs(root[0]);
   if (a.get('baseprofile') !== 'tiny-ps' || a.get('version') !== '1.2') {
-    return 'BIMI needs the SVG Tiny PS profile: the <svg> element must have version="1.2" and baseProfile="tiny-ps". Export or convert the logo to SVG Tiny PS.';
+    return 'O BIMI exige o perfil SVG Tiny PS: o elemento <svg> precisa ter version="1.2" e baseProfile="tiny-ps". Exporte ou converta o logotipo para SVG Tiny PS.';
   }
-  if (a.has('x') || a.has('y')) return 'The <svg> element must not have x or y attributes.';
+  if (a.has('x') || a.has('y')) return 'O elemento <svg> não pode ter os atributos x ou y.';
   const box = a.get('viewbox')?.trim().split(/[\s,]+/).map(Number);
   const [w, h] = box?.length === 4 ? [box[2], box[3]] : [parseFloat(a.get('width') ?? ''), parseFloat(a.get('height') ?? '')];
-  if (!(w > 0 && h > 0)) return 'The logo needs a viewBox.';
-  if (Math.abs(w - h) > 0.01 * w) return 'The logo must be square.';
-  if (!/<title\b[^>]*>[^<]*\S[^<]*<\/title>/i.test(s)) return 'The logo needs a <title> with the brand name.';
-  if (/<!ENTITY/i.test(s)) return 'The logo must not declare entities.';
-  if (/<\s*(script|foreignObject|iframe|animate\w*|set)\b/i.test(s)) return 'The logo must not contain scripts or animation.';
-  if (/\son[a-z]+\s*=/i.test(s)) return 'The logo must not contain event handlers.';
-  if (/\s(?:xlink:)?href\s*=\s*["'](?!#)/i.test(s) || /url\(\s*["']?(?!#)/i.test(s)) return 'The logo must not refer to other files or images, only to its own elements.';
+  if (!(w > 0 && h > 0)) return 'O logotipo precisa de um viewBox.';
+  if (Math.abs(w - h) > 0.01 * w) return 'O logotipo deve ser quadrado.';
+  if (!/<title\b[^>]*>[^<]*\S[^<]*<\/title>/i.test(s)) return 'O logotipo precisa de um <title> com o nome da marca.';
+  if (/<!ENTITY/i.test(s)) return 'O logotipo não pode declarar entidades.';
+  if (/<\s*(script|foreignObject|iframe|animate\w*|set)\b/i.test(s)) return 'O logotipo não pode conter scripts nem animação.';
+  if (/\son[a-z]+\s*=/i.test(s)) return 'O logotipo não pode conter manipuladores de eventos.';
+  if (/\s(?:xlink:)?href\s*=\s*["'](?!#)/i.test(s) || /url\(\s*["']?(?!#)/i.test(s)) return 'O logotipo não pode referenciar outros arquivos ou imagens, apenas os próprios elementos.';
   return null;
 }
 
 export function checkCertificate(pem: string): string | null {
-  if (pem.length > BIMI_MAX_CERTIFICATE) return 'The certificate file is larger than 64 KB.';
+  if (pem.length > BIMI_MAX_CERTIFICATE) return 'O arquivo do certificado tem mais de 64 KB.';
   const block = /-----BEGIN CERTIFICATE-----\s*([A-Za-z0-9+/=\s]+?)\s*-----END CERTIFICATE-----/g;
-  if (!block.test(pem)) return 'The certificate must be a PEM file, starting with -----BEGIN CERTIFICATE-----.';
-  if (pem.replace(block, '').trim()) return 'The PEM file may only hold certificates (the VMC or CMC and its chain).';
+  if (!block.test(pem)) return 'O certificado deve ser um arquivo PEM, começando com -----BEGIN CERTIFICATE-----.';
+  if (pem.replace(block, '').trim()) return 'O arquivo PEM só pode conter certificados (o VMC ou CMC e sua cadeia).';
   return null;
 }
 

@@ -15,7 +15,7 @@ export async function verifyToken(cf: Cloudflare): Promise<TokenStatus> {
   try {
     const r = await cf.get<{ status: string }>('/user/tokens/verify');
     if (r.status === 'active') return { valid: true, kind: 'user' };
-    return { valid: false, kind: 'user', message: `Token status is ${r.status}.` };
+    return { valid: false, kind: 'user', message: `O status do token é ${r.status}.` };
   } catch {
     // Account-owned tokens verify at /accounts/{id}/tokens/verify instead.
   }
@@ -28,8 +28,8 @@ export async function verifyToken(cf: Cloudflare): Promise<TokenStatus> {
       valid: false,
       kind: null,
       message: /invalid api token|1000/i.test(msg)
-        ? 'Cloudflare rejected this token. Check that it was copied completely and is not expired.'
-        : `The token works but cannot list your account (${msg}). Add the Account Settings: Read permission.`,
+        ? 'A Cloudflare rejeitou este token. Confira se ele foi copiado por inteiro e não expirou.'
+        : `O token funciona, mas não consegue listar sua conta (${msg}). Adicione a permissão Account Settings: Read.`,
     };
   }
   for (const a of accounts) {
@@ -41,7 +41,7 @@ export async function verifyToken(cf: Cloudflare): Promise<TokenStatus> {
     }
   }
   // A user token that can list accounts is valid even if the verify endpoints disagree.
-  return accounts.length ? { valid: true, kind: 'user' } : { valid: false, kind: null, message: 'Cloudflare rejected this token.' };
+  return accounts.length ? { valid: true, kind: 'user' } : { valid: false, kind: null, message: 'A Cloudflare rejeitou este token.' };
 }
 
 export interface PermissionCheck {
@@ -58,7 +58,7 @@ export interface PermissionCheck {
 }
 
 type ProbeResult = { ok: boolean; untested?: boolean; error?: string };
-const noZone: ProbeResult = { ok: false, untested: true, error: 'No zone to test with.' };
+const noZone: ProbeResult = { ok: false, untested: true, error: 'Nenhuma zona disponível para testar.' };
 
 async function probe(fn: () => Promise<unknown>, okCodes: number[] = []): Promise<ProbeResult> {
   try {

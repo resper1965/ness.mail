@@ -42,9 +42,9 @@ export function parseAuthResults(headerList: [string, string][]): AuthResults {
 // Spam decision from authentication: DMARC fail, or SPF and DKIM both not passing when both
 // were evaluated as failures.
 export function authSpamReason(r: AuthResults): string | null {
-  if (r.dmarc === 'fail') return 'DMARC check failed';
+  if (r.dmarc === 'fail') return 'Falha na verificação DMARC';
   const spfBad = r.spf === 'fail' || r.spf === 'softfail';
   const dkimBad = r.dkim === 'fail' || r.dkim === 'none' || r.dkim === null;
-  if (spfBad && dkimBad && r.spf !== null) return 'SPF failed and no valid DKIM signature';
+  if (spfBad && dkimBad && r.spf !== null) return 'Falha no SPF e nenhuma assinatura DKIM válida';
   return null;
 }

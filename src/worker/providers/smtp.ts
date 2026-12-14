@@ -43,10 +43,10 @@ class SmtpIo {
       }
       let timer: ReturnType<typeof setTimeout> | undefined;
       const timeout = new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new ProviderError('SMTP server timed out.', true)), TIMEOUT);
+        timer = setTimeout(() => reject(new ProviderError('O servidor SMTP não respondeu a tempo.', true)), TIMEOUT);
       });
       const { value, done } = await Promise.race([this.reader.read(), timeout]).finally(() => clearTimeout(timer));
-      if (done) throw new ProviderError('SMTP server closed the connection.', true);
+      if (done) throw new ProviderError('O servidor SMTP encerrou a conexão.', true);
       this.buffer += decoder.decode(value, { stream: true });
     }
   }
@@ -71,7 +71,7 @@ class SmtpIo {
     const r = await this.reply();
     if (!expect.includes(r.code)) {
       const shown = redact ? line.split(' ')[0] + ' ...' : line;
-      throw new ProviderError(`SMTP ${shown} failed: ${r.code} ${r.text}`, r.code >= 400 && r.code < 500, r.code);
+      throw new ProviderError(`Falha no comando SMTP ${shown}: ${r.code} ${r.text}`, r.code >= 400 && r.code < 500, r.code);
     }
     return r;
   }
@@ -92,15 +92,15 @@ export async function smtpSession(
   work: (io: SmtpIo) => Promise<string | null>,
   connect: ConnectFn = cfConnect,
 ): Promise<string | null> {
-  if (cfg.port === 25) throw new ProviderError('Port 25 is blocked on Cloudflare Workers. Use 587 or 465.');
+  if (cfg.port === 25) throw new ProviderError('A porta 25 é bloqueada no Cloudflare Workers. Use 587 ou 465.');
   let socket = connect({ hostname: cfg.host, port: cfg.port }, { secureTransport: cfg.security === 'tls' ? 'on' : 'starttls', allowHalfOpen: false });
   let io = new SmtpIo(socket);
   try {
     const greeting = await io.reply();
-    if (greeting.code !== 220) throw new ProviderError(`SMTP server refused the connection: ${greeting.code} ${greeting.text}`, true);
+    if (greeting.code !== 220) throw new ProviderError(`O servidor SMTP recusou a conexão: ${greeting.code} ${greeting.text}`, true);
     let ehlo = await io.command(`EHLO ${heloName}`, [250]);
     if (cfg.security === 'starttls') {
-      if (!/^STARTTLS$/im.test(ehlo.text)) throw new ProviderError('The SMTP server does not offer STARTTLS on this port.');
+      if (!/^STARTTLS$/im.test(ehlo.text)) throw new ProviderError('O servidor SMTP não oferece STARTTLS nesta porta.');
       await io.command('STARTTLS', [220]);
       io.release();
       socket = socket.startTls();
@@ -145,7 +145,7 @@ export class SmtpAdapter implements ProviderAdapter {
   // SMTP has no domain API: the user publishes their provider's SPF/DKIM records, and the
   // domain health page checks them.
   async addDomain(): Promise<DomainSetup> {
-    return { externalId: null, status: 'verified', records: [], message: "Publish your SMTP provider's SPF and DKIM records for this domain." };
+    return { externalId: null, status: 'verified', records: [], message: "Publique os registros SPF e DKIM do seu provedor SMTP para este domínio." };
   }
 
   async checkDomain(): Promise<DomainSetup> {
@@ -157,7 +157,7 @@ export class SmtpAdapter implements ProviderAdapter {
     // Addresses go into SMTP command lines: whitespace, control characters or angle brackets
     // would end the command early and let the rest run as commands of its own.
     const unsafe = [m.from.address, ...recipients].find((a) => !/^[^\s\p{Cc}<>]+@[^\s\p{Cc}<>]+$/u.test(a));
-    if (unsafe !== undefined) throw new ProviderError('An address contains characters SMTP cannot carry.', false);
+    if (unsafe !== undefined) throw new ProviderError('Um endereço contém caracteres que o SMTP não consegue transportar.', false);
     const helo = m.from.address.split('@')[1] || 'localhost';
     const id = await smtpSession(
       this.config,
@@ -169,7 +169,7 @@ export class SmtpAdapter implements ProviderAdapter {
         const body = dotStuff(m.raw);
         await io.write(body.endsWith('\r\n') ? `${body}.\r\n` : `${body}\r\n.\r\n`);
         const done = await io.reply();
-        if (done.code !== 250) throw new ProviderError(`SMTP DATA failed: ${done.code} ${done.text}`, done.code >= 400 && done.code < 500, done.code);
+        if (done.code !== 250) throw new ProviderError(`Falha no comando SMTP DATA: ${done.code} ${done.text}`, done.code >= 400 && done.code < 500, done.code);
         return /(?:queued as|id=)\s*([\w.-]+)/i.exec(done.text)?.[1] ?? null;
       },
       this.connect,

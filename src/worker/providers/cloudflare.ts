@@ -39,17 +39,17 @@ function providerError(e: unknown): ProviderError {
   const failed = (message: string) => new ProviderError(message, retryable, e.status, code ? String(code) : undefined);
   switch (code) {
     case 10101:
-      return failed('Cloudflare rejected the API token. Reconnect it in Integrations > Cloudflare.');
+      return failed('A Cloudflare rejeitou o token de API. Reconecte-o em Integrações > Cloudflare.');
     case 10102:
-      return failed('The Cloudflare API token needs the Email Sending permission. Recreate it from Integrations > Cloudflare.');
+      return failed('O token de API da Cloudflare precisa da permissão Email Sending. Crie-o novamente em Integrações > Cloudflare.');
     case 10105:
-      return failed('Cloudflare Email Sending requires the Workers Paid plan on this account.');
+      return failed('O Cloudflare Email Sending exige o plano Workers Paid nesta conta.');
     case 10200:
-      return failed('Cloudflare rejected the message: it is larger than 25 MB including attachments.');
+      return failed('A Cloudflare rejeitou a mensagem: ela tem mais de 25 MB, contando os anexos.');
     case 10203:
-      return failed('Email Sending is not enabled for this domain in Cloudflare (Email Service > Email Sending), or it is switched off.');
+      return failed('O Email Sending não está ativado para este domínio na Cloudflare (Email Service > Email Sending) ou está desligado.');
     case 10207:
-      return failed('Email Sending is paused for this Cloudflare account.');
+      return failed('O Email Sending está pausado nesta conta da Cloudflare.');
     default:
       return new ProviderError(`Cloudflare: ${detail}`, retryable, e.status, code ? String(code) : undefined);
   }
@@ -74,8 +74,8 @@ export class CloudflareAdapter implements ProviderAdapter {
   private async client() {
     const settings = await loadSettings(this.env.DB);
     const token = await cfToken(this.env, settings);
-    if (!token) throw new ProviderError('Connect a Cloudflare API token first (Integrations > Cloudflare).');
-    if (!settings.cfAccountId) throw new ProviderError('OpenInbox does not know your Cloudflare account yet. Finish setup first.');
+    if (!token) throw new ProviderError('Conecte antes um token de API da Cloudflare (Integrações > Cloudflare).');
+    if (!settings.cfAccountId) throw new ProviderError('O ness.mail ainda não identificou sua conta da Cloudflare. Conclua a configuração primeiro.');
     return { cf: new Cloudflare(token, this.env.CF_API_BASE || DEFAULT_CF_API), accountId: settings.cfAccountId };
   }
 
@@ -85,7 +85,7 @@ export class CloudflareAdapter implements ProviderAdapter {
     const { cf, accountId } = await this.client();
     try {
       await cf.request('GET', `/accounts/${encodeURIComponent(accountId)}/email/sending/suppressions?per_page=1`);
-      return { account: 'Cloudflare Email Sending', note: 'Cloudflare accepted the token. Enable Email Sending for each domain you send from (Email Service > Email Sending in the dashboard).' };
+      return { account: 'Cloudflare Email Sending', note: 'A Cloudflare aceitou o token. Ative o Email Sending em cada domínio de envio (Email Service > Email Sending no painel).' };
     } catch (e) {
       throw providerError(e);
     }
@@ -115,7 +115,7 @@ export class CloudflareAdapter implements ProviderAdapter {
     }
     const gone = [...(r.permanent_bounces ?? []), ...(r.suppressed_recipients ?? [])];
     if (gone.length && !(r.delivered?.length || r.queued?.length)) {
-      throw new ProviderError(`Cloudflare did not accept the message for ${gone.join(', ')}.`);
+      throw new ProviderError(`A Cloudflare não aceitou a mensagem para ${gone.join(', ')}.`);
     }
     return { providerMessageId: r.message_id?.replace(/^<|>$/g, '') ?? null };
   }
@@ -124,10 +124,10 @@ export class CloudflareAdapter implements ProviderAdapter {
   // that is the dashboard or `wrangler email sending enable`. The provider row is hidden from the
   // domain setup UI (hasDomainApi: false), so these only guard the service layer.
   async addDomain(domain: string): Promise<DomainSetup> {
-    throw new ProviderError(`Enable Email Sending for ${domain} in the Cloudflare dashboard (Email Service > Email Sending), then send from it here.`);
+    throw new ProviderError(`Ative o Email Sending para ${domain} no painel da Cloudflare (Email Service > Email Sending) e depois envie por aqui.`);
   }
 
   async checkDomain(domain: string): Promise<DomainSetup> {
-    throw new ProviderError(`Cloudflare does not verify sending domains over the API. Check ${domain} in the Cloudflare dashboard.`);
+    throw new ProviderError(`A Cloudflare não verifica domínios de envio pela API. Confira ${domain} no painel da Cloudflare.`);
   }
 }

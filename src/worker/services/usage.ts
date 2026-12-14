@@ -97,7 +97,7 @@ export async function cloudflareUsage(env: Env, settings: AppSettings, fresh = f
     10 * 60_000,
     async () => {
       const cf = await cfFromEnv(env, settings).catch(() => null);
-      if (!cf || !settings.cfAccountId) return { available: false, reason: 'Connect a Cloudflare token to see usage.', fetchedAt: Date.now() };
+      if (!cf || !settings.cfAccountId) return { available: false, reason: 'Conecte um token da Cloudflare para ver o uso.', fetchedAt: Date.now() };
       const since = new Date(startOfUtcDay()).toISOString();
       const account = settings.cfAccountId;
       const errors: string[] = [];
@@ -118,8 +118,8 @@ export async function cloudflareUsage(env: Env, settings: AppSettings, fresh = f
         return {
           available: false,
           reason: errors.some((e) => /authoriz|permission|access/i.test(e))
-            ? 'The Cloudflare token needs Account Analytics: Read to show usage.'
-            : `Usage unavailable: ${errors[0] ?? 'no data'}`,
+            ? 'O token da Cloudflare precisa da permissão Account Analytics: Read para mostrar o uso.'
+            : `Uso indisponível: ${errors[0] ?? 'sem dados'}`,
           fetchedAt: Date.now(),
         };
       }

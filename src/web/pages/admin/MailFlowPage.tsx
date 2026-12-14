@@ -56,17 +56,19 @@ const PILL: Record<Tone, string> = {
   danger: 'bg-danger-soft text-danger',
 };
 
+const STATUS_LABEL: Record<string, string> = { delivered: 'entregue', spam: 'spam', duplicate: 'duplicado', rejected: 'rejeitado', unparsed: 'ilegível', error: 'erro', dropped: 'descartado' };
+
 function Outcome({ status }: { status: string }) {
   return (
     <span className={cn('inline-flex h-5 items-center gap-[5px]  px-[7px] text-[11.5px] font-medium capitalize', PILL[STATUS_TONE[status] ?? 'danger'])}>
       <span className="h-[5px] w-[5px] rounded-full bg-current" />
-      {status}
+      {STATUS_LABEL[status] ?? status}
     </span>
   );
 }
 
 function clock(ms: number): string {
-  return new Date(ms).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  return new Date(ms).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 }
 
 const grid = 'grid grid-cols-[64px_minmax(0,1fr)_88px] items-center gap-3.5 px-[18px] md:grid-cols-[76px_minmax(0,2.2fr)_minmax(0,1.6fr)_100px_minmax(0,1.4fr)]';
@@ -78,28 +80,28 @@ export function MailFlowPage() {
   const failures = useQuery({ queryKey: ['admin', 'failures'], queryFn: () => get<Failure[]>('/admin/failures') });
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader title="Mail flow" description="What happened to recent mail: deliveries, rejections, spam, and sends that need attention." />
+      <PageHeader title="Fluxo de e-mail" description="O que aconteceu com os e-mails recentes: entregas, rejeições, spam e envios que exigem atenção." />
       <Tabs
         value={tab}
         onChange={setTab}
         tabs={[
-          { value: 'inbound', label: 'Inbound log' },
+          { value: 'inbound', label: 'Registro de recebidos' },
           { value: 'cloudflare', label: 'Cloudflare Email Routing' },
-          { value: 'failures', label: 'Problems', count: failures.data?.length, tone: 'danger' },
+          { value: 'failures', label: 'Problemas', count: failures.data?.length, tone: 'danger' },
         ]}
       >
         {tab !== 'failures' && (
           <div className="flex h-[30px] w-full items-center gap-2  border border-border bg-surface px-2.5 focus-within:border-primary sm:w-60">
             <Search className="h-3.5 w-3.5 text-faint" />
-            <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter by address or subject" aria-label="Filter by address or subject" className="min-w-0 flex-1 bg-transparent text-[12.5px] outline-none placeholder:text-faint" />
+            <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filtrar por endereço ou assunto" aria-label="Filtrar por endereço ou assunto" className="min-w-0 flex-1 bg-transparent text-[12.5px] outline-none placeholder:text-faint" />
           </div>
         )}
         {tab === 'inbound' && (
-          <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Outcome" className="select-chevron h-[30px]  border border-border bg-surface pr-8 pl-2.5 text-[12.5px] text-muted outline-none">
-            <option value="">All outcomes</option>
+          <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Resultado" className="select-chevron h-[30px]  border border-border bg-surface pr-8 pl-2.5 text-[12.5px] text-muted outline-none">
+            <option value="">Todos os resultados</option>
             {['delivered', 'spam', 'rejected', 'duplicate', 'unparsed'].map((s) => (
               <option key={s} value={s}>
-                {s[0].toUpperCase() + s.slice(1)}
+                {STATUS_LABEL[s][0].toUpperCase() + STATUS_LABEL[s].slice(1)}
               </option>
             ))}
           </select>
@@ -122,19 +124,19 @@ function InboundLog({ status, filter }: { status: string; filter: string }) {
   if (!log.data?.length)
     return (
       <Card>
-        <EmptyState icon={<Waypoints />} title="No mail yet">
-          Deliveries, rejections and spam show up here as mail arrives.
+        <EmptyState icon={<Waypoints />} title="Nenhum e-mail ainda">
+          Entregas, rejeições e spam aparecem aqui conforme os e-mails chegam.
         </EmptyState>
       </Card>
     );
   return (
     <Card className="overflow-hidden">
       <div className={cn(grid, 'h-9 border-b border-border bg-surface-2 text-xs font-medium text-faint')}>
-        <span>Time</span>
-        <span>From → To</span>
-        <span className="max-md:hidden">Subject</span>
-        <span>Outcome</span>
-        <span className="max-md:hidden">Reason</span>
+        <span>Hora</span>
+        <span>De → Para</span>
+        <span className="max-md:hidden">Assunto</span>
+        <span>Resultado</span>
+        <span className="max-md:hidden">Motivo</span>
       </div>
       {rows.map((e) => (
         <div key={e.id} className={cn(grid, 'min-h-10 border-b border-border py-1.5 text-[12.5px]')}>
@@ -154,7 +156,7 @@ function InboundLog({ status, filter }: { status: string; filter: string }) {
         </div>
       ))}
       <div className="flex h-10 items-center justify-center text-[12.5px] text-faint">
-        {rows.length === log.data.length ? `${log.data.length} recent events` : `${rows.length} of ${log.data.length} recent events`}
+        {rows.length === log.data.length ? `${log.data.length} ${log.data.length === 1 ? 'evento recente' : 'eventos recentes'}` : `${rows.length} de ${log.data.length} eventos recentes`}
       </div>
     </Card>
   );
@@ -164,30 +166,30 @@ function CloudflareLog({ filter }: { filter: string }) {
   const log = useQuery({ queryKey: ['admin', 'mailflow', 'cf'], queryFn: () => get<{ available: boolean; reason?: string; events: CfEvent[] }>('/admin/mailflow/cloudflare') });
   const q = filter.trim().toLowerCase();
   if (log.isLoading) return <PageSpinner />;
-  if (!log.data?.available) return <Alert tone="warning">{log.data?.reason ?? 'Unavailable.'}</Alert>;
+  if (!log.data?.available) return <Alert tone="warning">{log.data?.reason ?? 'Indisponível.'}</Alert>;
   const rows = log.data.events.filter((e) => matches(q, e.from, e.to, e.subject));
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-start gap-2 text-[12.5px] text-muted">
         <Cloud className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-        <span className="flex-1 text-pretty">Cloudflare's own log for the last 24 hours, including mail it rejected before OpenInbox saw it. "dropped" is normal: OpenInbox stores the mail instead of forwarding it.</span>
+        <span className="flex-1 text-pretty">Registro da própria Cloudflare das últimas 24 horas, incluindo e-mails que ela rejeitou antes de o ness.mail vê-los. "Descartado" é normal: o ness.mail armazena o e-mail em vez de encaminhá-lo.</span>
         <Button size="xs" variant="ghost" icon={<RefreshCw className={cn(log.isFetching && 'animate-spin')} />} onClick={() => log.refetch()}>
-          Refresh
+          Atualizar
         </Button>
       </div>
       <Card className="overflow-hidden">
         {!log.data.events.length ? (
-          <EmptyState icon={<Waypoints />} title="No events in the last 24 hours">
-            Deliveries, rejections and spam show up here as mail arrives.
+          <EmptyState icon={<Waypoints />} title="Nenhum evento nas últimas 24 horas">
+            Entregas, rejeições e spam aparecem aqui conforme os e-mails chegam.
           </EmptyState>
         ) : (
           <>
             <div className={cn(grid, 'h-9 border-b border-border bg-surface-2 text-xs font-medium text-faint')}>
-              <span>Time</span>
-              <span>From → To</span>
-              <span className="max-md:hidden">Subject</span>
-              <span>Outcome</span>
-              <span className="max-md:hidden">Authentication</span>
+              <span>Hora</span>
+              <span>De → Para</span>
+              <span className="max-md:hidden">Assunto</span>
+              <span>Resultado</span>
+              <span className="max-md:hidden">Autenticação</span>
             </div>
             {rows.map((e, i) => (
               <div key={i} className={cn(grid, 'min-h-10 border-b border-border py-1.5 text-[12.5px]')}>
@@ -211,7 +213,7 @@ function CloudflareLog({ filter }: { filter: string }) {
                 </span>
               </div>
             ))}
-            <div className="flex h-10 items-center justify-center text-[12.5px] text-faint">Showing the last 24 hours · {log.data.events.length} events</div>
+            <div className="flex h-10 items-center justify-center text-[12.5px] text-faint">Últimas 24 horas · {log.data.events.length} {log.data.events.length === 1 ? 'evento' : 'eventos'}</div>
           </>
         )}
       </Card>
@@ -226,8 +228,8 @@ function Failures({ data, loading }: { data?: Failure[]; loading: boolean }) {
   if (!data?.length)
     return (
       <Card>
-        <EmptyState icon={<CircleCheck />} tone="success" title="No problems">
-          Bounces, complaints, failed sends and unreadable messages would appear here.
+        <EmptyState icon={<CircleCheck />} tone="success" title="Nenhum problema">
+          Devoluções, reclamações, envios com falha e mensagens ilegíveis apareceriam aqui.
         </EmptyState>
       </Card>
     );
@@ -239,14 +241,14 @@ function Failures({ data, loading }: { data?: Failure[]; loading: boolean }) {
             {f.kind === 'failed' ? <CircleX className="h-3.5 w-3.5" /> : <OctagonAlert className="h-3.5 w-3.5" />}
           </span>
           <div className="min-w-60 flex-1">
-            <div className="text-[13px] font-semibold">{f.subject || '(no subject)'}</div>
+            <div className="text-[13px] font-semibold">{f.subject || '(sem assunto)'}</div>
             <div className="text-xs text-muted">
-              {f.kind === 'failed' ? `To ${f.to.map((t) => t.address).join(', ')} from ${f.mailbox}` : `Received by ${f.mailbox}`} · {timeAgo(f.at)} · {f.attempts} attempt{f.attempts === 1 ? '' : 's'}
+              {f.kind === 'failed' ? `Para ${f.to.map((t) => t.address).join(', ')} de ${f.mailbox}` : `Recebido por ${f.mailbox}`} · {timeAgo(f.at)} · {f.attempts} {f.attempts === 1 ? 'tentativa' : 'tentativas'}
             </div>
             {f.error && <div className="mt-1 text-xs text-danger">{f.error}</div>}
             {f.retryAt && (
               <div className="mt-1 flex items-center gap-1 text-xs text-muted">
-                <TriangleAlert className="h-3 w-3" /> Retrying automatically {timeAgo(f.retryAt)}
+                <TriangleAlert className="h-3 w-3" /> Nova tentativa automática {timeAgo(f.retryAt)}
               </div>
             )}
           </div>
@@ -261,13 +263,13 @@ function Failures({ data, loading }: { data?: Failure[]; loading: boolean }) {
                   async () => {
                     const r = await post<{ status: string; error?: string }>(`/admin/failures/${f.id}/retry`);
                     await invalidate(['admin', 'failures'], ['admin', 'overview']);
-                    if (r.status !== 'sent') throw new Error(r.error ?? 'Still failing.');
+                    if (r.status !== 'sent') throw new Error(r.error ?? 'O envio continua falhando.');
                   },
-                  'Sent',
+                  'Enviado',
                 )
               }
             >
-              Retry now
+              Tentar de novo agora
             </Button>
           )}
         </div>

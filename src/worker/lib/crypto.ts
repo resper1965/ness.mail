@@ -87,7 +87,7 @@ export async function encrypt(env: Env, plaintext: string): Promise<string> {
 // Tries ENCRYPTION_KEY, then ENCRYPTION_KEY_PREVIOUS (set during a key rotation).
 export async function decrypt(env: Env, payload: string): Promise<string> {
   const [version, ivText, ctText] = payload.split('.');
-  if (version !== 'v1' || !ivText || !ctText) throw new EncryptionKeyError('Unknown encrypted value format.');
+  if (version !== 'v1' || !ivText || !ctText) throw new EncryptionKeyError('Formato de valor criptografado desconhecido.');
   const secrets = [currentSecret(env), env.ENCRYPTION_KEY_PREVIOUS].filter((s): s is string => !!s);
   for (const secret of secrets) {
     try {
@@ -101,7 +101,7 @@ export async function decrypt(env: Env, payload: string): Promise<string> {
       // try the next key
     }
   }
-  throw new EncryptionKeyError('Stored credentials cannot be decrypted. Was ENCRYPTION_KEY changed?');
+  throw new EncryptionKeyError('Não foi possível descriptografar as credenciais salvas. A ENCRYPTION_KEY foi alterada?');
 }
 
 export async function encryptJson(env: Env, value: unknown): Promise<string> {

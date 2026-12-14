@@ -33,7 +33,7 @@ export async function scriptD1Id(cf: Cloudflare, accountId: string, worker: stri
 
 export async function detectWorker(cf: Cloudflare, host: string, nameOverride?: string): Promise<WorkerIdentity> {
   const accounts = await listAccounts(cf);
-  if (!accounts.length) throw new Error('The Cloudflare token cannot see any account. Check its Account permissions.');
+  if (!accounts.length) throw new Error('O token da Cloudflare não enxerga nenhuma conta. Confira as permissões de conta.');
   const hostname = host.split(':')[0].toLowerCase();
   const labels = hostname.split('.');
   let workerName = nameOverride || null;
@@ -55,7 +55,7 @@ export async function detectWorker(cf: Cloudflare, host: string, nameOverride?: 
       }
     }
     // The subdomain names the account. A same-named Worker in another account is someone else's.
-    if (!account) throw new Error(`None of the accounts this token can see owns ${subdomain}.workers.dev.`);
+    if (!account) throw new Error(`Nenhuma das contas que este token enxerga é dona de ${subdomain}.workers.dev.`);
   } else if (!workerName) {
     // Reached through a custom domain: ask each account which Worker serves this hostname.
     for (const a of accounts) {
@@ -75,7 +75,7 @@ export async function detectWorker(cf: Cloudflare, host: string, nameOverride?: 
     }
   }
 
-  if (!workerName) throw new Error(`Could not work out this Worker's name from ${hostname}. Open the app at its workers.dev address.`);
+  if (!workerName) throw new Error(`Não foi possível identificar o nome deste Worker a partir de ${hostname}. Abra o app pelo endereço workers.dev.`);
   const candidates = account ? [account] : accounts;
   for (const a of candidates) {
     try {
@@ -94,7 +94,7 @@ export async function detectWorker(cf: Cloudflare, host: string, nameOverride?: 
       // Worker not in this account; try the next one.
     }
   }
-  throw new Error(`Worker "${workerName}" was not found in the accounts this token can see.`);
+  throw new Error(`O Worker "${workerName}" não foi encontrado nas contas que este token enxerga.`);
 }
 
 // Setting a secret deploys a new version of the Worker with it. Later deploys keep it.

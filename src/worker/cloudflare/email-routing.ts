@@ -43,7 +43,7 @@ export async function routingDnsProblems(cf: Cloudflare, zoneId: string): Promis
       `/zones/${zoneId}/email/routing/dns`,
     );
     if (Array.isArray(r)) return [];
-    return (r.errors ?? []).map((e) => (e.missing ? `Missing ${e.missing.type} record at ${e.missing.name}` : e.code));
+    return (r.errors ?? []).map((e) => (e.missing ? `Falta o registro ${e.missing.type} em ${e.missing.name}` : e.code));
   } catch {
     return [];
   }

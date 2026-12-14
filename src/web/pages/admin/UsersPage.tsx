@@ -25,16 +25,18 @@ function useRefresh() {
   return () => invalidate(['admin', 'users'], ['admin', 'mailboxes'], ['mailboxes'], ['admin', 'overview']);
 }
 
+const ROLE_LABEL: Record<UserSummary['role'], string> = { owner: 'proprietário', admin: 'administrador', member: 'membro' };
+
 function RoleChip({ role }: { role: UserSummary['role'] }) {
   return (
     <span className={cn('inline-flex h-[22px] items-center  px-2 text-xs font-medium capitalize', role === 'owner' ? 'bg-primary-soft text-primary-text' : role === 'admin' ? 'bg-surface-3 text-muted' : 'bg-surface-2 text-muted')}>
-      {role}
+      {ROLE_LABEL[role] ?? role}
     </span>
   );
 }
 
 function lastSignIn(u: UserSummary): string {
-  return u.lastLoginAt ? timeAgo(u.lastLoginAt) : u.mustChangePassword ? 'Not signed in yet' : 'Never signed in';
+  return u.lastLoginAt ? timeAgo(u.lastLoginAt) : u.mustChangePassword ? 'Ainda não entrou' : 'Nunca entrou';
 }
 
 export function UsersPage() {
@@ -57,7 +59,7 @@ export function UsersPage() {
     );
   }, [list, filter, role]);
 
-  // "Invite people" on the overview links here with ?add=1.
+  // "Convidar pessoas" on the overview links here with ?add=1.
   useEffect(() => {
     if (params.get('add')) {
       setCreating(true);
@@ -76,43 +78,43 @@ export function UsersPage() {
   return (
     <div className="flex flex-col gap-5">
       <PageHeader
-        title="Users"
-        description="People who can sign in. Each person sees only the inboxes they're a member of."
+        title="Usuários"
+        description="Pessoas que podem entrar. Cada pessoa vê somente as caixas de entrada de que é membro."
         actions={
           <Button variant="primary" icon={<UserPlus className="h-[15px] w-[15px]" />} onClick={() => setCreating(true)}>
-            Add a user
+            Adicionar usuário
           </Button>
         }
       />
       {list.length === 0 ? (
         <Card>
-          <EmptyState icon={<UsersRound />} title="No users yet" />
+          <EmptyState icon={<UsersRound />} title="Nenhum usuário ainda" />
         </Card>
       ) : (
         <>
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex h-[34px] w-full items-center gap-2  border border-border bg-surface px-2.5 focus-within:border-primary focus-within:ring-3 focus-within:ring-[var(--ring)] sm:w-[280px]">
               <Search className="h-[15px] w-[15px] text-faint" />
-              <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter users" aria-label="Filter users" className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-faint" />
+              <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filtrar usuários" aria-label="Filtrar usuários" className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-faint" />
             </div>
             <SegmentedControl
               value={role}
               onChange={setRole}
               options={[
-                { value: 'all', label: 'All', count: counts.all },
-                { value: 'admins', label: 'Admins', count: counts.admins },
-                { value: 'members', label: 'Members', count: counts.members },
-                ...(counts.disabled ? [{ value: 'disabled' as const, label: 'Disabled', count: counts.disabled }] : []),
+                { value: 'all', label: 'Todos', count: counts.all },
+                { value: 'admins', label: 'Administradores', count: counts.admins },
+                { value: 'members', label: 'Membros', count: counts.members },
+                ...(counts.disabled ? [{ value: 'disabled' as const, label: 'Desativados', count: counts.disabled }] : []),
               ]}
             />
           </div>
           <Card className="overflow-hidden">
             <div className={cn(grid, 'hidden h-[38px] border-b border-border bg-surface-2 text-xs font-medium text-faint md:grid')}>
-              <span>Person</span>
-              <span>Role</span>
-              <span>Inboxes</span>
-              <span>Two-factor</span>
-              <span>Last sign-in</span>
+              <span>Pessoa</span>
+              <span>Função</span>
+              <span>Caixas de entrada</span>
+              <span>Duas etapas</span>
+              <span>Última entrada</span>
               <span />
             </div>
             {shown.map((u) => (
@@ -122,10 +124,10 @@ export function UsersPage() {
                   <div className="min-w-0 leading-snug">
                     <div className="flex items-center gap-1.5 truncate font-semibold">
                       <span className="truncate">{u.name || u.email}</span>
-                      {u.id === me?.id && <span className="font-normal text-faint">(you)</span>}
+                      {u.id === me?.id && <span className="font-normal text-faint">(você)</span>}
                       {u.status === 'disabled' && (
                         <Badge tone="danger" pill>
-                          Disabled
+                          Desativado
                         </Badge>
                       )}
                     </div>
@@ -142,17 +144,17 @@ export function UsersPage() {
                       {u.mailboxes.length > 1 && <span className="text-faint"> +{u.mailboxes.length - 1}</span>}
                     </>
                   ) : (
-                    'No inboxes'
+                    'Nenhuma caixa de entrada'
                   )}
                 </span>
-                <span className="hidden md:block" title={u.totpEnabled ? 'Two-factor on' : 'Two-factor off'}>
+                <span className="hidden md:block" title={u.totpEnabled ? 'Verificação em duas etapas ativada' : 'Verificação em duas etapas desativada'}>
                   {u.totpEnabled ? <ShieldCheck className="h-4 w-4 text-success" /> : <Minus className="h-4 w-4 text-faint" />}
                 </span>
                 <span className="hidden truncate text-[12.5px] text-muted md:block">{lastSignIn(u)}</span>
                 <ChevronRight className="h-[15px] w-[15px] text-faint" />
               </button>
             ))}
-            {!shown.length && <div className="px-5 py-8 text-center text-[13px] text-muted">No users match.</div>}
+            {!shown.length && <div className="px-5 py-8 text-center text-[13px] text-muted">Nenhum usuário corresponde à busca.</div>}
           </Card>
         </>
       )}
@@ -180,7 +182,7 @@ export function UserDetailPage() {
   if (!user)
     return (
       <Card>
-        <EmptyState icon={<UsersRound />} title="User not found" action={<Link to="/admin/users" className="text-[13px] font-medium text-primary-text hover:underline">Back to users</Link>} />
+        <EmptyState icon={<UsersRound />} title="Usuário não encontrado" action={<Link to="/admin/users" className="text-[13px] font-medium text-primary-text hover:underline">Voltar para usuários</Link>} />
       </Card>
     );
   return <UserDetail key={user.id} user={user} users={users.data ?? []} />;
@@ -205,14 +207,14 @@ function UserDetail({ user, users }: { user: UserSummary; users: UserSummary[] }
   const setAccess = (m: MailboxAdmin, access: { canSend: boolean } | null) => {
     const others = m.members.filter((x) => x.userId !== user.id).map((x) => ({ userId: x.userId, canSend: x.canSend }));
     const next = access ? [...others, { userId: user.id, canSend: access.canSend }] : others;
-    return run(`access-${m.id}`, () => put(`/admin/mailboxes/${m.id}/members`, { members: next }).then(refresh), access ? undefined : `Removed from ${m.address}`);
+    return run(`access-${m.id}`, () => put(`/admin/mailboxes/${m.id}/members`, { members: next }).then(refresh), access ? undefined : `Removido de ${m.address}`);
   };
 
   return (
     <div className="flex flex-col gap-5">
       <Link to="/admin/users" className="-mb-3 flex w-fit items-center gap-1.5 text-[13px] text-muted hover:text-fg">
         <ArrowLeft className="h-3.5 w-3.5" />
-        Users
+        Usuários
       </Link>
       <div className="flex flex-wrap items-center gap-4">
         <Avatar name={user.name} address={user.email} size={52} />
@@ -222,12 +224,12 @@ function UserDetail({ user, users }: { user: UserSummary; users: UserSummary[] }
             <RoleChip role={user.role} />
             {user.status === 'disabled' && (
               <Badge tone="danger" pill>
-                Disabled
+                Desativado
               </Badge>
             )}
           </h1>
           <p className="mt-1 text-[13px] text-muted">
-            {user.email} · added {new Date(user.createdAt).toLocaleDateString('pt-BR', { month: 'short', day: 'numeric', year: 'numeric' })} · {user.lastLoginAt ? `last signed in ${timeAgo(user.lastLoginAt)}` : 'never signed in'}
+            {user.email} · adicionado em {new Date(user.createdAt).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })} · {user.lastLoginAt ? `última entrada ${timeAgo(user.lastLoginAt)}` : 'nunca entrou'}
           </p>
         </div>
       </div>
@@ -235,44 +237,44 @@ function UserDetail({ user, users }: { user: UserSummary; users: UserSummary[] }
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="flex flex-col gap-4">
           <Card>
-            <CardHeader title="General" />
+            <CardHeader title="Geral" />
             <div className="grid gap-x-5 gap-y-4 px-5 py-[18px] sm:grid-cols-2">
-              <Field label="Name" id="uname">
+              <Field label="Nome" id="uname">
                 <Input id="uname" value={name} onChange={(e) => setName(e.target.value)} />
               </Field>
-              <Field label="Sign-in email" id="uemail">
+              <Field label="E-mail de entrada" id="uemail">
                 <Input id="uemail" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
               </Field>
-              <Field label="Role" className="sm:col-span-2" hint={isOwner ? 'The owner set up this server. Ownership cannot be changed here.' : undefined}>
+              <Field label="Função" className="sm:col-span-2" hint={isOwner ? 'O proprietário configurou este servidor. A propriedade não pode ser alterada aqui.' : undefined}>
                 {isOwner ? (
                   <div className="flex h-9 items-center gap-2 text-[13px] text-muted">
-                    <Crown className="h-4 w-4 text-primary-text" /> Owner: full access, including recovery with the recovery key.
+                    <Crown className="h-4 w-4 text-primary-text" /> Proprietário: acesso total, inclusive a recuperação com a chave de recuperação.
                   </div>
                 ) : (
                   <ChoiceCards
                     value={role}
                     onChange={setRole}
                     options={[
-                      { value: 'member', label: 'Member', hint: 'Uses their inboxes and nothing else.' },
-                      { value: 'admin', label: 'Admin', hint: 'Manages domains, providers, inboxes and users.' },
+                      { value: 'member', label: 'Membro', hint: 'Usa apenas as próprias caixas de entrada.' },
+                      { value: 'admin', label: 'Administrador', hint: 'Gerencia domínios, provedores, caixas de entrada e usuários.' },
                     ]}
                   />
                 )}
               </Field>
             </div>
             <div className="flex justify-end border-t border-border px-5 py-3">
-              <Button variant="primary" size="sm" loading={busy === 'general'} onClick={() => run('general', () => patch(`/admin/users/${user.id}`, { name, email, ...(isOwner ? {} : { role }) }).then(refresh), 'User updated')}>
-                Save
+              <Button variant="primary" size="sm" loading={busy === 'general'} onClick={() => run('general', () => patch(`/admin/users/${user.id}`, { name, email, ...(isOwner ? {} : { role }) }).then(refresh), 'Usuário atualizado')}>
+                Salvar
               </Button>
             </div>
           </Card>
 
           <Card>
-            <CardHeader title="Inbox access" description="The inboxes this person can read. Turn off “Can send” for read-only access. Admins don't see inboxes they aren't members of." />
+            <CardHeader title="Acesso às caixas de entrada" description="As caixas de entrada que esta pessoa pode ler. Desative “Pode enviar” para acesso somente leitura. Administradores não veem caixas de entrada de que não são membros." />
             {mailboxes.isLoading ? (
-              <div className="px-5 py-5 text-[13px] text-muted">Loading inboxes…</div>
+              <div className="px-5 py-5 text-[13px] text-muted">Carregando caixas de entrada…</div>
             ) : !mailboxes.data?.length ? (
-              <div className="px-5 py-5 text-[13px] text-muted">No inboxes yet.</div>
+              <div className="px-5 py-5 text-[13px] text-muted">Nenhuma caixa de entrada ainda.</div>
             ) : (
               mailboxes.data.map((m) => {
                 const member = m.members.find((x) => x.userId === user.id);
@@ -288,13 +290,13 @@ function UserDetail({ user, users }: { user: UserSummary; users: UserSummary[] }
                     <div className="min-w-0 flex-1 leading-snug">
                       <div className={cn('truncate font-medium', !member && 'text-muted')}>{m.address}</div>
                       <div className="truncate text-xs text-faint">
-                        {m.kind === 'shared' ? 'Shared' : 'Personal'} · {m.members.length} {m.members.length === 1 ? 'member' : 'members'}
+                        {m.kind === 'shared' ? 'Compartilhada' : 'Pessoal'} · {m.members.length} {m.members.length === 1 ? 'membro' : 'membros'}
                       </div>
                     </div>
                     {member && (
                       <span className="flex shrink-0 items-center gap-2 text-xs text-muted" onClick={(e) => e.stopPropagation()}>
-                        Can send
-                        <Switch checked={member.canSend} onChange={(c) => setAccess(m, { canSend: c })} label={`Can send from ${m.address}`} disabled={working} />
+                        Pode enviar
+                        <Switch checked={member.canSend} onChange={(c) => setAccess(m, { canSend: c })} label={`Pode enviar de ${m.address}`} disabled={working} />
                       </span>
                     )}
                   </div>
@@ -306,33 +308,33 @@ function UserDetail({ user, users }: { user: UserSummary; users: UserSummary[] }
           {!isOwner && !isMe && (
             <div className="flex flex-wrap items-center gap-4  border border-[color-mix(in_oklch,var(--danger)_30%,var(--border))] bg-surface px-5 py-4">
               <div className="min-w-0 flex-1">
-                <div className="text-sm font-semibold text-danger">Delete this user</div>
-                <div className="text-[12.5px] text-muted text-pretty">They lose access immediately. Their inboxes and mail are kept, and you can hand their access to someone else.</div>
+                <div className="text-sm font-semibold text-danger">Excluir este usuário</div>
+                <div className="text-[12.5px] text-muted text-pretty">O acesso é encerrado imediatamente. As caixas de entrada e os e-mails dessa pessoa são mantidos, e você pode transferir o acesso para outra pessoa.</div>
               </div>
               <Button variant="danger" onClick={() => setDeleting(true)}>
-                Delete user
+                Excluir usuário
               </Button>
             </div>
           )}
         </div>
 
         <Card>
-          <CardHeader title="Sign-in and security" />
-          <SecurityRow icon={<CircleCheck />} label="Sign-in" value={user.status === 'active' ? 'Allowed' : 'Disabled'} tone={user.status === 'active' ? 'success' : 'danger'}>
+          <CardHeader title="Entrada e segurança" />
+          <SecurityRow icon={<CircleCheck />} label="Entrada" value={user.status === 'active' ? 'Permitida' : 'Desativada'} tone={user.status === 'active' ? 'success' : 'danger'}>
             {!isOwner && (
-              <Button size="xs" loading={busy === 'status'} onClick={() => run('status', () => patch(`/admin/users/${user.id}`, { status: user.status === 'active' ? 'disabled' : 'active' }).then(refresh), user.status === 'active' ? 'Sign-in disabled' : 'Sign-in enabled')}>
-                {user.status === 'active' ? 'Disable' : 'Enable'}
+              <Button size="xs" loading={busy === 'status'} onClick={() => run('status', () => patch(`/admin/users/${user.id}`, { status: user.status === 'active' ? 'disabled' : 'active' }).then(refresh), user.status === 'active' ? 'Entrada desativada' : 'Entrada ativada')}>
+                {user.status === 'active' ? 'Desativar' : 'Ativar'}
               </Button>
             )}
           </SecurityRow>
-          <SecurityRow icon={<ShieldCheck />} label="Two-factor" value={user.totpEnabled ? 'On' : 'Off'} tone={user.totpEnabled ? 'success' : undefined}>
+          <SecurityRow icon={<ShieldCheck />} label="Verificação em duas etapas" value={user.totpEnabled ? 'Ativada' : 'Desativada'} tone={user.totpEnabled ? 'success' : undefined}>
             {user.totpEnabled && (
-              <Button size="xs" icon={<ShieldOff />} loading={busy === '2fa'} onClick={() => run('2fa', () => post(`/admin/users/${user.id}/reset-2fa`).then(refresh), 'Two-factor turned off for this user')}>
-                Turn off
+              <Button size="xs" icon={<ShieldOff />} loading={busy === '2fa'} onClick={() => run('2fa', () => post(`/admin/users/${user.id}/reset-2fa`).then(refresh), 'Verificação em duas etapas desativada para este usuário')}>
+                Desativar
               </Button>
             )}
           </SecurityRow>
-          <SecurityRow icon={<KeyRound />} label="Password" value={user.mustChangePassword ? 'Temporary' : 'Set'}>
+          <SecurityRow icon={<KeyRound />} label="Senha" value={user.mustChangePassword ? 'Temporária' : 'Definida'}>
             <Button
               size="xs"
               disabled={isOwner && !isMe}
@@ -345,10 +347,10 @@ function UserDetail({ user, users }: { user: UserSummary; users: UserSummary[] }
                 })
               }
             >
-              Reset
+              Redefinir
             </Button>
           </SecurityRow>
-          <SecurityRow icon={<Clock />} label="Last sign-in" value={lastSignIn(user)} />
+          <SecurityRow icon={<Clock />} label="Última entrada" value={lastSignIn(user)} />
         </Card>
       </div>
 
@@ -384,9 +386,9 @@ function SecurityRow({ icon, label, value, tone, children }: { icon: ReactNode; 
 function SecretDialog({ secret, onClose }: { secret: { name: string; email: string; password: string }; onClose: () => void }) {
   const toast = useToast();
   const rows: [string, string, boolean][] = [
-    ['Sign in at', location.host, false],
-    ['Email', secret.email, false],
-    ['Password', secret.password, true],
+    ['Entre em', location.host, false],
+    ['E-mail', secret.email, false],
+    ['Senha', secret.password, true],
   ];
   return (
     <Dialog
@@ -395,18 +397,18 @@ function SecretDialog({ secret, onClose }: { secret: { name: string; email: stri
       size="sm"
       icon={<CircleCheck />}
       tone="success"
-      title="Share these sign-in details"
-      description={`Send them to ${secret.name?.split(' ')[0] || 'them'} privately. The password works once; they'll choose a new one.`}
+      title="Compartilhe estes dados de acesso"
+      description={`Envie-os de forma privada para ${secret.name?.split(' ')[0] || 'a pessoa'}. A senha vale uma única vez; a pessoa escolherá uma nova.`}
       footer={
         <>
           <Button
             icon={<Copy className="h-3.5 w-3.5" />}
-            onClick={() => copyText(`Sign in at ${location.origin}\nEmail: ${secret.email}\nPassword: ${secret.password}`).then(() => toast.success('Copied'))}
+            onClick={() => copyText(`Entre em ${location.origin}\nE-mail: ${secret.email}\nSenha: ${secret.password}`).then(() => toast.success('Copiado'))}
           >
-            Copy all
+            Copiar tudo
           </Button>
           <Button variant="primary" onClick={onClose}>
-            Done
+            Concluir
           </Button>
         </>
       }
@@ -463,14 +465,14 @@ function CreateUserDialog({ onClose, onCreated }: { onClose: () => void; onCreat
     <Dialog
       open
       onClose={onClose}
-      title="Add a user"
-      description="They get a temporary password and choose their own on first sign-in."
+      title="Adicionar usuário"
+      description="A pessoa recebe uma senha temporária e escolhe a própria no primeiro acesso."
       footer={
         <>
-          <Button onClick={onClose}>Cancel</Button>
+          <Button onClick={onClose}>Cancelar</Button>
           {/* The domains load with the dialog; until then a new inbox has no domain to go on. */}
           <Button variant="primary" type="submit" form="create-user" loading={busy} disabled={mode === 'new' && !domain}>
-            Add user
+            Adicionar usuário
           </Button>
         </>
       }
@@ -478,36 +480,36 @@ function CreateUserDialog({ onClose, onCreated }: { onClose: () => void; onCreat
       <form id="create-user" onSubmit={submit} className="space-y-4">
         {error && <Alert tone="danger">{error}</Alert>}
         <div className="grid grid-cols-[1fr_150px] gap-2.5">
-          <Field label="Name" id="name">
+          <Field label="Nome" id="name">
             <Input id="name" value={name} onChange={(e) => setName(e.target.value)} required autoFocus />
           </Field>
-          <Field label="Role" id="role">
+          <Field label="Função" id="role">
             <Select id="role" value={role} onChange={(e) => setRole(e.target.value as 'member' | 'admin')}>
-              <option value="member">Member</option>
-              <option value="admin">Admin</option>
+              <option value="member">Membro</option>
+              <option value="admin">Administrador</option>
             </Select>
           </Field>
         </div>
-        <p className="-mt-2 text-xs text-muted">{role === 'admin' ? 'Admins manage domains, providers, inboxes and users.' : 'Members use their inboxes and nothing else.'}</p>
+        <p className="-mt-2 text-xs text-muted">{role === 'admin' ? 'Administradores gerenciam domínios, provedores, caixas de entrada e usuários.' : 'Membros usam apenas as próprias caixas de entrada.'}</p>
         <ChoiceCards
           value={mode}
           onChange={setMode}
           options={[
-            { value: 'new', label: 'Create a new inbox', hint: 'This becomes their inbox and their sign-in.' },
-            { value: 'existing', label: 'Sign-in email only', hint: 'Any address; give them access to shared inboxes below.' },
+            { value: 'new', label: 'Criar uma nova caixa de entrada', hint: 'Passa a ser a caixa de entrada e o acesso da pessoa.' },
+            { value: 'existing', label: 'Somente e-mail de entrada', hint: 'Qualquer endereço; dê acesso às caixas compartilhadas abaixo.' },
           ]}
         />
         {mode === 'new' ? (
-          <Field label="Their address" id="local">
-            <AddressInput id="local" local={localPart} onLocal={setLocalPart} domainId={domain?.id} onDomain={setDomainId} domains={domainList} placeholder={suggested || 'jane'} />
+          <Field label="Endereço da pessoa" id="local">
+            <AddressInput id="local" local={localPart} onLocal={setLocalPart} domainId={domain?.id} onDomain={setDomainId} domains={domainList} placeholder={suggested || 'maria'} />
           </Field>
         ) : (
-          <Field label="Sign-in email" id="email">
+          <Field label="E-mail de entrada" id="email">
             <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </Field>
         )}
         {!!mailboxes.data?.length && (
-          <Field label="Also give access to">
+          <Field label="Dar acesso também a">
             <div className="scroll-thin flex max-h-40 flex-col gap-2 overflow-y-auto pt-0.5">
               {mailboxes.data.map((m) => {
                 const on = shared.includes(m.id);
@@ -516,7 +518,7 @@ function CreateUserDialog({ onClose, onCreated }: { onClose: () => void; onCreat
                   <div key={m.id} className="flex cursor-pointer items-center gap-2.5 text-[13px]" onClick={() => toggle(!on)}>
                     <Tick checked={on} onChange={toggle} label={m.address} />
                     {m.address}
-                    <span className="truncate text-faint">· {m.displayName || (m.kind === 'shared' ? 'Shared inbox' : 'Personal')}</span>
+                    <span className="truncate text-faint">· {m.displayName || (m.kind === 'shared' ? 'Caixa compartilhada' : 'Pessoal')}</span>
                   </div>
                 );
               })}
@@ -537,16 +539,16 @@ function DeleteUserDialog({ user, users, onClose, onDeleted }: { user: UserSumma
       open
       danger
       onClose={onClose}
-      title={`Delete ${user.name || user.email}?`}
-      confirmLabel="Delete user"
+      title={`Excluir ${user.name || user.email}?`}
+      confirmLabel="Excluir usuário"
       loading={!!busy}
-      onConfirm={() => run('delete', () => del(`/admin/users/${user.id}${reassign ? `?reassignTo=${reassign}` : ''}`).then(onDeleted), 'User deleted')}
+      onConfirm={() => run('delete', () => del(`/admin/users/${user.id}${reassign ? `?reassignTo=${reassign}` : ''}`).then(onDeleted), 'Usuário excluído')}
     >
-      <p>They lose access immediately. Their inboxes and mail are kept.</p>
+      <p>O acesso é encerrado imediatamente. As caixas de entrada e os e-mails dessa pessoa são mantidos.</p>
       <div className="mt-4 text-fg">
-        <Field label="Give their inbox access and assigned conversations to" hint={target ? `Their inboxes and assigned conversations move to ${target.name || target.email}.` : undefined}>
+        <Field label="Transferir o acesso às caixas de entrada e as conversas atribuídas para" hint={target ? `As caixas de entrada e as conversas atribuídas passam para ${target.name || target.email}.` : undefined}>
           <Select value={reassign} onChange={(e) => setReassign(e.target.value ? Number(e.target.value) : '')}>
-            <option value="">Nobody</option>
+            <option value="">Ninguém</option>
             {users
               .filter((u) => u.id !== user.id)
               .map((u) => (

@@ -17,7 +17,7 @@ import { logError } from '../lib/log';
 
 export async function getProvider(db: D1Database, id: number): Promise<ProviderRow> {
   const p = await first<ProviderRow>(db, 'SELECT * FROM providers WHERE id = ?', id);
-  if (!p) throw notFound('Provider not found.');
+  if (!p) throw notFound('Provedor não encontrado.');
   return p;
 }
 
@@ -160,7 +160,7 @@ export async function testProvider(env: Env, id: number): Promise<{ ok: boolean;
   try {
     const r = await (await adapterFor(env, p)).validate();
     await run(env.DB, "UPDATE providers SET status = 'connected', last_error = NULL, checked_at = ? WHERE id = ?", Date.now(), id);
-    return { ok: true, message: r.note ?? (r.account ? `Connected (${r.account}).` : 'Connected.') };
+    return { ok: true, message: r.note ?? (r.account ? `Conectado (${r.account}).` : 'Conectado.') };
   } catch (e) {
     await run(env.DB, "UPDATE providers SET status = 'error', last_error = ?, checked_at = ? WHERE id = ?", errorMessage(e), Date.now(), id);
     return { ok: false, message: errorMessage(e) };
@@ -202,7 +202,7 @@ export interface DomainSyncResult {
 export async function setupSendingDomain(env: Env, settings: AppSettings, providerId: number, domainId: number): Promise<DomainSyncResult> {
   const p = await getProvider(env.DB, providerId);
   const d = await first<{ id: number; name: string; zone_id: string }>(env.DB, 'SELECT id, name, zone_id FROM domains WHERE id = ?', domainId);
-  if (!d) throw notFound('Domain not found.');
+  if (!d) throw notFound('Domínio não encontrado.');
   const adapter = await adapterFor(env, p);
   let setup: DomainSetup;
   try {
@@ -236,7 +236,7 @@ export async function checkSendingDomain(env: Env, providerId: number, domainId:
     providerId,
     domainId,
   );
-  if (!row) throw notFound('Set up this domain with the provider first.');
+  if (!row) throw notFound('Configure este domínio no provedor primeiro.');
   const adapter = await adapterFor(env, p);
   try {
     const setup = await adapter.checkDomain(row.name, row.external_id);
