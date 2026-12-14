@@ -352,10 +352,11 @@ export async function deliver(env: Env, settings: AppSettings, id: number): Prom
   const before = await first<MessageRow>(db, 'SELECT * FROM messages WHERE id = ?', id);
   if (!before) throw notFound('Mensagem não encontrada.');
   // Claim the message so a user click and the cron can't both send it.
-  const claim = await run(db, "UPDATE messages SET status = 'sending' WHERE id = ? AND status IN ('draft', 'scheduled', 'failed')", id);
+  // sent_at marks when sending started: processQueue uses it to tell a crashed send from one still running.
+  const now = Date.now();
+  const claim = await run(db, "UPDATE messages SET status = 'sending', sent_at = ? WHERE id = ? AND status IN ('draft', 'scheduled', 'failed')", now, id);
   if (!claim.meta.changes) return { status: before.status };
   const wasDraft = before.status === 'draft';
-  const now = Date.now();
   const to = parseJson<Address[]>(before.to_addrs, []);
   const cc = parseJson<Address[]>(before.cc_addrs, []);
   const bcc = parseJson<Address[]>(before.bcc_addrs, []);
@@ -451,7 +452,17 @@ export async function deliver(env: Env, settings: AppSettings, id: number): Prom
       try {
         const adapter = await adapterFor(env, p);
         const result = await adapter.send(outgoing);
-        await recordSent(env, settings, before, p, result.providerMessageId, raw, attachments, wasDraft, recipients, now);
+        // The provider has accepted the message. From here on a failure must never lead to a retry,
+        // or the recipients get it again.
+        try {
+          await recordSent(env, settings, before, p, result.providerMessageId, raw, attachments, wasDraft, recipients, now);
+        } catch (recordError) {
+          logError('send.record_failed', recordError, { id, provider: p.type });
+          // shortcut: if even this update fails the message stays "sending" and processQueue requeues it after 15 min; upgrade with a two-phase sent marker.
+          await run(db, "UPDATE messages SET status = 'sent', provider_id = ?, provider_message_id = ?, sent_at = ?, error = NULL, send_at = NULL WHERE id = ?", p.id, result.providerMessageId, now, id).catch((e2) =>
+            logError('send.record_fallback_failed', e2, { id }),
+          );
+        }
         log('send.sent', { id, provider: p.type, recipients: recipients.length });
         return { status: 'sent' };
       } catch (e) {

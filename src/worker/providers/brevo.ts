@@ -65,6 +65,7 @@ export class BrevoAdapter implements ProviderAdapter {
       method,
       headers: { 'api-key': this.config.apiKey, 'Content-Type': 'application/json', Accept: 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(30_000),
     });
     if (!res.ok) throw await httpError('Brevo', res);
     const text = await res.text();

@@ -354,7 +354,7 @@ function resend(state: FakeState, req: Request, path: string, body: any): Respon
       state.resend.failNext--;
       return json({ statusCode: 500, name: 'internal_server_error', message: 'Temporary failure' }, 500);
     }
-    const sent = { id: crypto.randomUUID(), ...body };
+    const sent = { id: crypto.randomUUID(), idempotencyKey: req.headers.get('Idempotency-Key'), ...body };
     state.resend.emails.push(sent);
     return json({ id: sent.id });
   }

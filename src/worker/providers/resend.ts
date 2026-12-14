@@ -69,11 +69,12 @@ export class ResendAdapter implements ProviderAdapter {
     private base = 'https://api.resend.com',
   ) {}
 
-  private async call<T>(method: string, path: string, body?: unknown): Promise<T> {
+  private async call<T>(method: string, path: string, body?: unknown, extraHeaders: Record<string, string> = {}): Promise<T> {
     const res = await fetch(this.base + path, {
       method,
-      headers: { Authorization: `Bearer ${this.config.apiKey}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${this.config.apiKey}`, 'Content-Type': 'application/json', ...extraHeaders },
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(30_000),
     });
     if (!res.ok) throw await httpError('Resend', res);
     const text = await res.text();
@@ -134,7 +135,7 @@ export class ResendAdapter implements ProviderAdapter {
             ...(a.inline && a.contentId ? { content_id: a.contentId } : {}),
           }))
         : undefined,
-    });
+    }, { 'Idempotency-Key': m.messageId });
     return { providerMessageId: r.id ?? null };
   }
 

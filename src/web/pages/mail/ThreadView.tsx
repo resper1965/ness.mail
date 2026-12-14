@@ -696,7 +696,7 @@ function MessageItem({
   const { data: session } = useSession();
   const toast = useToast();
   const trusted = storageGet<string[]>('oi.trusted', []);
-  const [allowImages, setAllowImages] = useState(session?.remoteImages === 'allow' || trusted.includes(m.from.address) || m.direction === 'out');
+  const [allowImages, setAllowImages] = useState(session?.remoteImages === 'allow' || (trusted.includes(m.from.address) && authOk(m)) || m.direction === 'out');
   const [html, setHtml] = useState<string | null>(m.html);
   const [showQuoted, setShowQuoted] = useState(false);
   const [details, setDetails] = useState(false);
