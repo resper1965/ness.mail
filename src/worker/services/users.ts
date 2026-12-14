@@ -181,6 +181,10 @@ export async function updateUser(
 ): Promise<void> {
   const u = await getUser(env.DB, id);
   if (u.role === 'owner' && (patch.role || patch.status === 'disabled')) throw forbidden('O proprietário não pode ser rebaixado nem desativado.');
+  // /auth/recover exige o e-mail do proprietário: só ele mesmo pode trocá-lo.
+  if (u.role === 'owner' && patch.email !== undefined && patch.email.trim().toLowerCase() !== u.email && actor.id !== u.id) {
+    throw forbidden('Só o proprietário pode alterar o próprio e-mail.');
+  }
   if (u.id === actor.id && patch.status === 'disabled') throw forbidden('Você não pode desativar a própria conta.');
   const email = patch.email?.trim().toLowerCase() ?? u.email;
   try {

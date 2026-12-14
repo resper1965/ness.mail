@@ -106,6 +106,7 @@ export class MailjetAdapter implements ProviderAdapter {
         'Content-Type': 'application/json',
       },
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(30_000),
     });
     if (!res.ok) throw await mailjetError(res);
     const text = await res.text();
