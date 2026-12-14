@@ -1,5 +1,5 @@
-// README screenshots with realistic demo mail. Runs only with OI_SCREENSHOTS=1, after
-// app.spec.ts has set up the instance (files run in name order with one worker).
+// README screenshots (assets/screens) with realistic, fictitious pt-BR demo mail. Runs only with
+// OI_SCREENSHOTS=1, after app.spec.ts has set up the instance (files run in name order, one worker).
 import { expect, test, type Page } from '@playwright/test';
 
 const APP = 'http://localhost:5174';
@@ -43,43 +43,57 @@ async function login(page: Page) {
   await expect(page.getByText('Tráfego de e-mail')).toBeVisible();
 }
 
+const shot = async (page: Page, name: string, wait = 1000) => {
+  await page.waitForTimeout(wait);
+  await page.screenshot({ path: `assets/screens/${name}.png` });
+};
+const theme = (page: Page, t: 'light' | 'dark') => page.evaluate((v) => localStorage.setItem('oi.theme', JSON.stringify(v)), t);
+
 test('README screenshots', async ({ page }) => {
-  await deliver('nora@northwind.test', 'Nora Patel', 'Contract renewal for 2027', 'Hi Sam,\n\nAttached is the renewal draft. The main change is the support tier.\n\nCould you review by Friday?\n\nThanks,\nNora', { attach: 'Renewal-2027.pdf' });
-  await deliver('github@notifications.test', 'GitHub', '[openinbox] Release v1.0.0 published', 'A new release is available: v1.0.0.');
-  await deliver('alex@studio.test', 'Alex Rivera', 'Design review notes', 'Loved the new inbox layout. Two small things on the composer spacing; details inside.');
-  await deliver('billing@cloud.test', 'Cloud Billing', 'Your October invoice', 'Your invoice for October is ready. Total: 0.00 USD (free plan).');
-  await deliver(
-    'hello@weekly.test',
-    'The Weekly Dev',
-    'Edge databases, Rust in the browser, and more',
-    '',
-    {
-      html: '<table width="600" style="font-family:Arial"><tr><td style="padding:24px"><h1 style="color:#4338ca">The Weekly Dev #42</h1><p>Edge databases are having a moment. Here is what changed this week, and what it means for your apps.</p><h2>Rust in the browser</h2><p>The WebAssembly component model lands in more runtimes.</p><p><a href="https://weekly.test">Read online</a></p></td></tr></table>',
-      extra: 'List-Unsubscribe: <https://weekly.test/unsubscribe>\nList-Unsubscribe-Post: List-Unsubscribe=One-Click',
-    },
-  );
-  await deliver('maya@acme.test', 'Maya Chen', 'Team offsite in December', 'Hi all,\n\nWe are planning the offsite for the second week of December. Please vote for the location by Wednesday.\n\nMaya');
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await deliver('nora@norte.test', 'Nora Prado', 'Renovação de contrato 2027', 'Oi, Sam,\n\nSegue a minuta de renovação. A principal mudança é o nível de suporte.\n\nPode revisar até sexta-feira?\n\nObrigada,\nNora', { attach: 'Renovacao-2027.pdf' });
+  await deliver('github@notificacoes.test', 'GitHub', '[ness-mail] Versão v1.0.0 publicada', 'Uma nova versão está disponível: v1.0.0.');
+  await deliver('alex@estudio.test', 'Alex Ribeiro', 'Notas da revisão de design', 'Gostei do novo layout da caixa de entrada. Dois ajustes pequenos no espaçamento do editor; detalhes dentro.');
+  await deliver('cobranca@nuvem.test', 'Nuvem Cobrança', 'Fatura de outubro', 'Sua fatura de outubro está disponível. Total: R$ 0,00 (plano gratuito).');
+  await deliver('ola@semanal.test', 'Dev Semanal', 'Bancos de dados na borda, Rust no navegador e mais', '', {
+    html: '<table width="600" style="font-family:Arial"><tr><td style="padding:24px"><h1 style="color:#0077a3">Dev Semanal #42</h1><p>Bancos de dados na borda estão em alta. Veja o que mudou nesta semana e o que isso significa para os seus aplicativos.</p><h2>Rust no navegador</h2><p>O modelo de componentes do WebAssembly chega a mais ambientes.</p><p><a href="https://semanal.test">Ler online</a></p></td></tr></table>',
+    extra: 'List-Unsubscribe: <https://semanal.test/cancelar>\nList-Unsubscribe-Post: List-Unsubscribe=One-Click',
+  });
+  await deliver('maya@acme.test', 'Maya Cardoso', 'Confraternização da equipe em dezembro', 'Olá, pessoal,\n\nEstamos planejando a confraternização para a segunda semana de dezembro. Votem no local até quarta-feira.\n\nMaya');
 
   await login(page);
-  await page.goto('/admin');
-  await page.waitForTimeout(1200);
-  await page.screenshot({ path: 'docs/screenshots/admin-dashboard.png' });
+  await theme(page, 'light');
 
-  await page.goto('/admin/integrations');
-  await page.waitForTimeout(1000);
-  await page.screenshot({ path: 'docs/screenshots/admin-integrations.png' });
-
-  await page.goto('/mail/all/inbox');
-  await page.waitForTimeout(1000);
-  await page.getByText('Contract renewal for 2027').click();
-  await page.waitForTimeout(1200);
-  await page.screenshot({ path: 'docs/screenshots/mail.png' });
-
-  await page.evaluate(() => localStorage.setItem('oi.theme', '"dark"'));
   await page.goto('/mail/all/inbox');
   await page.waitForTimeout(800);
-  await page.getByText('Edge databases, Rust in the browser').click();
-  await page.waitForTimeout(1200);
-  await page.screenshot({ path: 'docs/screenshots/mail-dark.png' });
-  await page.evaluate(() => localStorage.setItem('oi.theme', '"system"'));
+  await page.getByText('Renovação de contrato 2027').first().click();
+  await shot(page, 'mail-light', 1200);
+
+  await page.keyboard.press('Control+k');
+  await shot(page, 'mail-command-palette', 600);
+  await page.keyboard.press('Escape');
+
+  await page.goto('/mail/all/inbox');
+  await page.getByRole('button', { name: /Escrever/ }).click();
+  await page.locator('.ProseMirror').first().click();
+  await page.keyboard.type('Oi, Nora, revisei a minuta e concordo com o novo nível de suporte.');
+  await shot(page, 'mail-composer', 600);
+
+  await page.goto('/admin');
+  await shot(page, 'admin-overview-light', 1500);
+  for (const [path, name] of [['users', 'admin-users'], ['domains', 'admin-domains'], ['integrations', 'admin-integrations']]) {
+    await page.goto(`/admin/${path}`);
+    await shot(page, name);
+  }
+
+  await theme(page, 'dark');
+  await page.goto('/mail/all/inbox');
+  await page.waitForTimeout(800);
+  await page.getByText('Bancos de dados na borda').first().click();
+  await shot(page, 'mail-dark', 1200);
+  await page.goto('/admin');
+  await shot(page, 'admin-overview-dark', 1500);
+  await page.goto('/admin/mailflow');
+  await shot(page, 'admin-mail-flow-dark', 1500);
+  await theme(page, 'light');
 });

@@ -32,7 +32,7 @@ export async function checkForUpdate(env: Env, fresh = false): Promise<UpdateInf
     async () => {
       try {
         const res = await fetch(`${env.GITHUB_API_BASE || 'https://api.github.com'}/repos/${UPSTREAM_REPO}/releases/latest`, {
-          headers: { 'User-Agent': 'OpenInbox', Accept: 'application/vnd.github+json' },
+          headers: { 'User-Agent': 'ness.mail', Accept: 'application/vnd.github+json' },
         });
         if (!res.ok) return { current, latest: null, available: false, url: null, notes: null, publishedAt: null, checkedAt: Date.now() };
         const r = (await res.json()) as { tag_name: string; html_url: string; body?: string; published_at?: string };

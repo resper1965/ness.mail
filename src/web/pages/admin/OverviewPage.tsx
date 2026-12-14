@@ -102,7 +102,7 @@ export function OverviewPage() {
         <div className="flex flex-wrap items-center gap-3  border border-primary/20 bg-primary-soft py-2.5 pr-3 pl-3.5 text-[13px] text-primary-text">
           <ArrowUpRight className="h-[15px] w-[15px] shrink-0" />
           <span className="min-w-0 flex-1 text-pretty">
-            <b className="font-semibold">O ness.mail {o.update.latest} está disponível.</b> Você está na versão {o.update.current}. Execute a GitHub Action "Sync upstream" no seu repositório para atualizar; a Cloudflare republica automaticamente.
+            <b className="font-semibold">O ness.mail {o.update.latest} está disponível.</b> Você está na versão {o.update.current}. No seu repositório, execute em Actions a ação "Sync upstream" para atualizar; a Cloudflare republica automaticamente.
           </span>
           {o.update.url && (
             <a href={o.update.url} target="_blank" rel="noreferrer" className="font-medium hover:underline">

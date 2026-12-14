@@ -5,7 +5,7 @@ const rtf = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto' });
 export function timeAgo(ms: number, now = Date.now()): string {
   const diff = ms - now;
   const abs = Math.abs(diff);
-  if (abs < 45_000) return 'just now';
+  if (abs < 45_000) return 'agora';
   if (abs < 3_600_000) return rtf.format(Math.round(diff / 60_000), 'minute');
   if (abs < 86_400_000) return rtf.format(Math.round(diff / 3_600_000), 'hour');
   if (abs < 30 * 86_400_000) return rtf.format(Math.round(diff / 86_400_000), 'day');

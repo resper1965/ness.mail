@@ -4,7 +4,7 @@ export const APP_NAME = 'ness.mail';
 
 // The upstream repository, used for the in-app "update available" notice. Forks and Deploy
 // button copies keep pointing here so they hear about new releases.
-export const UPSTREAM_REPO = 'sums001/OpenInbox';
+export const UPSTREAM_REPO = 'resper1965/ness.mail';
 
 // Cloudflare free-plan limits the dashboard measures against. Daily limits reset at 00:00 UTC.
 export const FREE_LIMITS = {
@@ -109,7 +109,7 @@ export type LabelColor = (typeof LABEL_COLORS)[number];
 export const ROLES = ['owner', 'admin', 'member'] as const;
 export type Role = (typeof ROLES)[number];
 
-// Cloudflare API token permissions OpenInbox needs. `id` is the permission group ID (from the
+// Cloudflare API token permissions ness.mail needs. `id` is the permission group ID (from the
 // List permission groups API), which the pre-filled token link uses: the dashboard has no short key
 // for the Email Routing permissions and silently drops unknown ones. `optional` ones unlock extras.
 export const TOKEN_PERMISSIONS = [
@@ -134,6 +134,6 @@ export const ACCOUNT_TOKENS_URL = 'https://dash.cloudflare.com/?to=/:account/api
 
 export function tokenTemplateUrl(): string {
   const keys = TOKEN_PERMISSIONS.map(({ id, type }) => ({ key: id, type }));
-  const params = new URLSearchParams({ permissionGroupKeys: JSON.stringify(keys), name: 'OpenInbox' });
+  const params = new URLSearchParams({ permissionGroupKeys: JSON.stringify(keys), name: 'ness.mail' });
   return `${ACCOUNT_TOKENS_URL}&${params}`;
 }

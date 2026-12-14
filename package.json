@@ -1,9 +1,9 @@
 {
-  "name": "openinbox",
+  "name": "ness-mail",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Free, self-hosted email for your own domains, running entirely in your free Cloudflare account.",
+  "description": "ness.mail: webmail gratuito em Cloudflare Workers, nos seus domínios.",
   "license": "MIT",
   "engines": {
     "node": ">=22.18"

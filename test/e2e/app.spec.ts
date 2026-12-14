@@ -1,6 +1,6 @@
 // The whole product, in order: setup and claim, dashboard, sending provider, users, receiving,
 // reading, replying with correct threading headers, search, and member isolation.
-// With OI_SCREENSHOTS=1 it also refreshes the README screenshots in docs/screenshots.
+// With OI_SCREENSHOTS=1 it also refreshes the setup screenshots in assets/deployment.
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
@@ -22,7 +22,7 @@ function encryptionKey(): string {
 async function shot(page: Page, name: string) {
   if (!shots) return;
   await page.waitForTimeout(500);
-  await page.screenshot({ path: `docs/screenshots/${name}.png` });
+  await page.screenshot({ path: `assets/deployment/${name}.png` });
 }
 
 async function deliver(raw: string, from: string, to: string) {
@@ -58,19 +58,20 @@ test('setup, send, receive, reply, search and isolate members', async ({ page, b
   await page.goto('/');
   await expect(page.getByText('Bem-vindo ao ness.mail')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Continuar' })).toBeEnabled({ timeout: 30_000 });
-  await shot(page, 'setup-checks');
+  await shot(page, 'setup-1-connect');
   await page.getByRole('button', { name: 'Continuar' }).click();
   await expect(page.getByText('example.com ainda não recebe e-mail')).toBeVisible();
   await page.locator('#name').fill('Sam Owner');
   await page.locator('#password').fill(PASSWORD);
   await page.locator('#confirm').fill(PASSWORD);
   await page.locator('#key').fill('wrong key');
+  await shot(page, 'setup-2-account');
   await page.getByRole('button', { name: 'Criar e configurar' }).click();
   await expect(page.getByText('não é a ENCRYPTION_KEY')).toBeVisible();
   await page.locator('#key').fill(encryptionKey());
-  await shot(page, 'setup-admin');
   await page.getByRole('button', { name: 'Criar e configurar' }).click();
   await expect(page.getByText('Tudo pronto')).toBeVisible({ timeout: 30_000 });
+  await shot(page, 'setup-3-done');
   await page.getByRole('button', { name: 'Abrir o painel' }).click();
   await expect(page.getByText('Tráfego de e-mail')).toBeVisible();
   await expect(page.getByText('Seu domínio já recebe e-mails.')).toBeVisible();

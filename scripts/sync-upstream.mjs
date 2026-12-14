@@ -1,4 +1,4 @@
-// Copies the upstream OpenInbox files over this repository (used by .github/workflows/
+// Copies the ness.mail files over this repository (used by .github/workflows/
 // sync-upstream.yml). Repositories created by the Deploy button are copies, not forks, so a git
 // merge would conflict everywhere; copying files is simpler and keeps local settings:
 //   - wrangler.jsonc keeps this deployment's Worker name, database name and database_id
@@ -17,13 +17,13 @@ if (process.env.GITHUB_EVENT_NAME === 'schedule') {
   process.exit(0);
 }
 
-const upstream = process.env.UPSTREAM || 'sums001/OpenInbox';
+const upstream = process.env.UPSTREAM || 'resper1965/ness.mail';
 const requested = process.argv[2]?.trim();
 const sh = (cmd, opts = {}) => execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...opts }).trim();
 
 async function latestRelease() {
   try {
-    const res = await fetch(`https://api.github.com/repos/${upstream}/releases/latest`, { headers: { 'User-Agent': 'openinbox-sync' } });
+    const res = await fetch(`https://api.github.com/repos/${upstream}/releases/latest`, { headers: { 'User-Agent': 'ness-mail-sync' } });
     if (!res.ok) return null;
     return (await res.json()).tag_name ?? null;
   } catch {
@@ -32,7 +32,7 @@ async function latestRelease() {
 }
 
 const ref = requested || (await latestRelease()) || 'main';
-const dir = mkdtempSync(join(tmpdir(), 'openinbox-upstream-'));
+const dir = mkdtempSync(join(tmpdir(), 'ness-mail-upstream-'));
 console.log(`Fetching ${upstream}@${ref}`);
 sh(`git clone --depth 1 --branch ${ref} https://github.com/${upstream}.git "${dir}"`);
 
@@ -65,4 +65,4 @@ writeFileSync('wrangler.jsonc', next);
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
 writeFileSync('.upstream-version', `v${version}`);
 rmSync(dir, { recursive: true, force: true });
-console.log(`Copied OpenInbox v${version}. Review "git status", then commit.`);
+console.log(`Copiado ness.mail v${version}. Review "git status", then commit.`);

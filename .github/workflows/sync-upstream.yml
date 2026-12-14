@@ -16,12 +16,12 @@ permissions:
   contents: write
 
 env:
-  # The original OpenInbox repository. Keep in sync with UPSTREAM_REPO in src/shared/constants.ts.
-  UPSTREAM: sums001/OpenInbox
+  # O repositório de origem (ness.mail). Keep in sync with UPSTREAM_REPO in src/shared/constants.ts.
+  UPSTREAM: resper1965/ness.mail
 
 jobs:
   sync:
-    if: github.repository != 'sums001/OpenInbox'
+    if: github.repository != 'resper1965/ness.mail'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,8 +35,8 @@ jobs:
       - name: Commit and push
         run: |
           if [ -z "$(git status --porcelain)" ]; then echo "Already up to date."; exit 0; fi
-          git config user.name "openinbox-sync[bot]"
-          git config user.email "openinbox-sync@users.noreply.github.com"
+          git config user.name "ness-mail-sync[bot]"
+          git config user.email "ness-mail-sync@users.noreply.github.com"
           git add -A
-          git commit -m "Update OpenInbox to $(cat .upstream-version 2>/dev/null || echo latest)"
+          git commit -m "Atualiza o ness.mail para $(cat .upstream-version 2>/dev/null || echo latest)"
           git push
